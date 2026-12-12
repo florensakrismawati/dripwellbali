@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <!-- Google tag (gtag.js): GA4 + Google Ads. The library loads on the first tap/scroll, or 5 s after the page has loaded,
-     so it does not slow down the first view. WhatsApp and phone clicks are sent as conversions. -->
+     so it does not slow down the first view. WhatsApp and phone clicks are sent as conversions (Ads)
+     and as click_whatsapp / click_call events (GA4) with link_location, link_text and package_name. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -26,7 +27,13 @@
       if (!a) return;
       loadGtag();
       gtag('event', 'conversion', {'send_to': 'AW-17000832555/Miu9CMfVk_gcEKu80Ko_', 'transport_type': 'beacon'});
-      gtag('event', a.href.indexOf('tel:') === 0 ? 'click_call' : 'click_whatsapp', {'link_url': a.href, 'transport_type': 'beacon'});
+      // Where on the page the button sits, so GA4 can show which buttons lead to bookings.
+      var where = a.closest('.sticky-bar') ? 'sticky_bar' : a.closest('nav') ? 'header_menu' : a.closest('header') ? 'header' :
+        a.closest('footer') ? 'footer' : a.closest('[class*="hero"]') ? 'hero' : a.closest('#treatments, .packages-section') ? 'packages' : 'content';
+      var pkg = ''; try { pkg = (decodeURIComponent((a.href.split('text=')[1] || '').replace(/\+/g, ' ')).match(/book (?:the |an? )?(.+?)(?: with | for | at my | \(Code|\.?$)/) || [])[1] || ''; } catch (err) {}
+      gtag('event', a.href.indexOf('tel:') === 0 ? 'click_call' : 'click_whatsapp', {
+        'link_url': a.href, 'link_location': where, 'link_text': (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100),
+        'package_name': pkg, 'transport_type': 'beacon'});
     });
   })();
 </script>
