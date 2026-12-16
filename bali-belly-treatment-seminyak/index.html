@@ -369,7 +369,7 @@ section.bg-soft-section { background: var(--bg-soft); border-top: 1px solid var(
 .locations-box { border: 1px solid var(--border-teal); border-radius: 20px; padding: 36px; background: var(--bg-white); box-shadow: var(--shadow-soft); max-width: 1000px; margin: 0 auto; }
 .location-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 12px 0 24px 0; }
 .location-list li { font-size: 14px; display: flex; align-items: center; gap: 8px; color: var(--text-dark); font-weight: 500; }
-.location-list li::before { content: "✦"; color: var(--gold-text); font-size: 12px; }
+.location-list li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-text); margin-right: 10px; vertical-align: middle; color: var(--gold-text); font-size: 12px; }
 
 .area-tags-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .area-tag { border: 1px solid var(--border-teal); border-radius: 999px; background: var(--bg-white); padding: 6px 16px; font-size: 12px; font-family: "DM Sans", sans-serif; color: var(--text-dark); font-weight: 500; transition: all .2s; }
