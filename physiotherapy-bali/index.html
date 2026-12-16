@@ -271,7 +271,10 @@
   .package-box { border: 1px solid var(--border-teal); border-radius: 24px; padding: 28px; background: var(--bg-white); box-shadow: var(--shadow-soft); margin: 10px 0; position: relative; }
   .package-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--border-teal); padding-bottom: 16px; margin-bottom: 18px; flex-wrap: wrap; }
   .package-header h2 { font-size: clamp(24px, 3.5vw, 36px); color: var(--text-dark); line-height: 1.1; }
-  .package-price { font-family: "Playfair Display", Georgia, serif; font-size: 26px; color: var(--gold-text); font-weight: 700; }
+  .package-header-flex { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--border-teal); padding-bottom: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+  .package-header-flex h2 { font-size: clamp(24px, 3.5vw, 36px); color: var(--text-dark); line-height: 1.1; }
+  .package-price-wrap { text-align: right; }
+  .package-price-wrap .price { font-family: "Playfair Display", Georgia, serif; font-size: 28px; color: var(--primary-green); font-weight: 700; }
   .package-desc { font-size: 13.5px; opacity: .9; margin-bottom: 16px; }
 
   .composition-details-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; margin-top: 18px; }
@@ -682,7 +685,7 @@ html body header nav .btn-cta{margin:0}
 
           <div style="margin-top: 18px;">
             <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20book%20Physiotherapy%20Session%20for%20Rp%20500.000." target="_blank" rel="noopener noreferrer" class="btn-cta">
-              Book Now (Rp 500.000) →
+              Book Now on WhatsApp →
             </a>
           </div>
         </div>
@@ -700,7 +703,7 @@ html body header nav .btn-cta{margin:0}
     <div class="wrap">
       <div style="text-align: center; max-width: 700px; margin: 0 auto 20px;">
         <div class="eyebrow">Comprehensive Rehabilitation</div>
-        <h2 class="display" style="font-size: clamp(24px, 3.5vw, 36px);">
+        <h2 class="display dw-h2">
           Conditions We Treat
         </h2>
         <p style="margin-top: 8px; font-size: 13.5px; opacity: .85;">
@@ -736,12 +739,14 @@ html body header nav .btn-cta{margin:0}
   <!-- PHYSIOTHERAPY SERVICE BOX -->
   <section class="wrap">
     <div class="package-box">
-      <div class="package-header">
+      <div class="package-header-flex">
         <div>
           <div class="eyebrow" style="margin-bottom: 2px;">REHABILITATION SESSION</div>
           <h2>Physiotherapy Session</h2>
         </div>
-        <div class="package-price">Rp 500.000</div>
+        <div class="package-price-wrap">
+          <div><span class="price">Rp 500.000</span></div>
+        </div>
       </div>
 
       <p class="package-desc">
@@ -750,7 +755,7 @@ html body header nav .btn-cta{margin:0}
 
       <div class="composition-details-grid">
         <div class="comp-box-card">
-          <h3 class="h4">Therapy Modalities &amp; Benefits:</h3>
+          <h3 class="h4">Composition &amp; Benefits:</h3>
 
           <ul class="comp-detailed-list">
             <li>
@@ -772,12 +777,13 @@ html body header nav .btn-cta{margin:0}
               <li>Certified Physiotherapist Visit</li>
               <li>Comprehensive Assessment &amp; Consultation</li>
               <li>All Therapy Equipment Delivered to You</li>
+              <li><a href="https://www.dripwellbali.com/travel-insurance-medical-report/">Medical Report for Travel Insurance</a></li>
             </ul>
           </div>
 
           <div style="margin-top: 18px;">
             <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20book%20Physiotherapy%20Session%20for%20Rp%20500.000." target="_blank" rel="noopener noreferrer" class="btn-cta" style="width: 100%;">
-              Book Now (Rp 500.000) →
+              Book Now on WhatsApp →
             </a>
           </div>
         </div>
@@ -885,7 +891,7 @@ html body header nav .btn-cta{margin:0}
         Available 24/7 across Bali. Book your session for Rp 500.000 today!
       </p>
       <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20book%20Physiotherapy%20Session%20for%20Rp%20500.000." target="_blank" rel="noopener noreferrer" class="btn-cta">
-        Book Now (Rp 500.000) →
+        Book Now on WhatsApp →
       </a>
     </div>
   </section>
