@@ -1,11 +1,53 @@
-/* Shared table styles for Dripwell Bali pages.
-   Values match the tables that were previously styled inline. */
-.dw-table-wrap { overflow-x: auto; margin: 16px 0; }
-.dw-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-.dw-table th { text-align: left; padding: 12px; font-weight: 600; color: #133e3d; border-bottom: 2px solid #133e3d; }
-.dw-table td { padding: 12px; border-bottom: 1px solid #e4ecea; }
-.dw-table th.num, .dw-table td.num { text-align: right; white-space: nowrap; }
-.dw-table s { color: #6b7b7a; }
+/* Shared styles for Dripwell Bali pages: tables and headings. */
+
+/* Tables: card with a dark header band, zebra rows and pill links */
+.dw-table-wrap {
+  overflow-x: auto;
+  margin: 24px 0;
+  background: #ffffff;
+  border: 1px solid rgba(19, 62, 61, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(19, 62, 61, 0.07);
+}
+.dw-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; color: #133e3d; line-height: 1.5; }
+.dw-table thead th {
+  background: linear-gradient(135deg, #133e3d 0%, #1d5752 100%);
+  color: #ffffff;
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 14px 16px;
+  border: 0;
+}
+.dw-table tbody td { padding: 14px 16px; border-top: 1px solid #e4ecea; vertical-align: top; }
+.dw-table tbody tr:first-child td { border-top: 0; }
+.dw-table tbody tr:nth-child(even) td { background: #f6faf9; }
+.dw-table tbody tr:hover td { background: #eaf5f2; }
+.dw-table tbody td:first-child { font-weight: 600; }
+.dw-table th.num, .dw-table td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dw-table td.num { font-weight: 700; }
+.dw-table s { color: #8a9a98; font-weight: 400; font-size: 13px; margin-right: 6px; }
+.dw-table a {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #e7f2ef;
+  color: #133e3d;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dw-table a:hover { background: #133e3d; color: #ffffff; }
+.dw-table thead a { background: transparent; color: #ffffff; padding: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.6); border-radius: 0; font-size: inherit; text-transform: inherit; }
+.dw-table thead a:hover { background: transparent; color: #ffffff; }
+@media (max-width: 640px) {
+  .dw-table { font-size: 14px; }
+  .dw-table thead th, .dw-table tbody td { padding: 10px 12px; }
+}
 
 /* Shared heading sizes. !important keeps the sizes that were set inline. */
 .dw-h2 { font-size: clamp(22px, 3.5vw, 32px) !important; }
