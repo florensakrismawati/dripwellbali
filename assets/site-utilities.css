@@ -1,0 +1,42 @@
+/* Shared utility classes (replace repeated inline styles). !important keeps the same priority as the inline style they replace. */
+.dw-i1 { margin-top: 18px !important; }
+.dw-i2 { margin-top: 6px !important; font-weight: 500 !important; }
+.dw-i3 { margin-top: 6px !important; font-size: 12px !important; line-height: 1.5 !important; }
+.dw-i4 { padding: 0 !important; }
+.dw-i5 { margin-top: 10px !important; font-size: 12px !important; opacity: .8 !important; }
+.dw-i6 { font-size: 12px !important; opacity: .8 !important; margin-top: 2px !important; }
+.dw-i7 { color: var(--bg-white) !important; opacity: .9 !important; }
+.dw-i8 { text-align: center !important; max-width: 760px !important; }
+.dw-i9 { justify-content: center !important; }
+.dw-i10 { font-size: 12px !important; color: var(--primary-green) !important; display: block !important; margin-bottom: 6px !important; }
+.dw-i11 { font-size: 14px !important; line-height: 1.6 !important; margin: 0 0 18px !important; }
+.dw-i12 { margin-top: 14px !important; }
+.dw-i13 { margin-top: 16px !important; }
+.dw-i14 { width: 100% !important; }
+.dw-i15 { padding: 10px 18px !important; font-size: 9.5px !important; }
+.dw-i16 { text-decoration: underline !important; }
+.dw-i17 { margin-bottom: 2px !important; }
+.dw-i18 { margin-bottom: 12px !important; }
+.dw-i19 { display: flex !important; flex-direction: column !important; justify-content: space-between !important; }
+.dw-i20 { text-align: center !important; max-width: 600px !important; margin: 0 auto 12px !important; }
+.dw-i21 { font-size: 13.5px !important; opacity: .9 !important; margin-bottom: 16px !important; }
+.dw-i22 { color: var(--alert-red) !important; }
+.dw-i23 { font-size: 12.5px !important; opacity: 0.9 !important; }
+.dw-i24 { color: var(--primary-green) !important; font-weight: 600 !important; text-decoration: underline !important; }
+.dw-i25 { font-size: 13px !important; opacity: .85 !important; margin-top: 4px !important; }
+.dw-i26 { margin-top: 6px !important; }
+.dw-i27 { text-align: center !important; max-width: 700px !important; margin: 0 auto 20px !important; }
+.dw-i28 { color: var(--primary-green) !important; text-decoration: underline !important; font-weight: 500 !important; }
+.dw-i29 { margin-bottom: 0 !important; }
+.dw-i30 { color: var(--primary-green) !important; font-weight: 600 !important; }
+.dw-i31 { font-size: 13px !important; opacity: 0.9 !important; }
+.dw-i32 { font-size: 13px !important; color: #3d5553 !important; margin-top: 24px !important; }
+.dw-i33 { font-size: 14px !important; line-height: 1.6 !important; }
+.dw-i34 { font-size: 16px !important; line-height: 1.7 !important; color: var(--text-dark) !important; margin: 0 0 10px !important; }
+.dw-i35 { margin-top: 8px !important; font-size: 13.5px !important; opacity: .85 !important; }
+.dw-i36 { font-size: clamp(32px, 5vw, 50px) !important; }
+.dw-i37 { font-size: clamp(34px, 5vw, 52px) !important; }
+.dw-i38 { opacity: 0.95 !important; max-width: 600px !important; margin: 0 auto 20px !important; }
+.dw-i39 { max-width: 800px !important; margin: 0 auto !important; }
+.dw-i40 { font-size: 13.5px !important; opacity: .85 !important; margin-top: 8px !important; }
+.dw-i41 { font-size: clamp(26px, 4vw, 38px) !important; }
