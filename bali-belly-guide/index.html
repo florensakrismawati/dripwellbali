@@ -537,6 +537,9 @@ html body header nav .btn-cta{margin:0}
   .guide-faq p{margin:10px 0 0}
   .guide-sources{font-size:13px!important;color:#3d5553;margin-top:24px}
   .article-body h2{scroll-margin-top:90px}
+
+/* Mobile: the header scrolls with the page so article titles and text are not covered */
+@media (max-width: 768px) { html body header { position: relative !important; top: auto !important; } }
 </style>
 </head>
 
