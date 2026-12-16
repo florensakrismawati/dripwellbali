@@ -55,3 +55,50 @@
 /* Shared heading sizes. !important keeps the sizes that were set inline. */
 .dw-h2 { font-size: clamp(22px, 3.5vw, 32px) !important; }
 .dw-h3 { font-size: 24px !important; margin-bottom: 14px !important; }
+
+/* Phones: each table row becomes a card with the column name beside each value, so nothing needs sideways scrolling */
+@media (max-width: 640px) {
+  .dw-table-wrap { overflow: visible; background: transparent; border: 0; border-radius: 0; box-shadow: none; margin: 16px 0; }
+  .dw-table, .dw-table tbody, .dw-table tr, .dw-table td { display: block; width: 100%; }
+  .dw-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .dw-table tbody tr {
+    background: #ffffff;
+    border: 1px solid rgba(19, 62, 61, 0.15);
+    border-radius: 14px;
+    margin: 0 0 12px;
+    box-shadow: 0 4px 14px rgba(19, 62, 61, 0.06);
+    overflow: hidden;
+  }
+  .dw-table tbody tr:nth-child(even) td,
+  .dw-table tbody tr:hover td { background: transparent; }
+  .dw-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    text-align: right;
+    padding: 10px 14px;
+    border-top: 1px solid #eef3f2;
+  }
+  .dw-table tbody td::before {
+    content: attr(data-label);
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #6b7b7a;
+    text-align: left;
+    flex-shrink: 0;
+  }
+  .dw-table tbody td:not([data-label])::before { content: none; }
+  .dw-table tbody td:first-child {
+    display: block;
+    text-align: left;
+    background: #f6faf9;
+    font-size: 15px;
+    border-top: 0;
+  }
+  .dw-table tbody td:first-child::before { content: none; }
+  .dw-table td, .dw-table th { overflow-wrap: anywhere; }
+  .dw-table a { white-space: normal; }
+}
