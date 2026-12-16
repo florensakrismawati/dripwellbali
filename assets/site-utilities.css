@@ -40,3 +40,55 @@
 .dw-i39 { max-width: 800px !important; margin: 0 auto !important; }
 .dw-i40 { font-size: 13.5px !important; opacity: .85 !important; margin-top: 8px !important; }
 .dw-i41 { font-size: clamp(26px, 4vw, 38px) !important; }
+
+/* One-off styles moved out of the pages. !important keeps the same priority as the inline style they replace. */
+.dw-j1 { font-family: 'DM Mono', monospace !important; font-weight: 700 !important; font-size: 15px !important; }
+.dw-j2 { padding-top: 20px !important; }
+.dw-j3 { display: flex !important; justify-content: space-between !important; align-items: flex-end !important; flex-wrap: wrap !important; gap: 16px !important; margin-bottom: 24px !important; }
+.dw-j4 { display: flex !important; align-items: center !important; gap: 8px !important; margin-top: 10px !important; }
+.dw-j5 { flex-shrink: 0 !important; }
+.dw-j6 { color: var(--gold-text) !important; font-size: 15px !important; }
+.dw-j7 { font-size: 13px !important; font-weight: 600 !important; color: var(--text-dark) !important; }
+.dw-j8 { font-size: 12px !important; color: var(--gold-text) !important; text-decoration: underline !important; font-weight: 600 !important; margin-left: 4px !important; }
+.dw-j9 { padding: 10px 20px !important; font-size: 10px !important; }
+.dw-j10 { font-size: 14px !important; line-height: 1.6 !important; opacity: .9 !important; max-width: 720px !important; }
+.dw-j11 { font-size: 32px !important; margin-bottom: 20px !important; }
+.dw-j12 { padding: 48px 20px !important; max-width: 1100px !important; margin: 0 auto !important; }
+.dw-j13 { font-size: 28px !important; margin: 0 0 14px !important; color: var(--text-dark) !important; }
+.dw-j14 { font-size: 16px !important; line-height: 1.8 !important; color: var(--text-dark) !important; padding-left: 20px !important; margin: 0 0 10px !important; }
+.dw-j15 { font-size: 14px !important; opacity: .75 !important; margin: 0 !important; }
+.dw-j16 { margin-top: 24px !important; }
+.dw-j17 { font-size: 14px !important; opacity: 0.85 !important; margin-top: 10px !important; }
+.dw-j18 { margin-bottom: 0 !important; font-size: 14px !important; }
+.dw-j19 { text-align: center !important; max-width: 650px !important; margin: 0 auto 20px !important; }
+.dw-j20 { font-size: clamp(26px, 4vw, 38px) !important; color: var(--primary-green) !important; }
+.dw-j21 { margin-top: 8px !important; opacity: .85 !important; font-size: 14px !important; }
+.dw-j22 { text-align: center !important; margin-top: 10px !important; }
+.dw-j23 { font-size: 11px !important; margin-top: 12px !important; color: var(--gold-text) !important; font-weight: 500 !important; }
+.dw-j24 { border-left: 4px solid #b00020 !important; background: #fff4f4 !important; padding: 16px 18px !important; margin: 20px 0 !important; border-radius: 6px !important; }
+.dw-j25 { color: #ffffff !important; font-weight: bold !important; text-decoration: underline !important; }
+.dw-j26 { margin-top: 10px !important; font-size: 14px !important; opacity: .8 !important; }
+.dw-j27 { border-left-color: var(--primary-green) !important; }
+.dw-j28 { font-size: 26px !important; margin-bottom: 24px !important; }
+.dw-j29 { font-size: 12px !important; opacity: .7 !important; margin-top: 2px !important; }
+.dw-j30 { margin-top: 32px !important; text-align: center !important; }
+.dw-j31 { margin-top: 22px !important; }
+.dw-j32 { font-size: 14px !important; opacity: .9 !important; line-height: 1.6 !important; }
+.dw-j33 { list-style: none !important; display: flex !important; flex-direction: column !important; gap: 10px !important; margin-top: 16px !important; }
+.dw-j34 { font-size: 14px !important; opacity: .9 !important; margin-top: 14px !important; line-height: 1.6 !important; }
+.dw-j35 { color: var(--primary-green) !important; text-decoration: underline !important; }
+.dw-j36 { color: var(--gold-text) !important; }
+.dw-j37 { margin-bottom: 10px !important; }
+.dw-j38 { max-width: 900px !important; }
+.dw-j39 { margin-top: 24px !important; text-align: center !important; }
+.dw-j40 { font-size: 11px !important; margin-top: 14px !important; color: rgba(255,255,255,0.8) !important; }
+.dw-j41 { text-align: center !important; max-width: 600px !important; margin: 0 auto 20px !important; }
+.dw-j42 { border-top: 1px solid var(--border-teal) !important; border-bottom: 1px solid var(--border-teal) !important; }
+.dw-j43 { border-style: dashed !important; display: flex !important; flex-direction: column !important; justify-content: center !important; align-items: flex-start !important; }
+.dw-j44 { border: none !important; padding: 0 !important; margin: 0 !important; }
+.dw-j45 { font-family: 'Playfair Display', serif !important; font-style: italic !important; margin-top: 12px !important; font-size: 15px !important; }
+.dw-j46 { height: 320px !important; }
+.dw-j47 { padding: 40px 20px !important; max-width: 1100px !important; margin: 0 auto !important; }
+.dw-j48 { font-size: clamp(24px,3.4vw,34px) !important; margin-bottom: 12px !important; }
+.dw-j49 { font-size: 15px !important; line-height: 1.9 !important; padding-left: 20px !important; margin: 0 0 12px !important; }
+.dw-j50 { font-size: 14px !important; line-height: 1.7 !important; opacity: .85 !important; margin: 0 !important; }
