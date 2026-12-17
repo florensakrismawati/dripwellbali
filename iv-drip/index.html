@@ -727,6 +727,27 @@ html body header nav .btn-cta{margin:0}
   </div>
 </header>
 <main id="main">
+<style>
+.hub-quick{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;color:#133e3d}
+.hub-quick li::before{content:"✓ ";color:#b8862b;font-weight:700}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
+.hub-card{background:#fff;border:1px solid #d8e6e4;border-radius:14px;padding:22px;display:flex;flex-direction:column}
+.hub-card h3{font:500 20px/1.25 "Playfair Display",Georgia,serif;margin:0 0 8px;color:#133e3d}
+.hub-card h3 a{color:inherit;text-decoration:none}
+.hub-desc{font-size:14px;line-height:1.7;color:#405c5a;margin:0 0 12px}
+.hub-inc{margin:0 0 16px;padding-left:18px;font-size:13px;color:#405c5a;line-height:1.6}
+.hub-foot{margin-top:auto;display:flex;align-items:baseline;gap:8px;border-top:1px solid #e4ecea;padding-top:14px}
+.hub-price{font-weight:700;color:#133e3d;font-size:16px}
+.hub-sub{font-size:12px;color:#5b7472}
+.hub-link{margin-top:10px;font-size:14px;font-weight:600;color:#133e3d}
+.hub-steps{counter-reset:s;list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.hub-steps li{counter-increment:s;background:#fff;border:1px solid #d8e6e4;border-radius:14px;padding:20px;font-size:14px;line-height:1.7;color:#405c5a}
+.hub-steps li::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#133e3d;color:#fff;font-weight:700;margin-bottom:10px}
+.hub-steps b{display:block;color:#133e3d;font-size:15px;margin-bottom:4px}
+.hub-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hub-chip{border:1px solid #d8e6e4;border-radius:999px;padding:8px 16px;font-size:14px;color:#133e3d;text-decoration:none;background:#fff}
+.hub-chip:hover{border-color:#b8862b}
+</style>
 <nav aria-label="Breadcrumb" class="dw-crumbs"><a href="https://www.dripwellbali.com/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">IV Drip Bali</span></nav>
 <section class="belly-hero">
 <div class="wrap belly-hero-grid">
@@ -735,19 +756,104 @@ html body header nav .btn-cta{margin:0}
 <h1>IV Drip in Bali</h1>
 <p>Dripwell Bali brings IV drip therapy to your villa, hotel or residence, with a doctor and a nurse at every treatment. Transport and follow-up are included in the package price.</p>
 <p>The doctor assesses you before any treatment. An IV infusion is not automatically recommended for everyone.</p>
+<ul class="hub-quick"><li>Available 24/7</li><li>Doctor and nurse at every visit</li><li>Transport included</li><li>15% off with code SAVE15</li></ul>
 <div class="belly-actions">
 <a class="belly-btn primary" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali%2C%20I%20would%20like%20to%20check%20availability%20for%20IV%20drip%20in%20Bali." rel="noopener noreferrer" target="_blank">Book Now</a>
 <a class="belly-btn secondary" href="#packages">See Packages &amp; Prices</a>
 </div>
-<p class="belly-note">Available 24/7. Rated 5.0 on <a href="https://maps.app.goo.gl/pkGnDAKp4qALJbZq5" rel="noopener noreferrer" target="_blank">Google reviews</a>.</p>
+<p class="belly-note">Rated 5.0 on <a href="https://maps.app.goo.gl/pkGnDAKp4qALJbZq5" rel="noopener noreferrer" target="_blank">Google reviews</a>.</p>
 </div>
 </div>
 </section>
 <section class="belly-section" id="packages">
 <div class="wrap">
-<div class="eyebrow">Packages &amp; pricing</div>
-<h2>All IV Drip Packages</h2>
+<div class="eyebrow">Choose your treatment</div>
+<h2>IV Drip Packages in Bali</h2>
+<p>Pick the package that matches how you feel. The doctor confirms the right option at your visit.</p>
+<div class="hub-grid">
+<article class="hub-card">
+<h3><a href="https://www.dripwellbali.com/bali-belly-package/">Bali Belly</a></h3>
+<p class="hub-desc">For stomach upset and travel-related tummy trouble. Doctor check, IV rehydration and a medical report for insurance.</p>
+<ul class="hub-inc"><li>Electrolyte solution</li><li>Anti-nausea</li><li>Stomach protector</li></ul>
+<div class="hub-foot"><span class="hub-price">Rp 1.721.250</span><span class="hub-sub">with SAVE15</span></div>
+<a class="hub-link" href="https://www.dripwellbali.com/bali-belly-package/">View package</a>
+</article>
+<article class="hub-card">
+<h3><a href="https://www.dripwellbali.com/hangover-package/">Hangover</a></h3>
+<p class="hub-desc">For headache, nausea and dehydration after a big night out.</p>
+<ul class="hub-inc"><li>Electrolyte solution</li><li>Anti-nausea</li><li>Anti-vomiting</li><li>Multivitamin</li></ul>
+<div class="hub-foot"><span class="hub-price">Rp 2.103.750</span><span class="hub-sub">with SAVE15</span></div>
+<a class="hub-link" href="https://www.dripwellbali.com/hangover-package/">View package</a>
+</article>
+<article class="hub-card">
+<h3><a href="https://www.dripwellbali.com/flu-relief-package/">Flu Relief</a></h3>
+<p class="hub-desc">For nasal congestion, sore throat, body aches and fatigue.</p>
+<ul class="hub-inc"><li>Saline solution</li><li>Anti-inflammation</li><li>Vitamin C</li></ul>
+<div class="hub-foot"><span class="hub-price">Rp 1.572.500</span><span class="hub-sub">with SAVE15</span></div>
+<a class="hub-link" href="https://www.dripwellbali.com/flu-relief-package/">View package</a>
+</article>
+<article class="hub-card">
+<h3><a href="https://www.dripwellbali.com/fever-package/">Rapid Fever Relief</a></h3>
+<p class="hub-desc">For high fever, with electrolytes and fever control under doctor care.</p>
+<ul class="hub-inc"><li>Electrolyte solution</li><li>Fever reducer</li><li>Multivitamin</li></ul>
+<div class="hub-foot"><span class="hub-price">Rp 2.656.250</span><span class="hub-sub">with SAVE15</span></div>
+<a class="hub-link" href="https://www.dripwellbali.com/fever-package/">View package</a>
+</article>
+<article class="hub-card">
+<h3><a href="https://www.dripwellbali.com/jetlag-package/">Jetlag Recovery</a></h3>
+<p class="hub-desc">For travel fatigue, poor sleep and dehydration after long flights.</p>
+<ul class="hub-inc"><li>Saline solution</li><li>Stomach protector</li><li>Vitamin B complex</li></ul>
+<div class="hub-foot"><span class="hub-price">Rp 828.750</span><span class="hub-sub">with SAVE15</span></div>
+<a class="hub-link" href="https://www.dripwellbali.com/jetlag-package/">View package</a>
+</article>
+<article class="hub-card">
+<h3><a href="https://www.dripwellbali.com/energy-booster-package/">Energy Booster</a></h3>
+<p class="hub-desc">For fatigue, low energy and burnout, with a multivitamin drip.</p>
+<ul class="hub-inc"><li>Saline solution</li><li>Stomach protector</li><li>Multivitamin</li></ul>
+<div class="hub-foot"><span class="hub-price">Rp 1.976.250</span><span class="hub-sub">with SAVE15</span></div>
+<a class="hub-link" href="https://www.dripwellbali.com/energy-booster-package/">View package</a>
+</article>
+<article class="hub-card">
+<h3><a href="https://www.dripwellbali.com/immune-booster-basic/">Immune Booster Basic</a></h3>
+<p class="hub-desc">A simple immune boost with vitamin C and hydration.</p>
+<ul class="hub-inc"><li>Saline solution</li><li>Stomach protector</li><li>Vitamin C</li></ul>
+<div class="hub-foot"><span class="hub-price">Rp 1.147.500</span><span class="hub-sub">with SAVE15</span></div>
+<a class="hub-link" href="https://www.dripwellbali.com/immune-booster-basic/">View package</a>
+</article>
+<article class="hub-card">
+<h3><a href="https://www.dripwellbali.com/immune-booster-standard-package/">Immune Booster Standard</a></h3>
+<p class="hub-desc">For exhaustion and recovery, with B vitamins and a multivitamin.</p>
+<ul class="hub-inc"><li>Saline solution</li><li>Vitamin B complex</li><li>Multivitamin</li></ul>
+<div class="hub-foot"><span class="hub-price">Rp 2.231.250</span><span class="hub-sub">with SAVE15</span></div>
+<a class="hub-link" href="https://www.dripwellbali.com/immune-booster-standard-package/">View package</a>
+</article>
+<article class="hub-card">
+<h3><a href="https://www.dripwellbali.com/ultimate-immune-booster/">Ultimate Immune Booster</a></h3>
+<p class="hub-desc">The most complete option, with high-dose vitamin C, B-complex and multivitamin.</p>
+<ul class="hub-inc"><li>Saline solution</li><li>Vitamin B complex</li><li>Multivitamin</li><li>Vitamin C</li></ul>
+<div class="hub-foot"><span class="hub-price">Rp 2.486.250</span><span class="hub-sub">with SAVE15</span></div>
+<a class="hub-link" href="https://www.dripwellbali.com/ultimate-immune-booster/">View package</a>
+</article>
+</div>
+</div>
+</section>
+<section class="belly-section soft">
+<div class="wrap">
+<div class="eyebrow">Price list</div>
+<h2>All prices at a glance</h2>
 <div class="dw-table-wrap"><p class="dw-price-note">Harga di bawah sudah termasuk diskon 15% dengan kode SAVE15.</p><style>.dw-price{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border:1px solid #d8e6e4;border-radius:12px;overflow:hidden;margin:8px 0 12px}.dw-price th{background:#eaf5f2;text-align:left;font-weight:600;font-size:13px;letter-spacing:.02em;color:#133e3d;padding:12px 16px;border-bottom:1px solid #d8e6e4}.dw-price td{padding:12px 16px;border-bottom:1px solid #e4ecea;vertical-align:middle}.dw-price tr:last-child td{border-bottom:0}.dw-price .n{text-align:right;white-space:nowrap}.dw-price .price{font-weight:700;color:#133e3d}.dw-price .pname a{color:#133e3d;font-weight:600}.dw-price-note{margin:0 0 4px;color:#5b7472;font-size:14px}@media (max-width:480px){.dw-price th,.dw-price td{padding:10px 10px}.dw-price td.n{white-space:normal}}</style><table class="dw-price"><thead><tr><th>Package</th><th class="n">Price</th></tr></thead><tbody><tr><td class="pname"><a href="https://www.dripwellbali.com/bali-belly-package/">Bali Belly</a></td><td class="n price" data-label="Price">Rp 1.721.250</td></tr><tr><td class="pname"><a href="https://www.dripwellbali.com/hangover-package/">Hangover</a></td><td class="n price" data-label="Price">Rp 2.103.750</td></tr><tr><td class="pname"><a href="https://www.dripwellbali.com/flu-relief-package/">Flu Relief</a></td><td class="n price" data-label="Price">Rp 1.572.500</td></tr><tr><td class="pname"><a href="https://www.dripwellbali.com/fever-package/">Rapid Fever Relief</a></td><td class="n price" data-label="Price">Rp 2.656.250</td></tr><tr><td class="pname"><a href="https://www.dripwellbali.com/jetlag-package/">Jetlag Recovery</a></td><td class="n price" data-label="Price">Rp 828.750</td></tr><tr><td class="pname"><a href="https://www.dripwellbali.com/energy-booster-package/">Energy Booster</a></td><td class="n price" data-label="Price">Rp 1.976.250</td></tr><tr><td class="pname"><a href="https://www.dripwellbali.com/immune-booster-basic/">Immune Booster Basic</a></td><td class="n price" data-label="Price">Rp 1.147.500</td></tr><tr><td class="pname"><a href="https://www.dripwellbali.com/immune-booster-standard-package/">Immune Booster Standard</a></td><td class="n price" data-label="Price">Rp 2.231.250</td></tr><tr><td class="pname"><a href="https://www.dripwellbali.com/ultimate-immune-booster/">Ultimate Immune Booster</a></td><td class="n price" data-label="Price">Rp 2.486.250</td></tr></tbody></table></div>
+</div>
+</section>
+<section class="belly-section">
+<div class="wrap">
+<div class="eyebrow">How a visit works</div>
+<h2>From message to treatment</h2>
+<ol class="hub-steps">
+<li><b>Send your details</b>Message us on WhatsApp with your area, address and the package you want.</li>
+<li><b>Doctor and nurse arrive</b>The team comes to you. Arrival is usually within 30 to 60 minutes, depending on the area and traffic.</li>
+<li><b>Doctor assessment</b>The doctor checks you first and recommends the option that fits, or none at all.</li>
+<li><b>Treatment and follow-up</b>The drip is given at your villa or hotel, with follow-up care and direct contact with the doctor.</li>
+</ol>
 </div>
 </section>
 <section class="belly-section soft">
@@ -766,28 +872,28 @@ html body header nav .btn-cta{margin:0}
 </div>
 </section>
 <section class="belly-section" id="real-visits-iv-drip"><div class="wrap"><div class="eyebrow">Real visits</div><h2>Real Dripwell Bali visits</h2><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px"><figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-doc-1-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-doc-1-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-doc-1-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="dr. Florensa Krismawati with two guests after a late-night visit" loading="lazy" decoding="async"><figcaption>dr. Florensa with guests after a late-night visit</figcaption></figure><figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-nurse-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-nurse-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-nurse-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="Member of the Dripwell Bali medical team in scrubs at a villa visit" loading="lazy" decoding="async"><figcaption>Our medical team at a villa visit</figcaption></figure><figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-guest-smile-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-guest-smile-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-guest-smile-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="Smiling guest in bed during her IV drip" loading="lazy" decoding="async"><figcaption>Feeling better during the drip</figcaption></figure><figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-1-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-1-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-1-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="Our medical team setting up an IV drip for a guest on a terrace" loading="lazy" decoding="async"><figcaption>Setting up a drip on a terrace</figcaption></figure></div></div></section>
-
 <section class="belly-section soft" id="reviews-iv-drip"><div class="wrap"><div class="eyebrow">Patient reviews</div><h2>What our guests say</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px"><figure style="margin:0;background:#fff;border:1px solid #d8e6e4;border-radius:12px;padding:18px"><blockquote style="margin:0 0 12px;font-size:15px;line-height:1.7">"What truly makes them stand out is that their care doesn't stop once the treatment is prescribed. They provide genuine follow-up, regularly check in on your recovery, and make sure you're feeling better."</blockquote><figcaption style="font-size:14px;color:#5b7472">Maëlle C., Google review, November 2026</figcaption></figure><figure style="margin:0;background:#fff;border:1px solid #d8e6e4;border-radius:12px;padding:18px"><blockquote style="margin:0 0 12px;font-size:15px;line-height:1.7">"Florensa provided excellent medical care. The doctor came to see me the same day I contacted them, accompanied by a very friendly nurse. They diagnosed my condition, gave me an IV treatment, and provided all the documents I needed for my insurance claim. I started feeling better that same day and was very happy with the care I received."</blockquote><figcaption style="font-size:14px;color:#5b7472">Ekaterina R., Google review</figcaption></figure><figure style="margin:0;background:#fff;border:1px solid #d8e6e4;border-radius:12px;padding:18px"><blockquote style="margin:0 0 12px;font-size:15px;line-height:1.7">"Absolutely fantastic experience with Dripwell! We had an IV drip for energy, and I couldn't be happier with the service. The doctor personally came along with a lovely nurse, and they both made us feel so comfortable."</blockquote><figcaption style="font-size:14px;color:#5b7472">The Helping Village, Google review</figcaption></figure></div><div class="belly-actions dw-i9" style="margin-top:20px"><a class="belly-btn primary" href="https://maps.app.goo.gl/uDVfcM7baUd3PosQ6" rel="noopener noreferrer" target="_blank">Read all reviews on Google</a> <a class="belly-btn" href="https://g.page/r/CVooKrnJk83GEAE/review" rel="noopener noreferrer" target="_blank">Write a review</a></div></div></section>
-
 <section class="belly-section" id="areas">
 <div class="wrap">
 <div class="eyebrow">Areas we visit</div>
 <h2>Choose your area</h2>
 <p>Our team is based in Tabanan and visits the areas below. Choose your area for typical arrival times and the packages available there.</p>
-<ul style="columns:2;list-style:none;padding:0;margin:0"><li><a href="https://www.dripwellbali.com/iv-drip-berawa/">IV Drip in Berawa</a></li>
-<li><a href="https://www.dripwellbali.com/iv-drip-canggu/">IV Drip in Canggu</a></li>
-<li><a href="https://www.dripwellbali.com/iv-drip-jimbaran/">IV Drip in Jimbaran</a></li>
-<li><a href="https://www.dripwellbali.com/iv-drip-kuta/">IV Drip in Kuta and Legian</a></li>
-<li><a href="https://www.dripwellbali.com/iv-drip-nusa-dua/">IV Drip in Nusa Dua</a></li>
-<li><a href="https://www.dripwellbali.com/iv-drip-pererenan/">IV Drip in Pererenan</a></li>
-<li><a href="https://www.dripwellbali.com/iv-drip-petitenget/">IV Drip in Petitenget</a></li>
-<li><a href="https://www.dripwellbali.com/iv-drip-sanur/">IV Drip in Sanur and Denpasar</a></li>
-<li><a href="https://www.dripwellbali.com/iv-drip-seminyak/">IV Drip in Seminyak</a></li>
-<li><a href="https://www.dripwellbali.com/iv-drip-seseh/">IV Drip in Seseh</a></li>
-<li><a href="https://www.dripwellbali.com/iv-drip-tabanan/">IV Drip in Tabanan</a></li>
-<li><a href="https://www.dripwellbali.com/iv-drip-ubud/">IV Drip in Ubud</a></li>
-<li><a href="https://www.dripwellbali.com/iv-drip-uluwatu/">IV Drip in Uluwatu</a></li>
-<li><a href="https://www.dripwellbali.com/iv-drip-umalas/">IV Drip in Umalas</a></li></ul>
+<div class="hub-chips">
+<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-berawa/">IV Drip in Berawa</a>
+<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-canggu/">IV Drip in Canggu</a>
+<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-jimbaran/">IV Drip in Jimbaran</a>
+<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-kuta/">IV Drip in Kuta and Legian</a>
+<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-nusa-dua/">IV Drip in Nusa Dua</a>
+<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-pererenan/">IV Drip in Pererenan</a>
+<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-petitenget/">IV Drip in Petitenget</a>
+<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-sanur/">IV Drip in Sanur and Denpasar</a>
+<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-seminyak/">IV Drip in Seminyak</a>
+<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-seseh/">IV Drip in Seseh</a>
+<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-tabanan/">IV Drip in Tabanan</a>
+<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-ubud/">IV Drip in Ubud</a>
+<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-uluwatu/">IV Drip in Uluwatu</a>
+<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-umalas/">IV Drip in Umalas</a>
+</div>
 </div>
 </section>
 <section class="belly-section soft">
