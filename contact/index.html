@@ -555,8 +555,181 @@ main .belly-note{font-family:"DM Sans",Arial,sans-serif!important;font-size:13px
 main .dw-price-note{font-family:"DM Sans",Arial,sans-serif!important;font-size:13px!important;line-height:1.6!important}
 main .belly-btn,main a.btn-cta,main button{font-family:"DM Mono",monospace!important;font-size:11px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important}
 </style>
+<style id="kv-area">
+.kv{--kv-teal:#133e3d;--kv-line:#d8e6e4;--kv-soft:#f3f8f6;--kv-text:#405c5a;--kv-muted:#5b7472;--kv-gold:#8a6119}
+.kv section{padding:80px 0;margin:0}
+.kv .kv-wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.kv .kv-narrow{max-width:880px;margin:0 auto;padding:0 20px}
+.kv .kv-soft{background:var(--kv-soft)}
+.kv h1,.kv h2,.kv h3{margin:0;color:var(--kv-teal)}
+.kv p{margin:0;max-width:none;opacity:1}
+.kv .kv-head{display:flex;flex-direction:column;gap:12px;max-width:760px;margin-bottom:32px}
+.kv .kv-head p{color:var(--kv-text)}
+.kv .kv-link{color:var(--kv-teal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.kv .kv-hero{background:var(--kv-soft);border-top:1px solid #e3ecea;border-bottom:1px solid #e3ecea;padding:56px 0 64px}
+.kv .kv-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.kv .kv-hero-text{display:flex;flex-direction:column;gap:20px}
+.kv .kv-hero-text p{color:var(--kv-text)}
+.kv .kv-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.kv .kv-actions .btn-cta,.kv .kv-btn-outline{min-height:50px;padding:0 28px;box-sizing:border-box}
+.kv .kv-btn-outline{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid #c9dad6;background:#fff;color:var(--kv-teal);font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.kv .kv-slider{width:100%;max-width:480px;justify-self:end}
+.kv .kv-frame{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#dfe9e6;box-shadow:0 24px 48px -24px rgba(19,62,61,.35)}
+.kv .kv-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.kv .kv-frame img.is-on{opacity:1}
+.kv .kv-cap{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px);box-sizing:border-box;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.94);font-size:13px;line-height:1.4;color:var(--kv-teal)}
+.kv .kv-ctrl{display:flex;align-items:center;margin-top:6px}
+.kv .kv-hero .kv-ctrl{justify-content:center}
+.kv .kv-dot{width:40px;height:44px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.kv .kv-dot span{display:block;width:8px;height:8px;border-radius:999px;background:#6f8f89;transition:width .3s ease,background .3s ease}
+.kv .kv-dot[aria-current="true"] span{width:24px;background:var(--kv-teal)}
+.kv .kv-toggle{width:44px;height:44px;margin-left:8px;border:1px solid #c9dad6;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.kv .kv-toggle .i-play,.kv .kv-toggle.is-paused .i-pause{display:none}
+.kv .kv-toggle.is-paused .i-play{display:block}
+.kv .kv-trust{background:var(--kv-teal);padding:32px 0}
+.kv .kv-trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px}
+.kv .kv-trust-item{display:flex;gap:14px;align-items:flex-start}
+.kv .kv-trust-item svg{flex:none}
+.kv .kv-trust-t{display:block;font:700 12px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.kv .kv-trust-d{display:block;margin-top:4px;font-size:14px;line-height:1.55;color:#d6e7e3}
+.kv .kv-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.kv .kv-card{background:#fff;border:1px solid var(--kv-line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.kv .kv-card p{color:var(--kv-text)}
+.kv .kv-card .kv-link{margin-top:auto;font-size:14px}
+.kv .kv-tip{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:24px;padding:20px 24px;border-radius:16px;background:#f6efe2}
+.kv .kv-tip b{font:700 11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#7a5414}
+.kv .kv-tip span{font-size:15px;line-height:1.6;color:#4b3b1c}
+.kv .kv-included{margin-top:24px;background:#fff;border:1px solid var(--kv-line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.kv .kv-included-t{color:var(--kv-teal)}.kv .kv-included-t strong{font-weight:600}
+.kv .kv-checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
+.kv .kv-checks li{display:flex;gap:10px;align-items:flex-start;color:var(--kv-text);margin:0}
+.kv .kv-checks svg{flex:none;margin-top:5px}
+.kv .kv-included .belly-note{padding-top:14px;border-top:1px solid #e4ecea;color:var(--kv-muted)}
+.kv .kv-steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.kv .kv-steps li{border:1px solid var(--kv-line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;margin:0}
+.kv .kv-num{width:32px;height:32px;border-radius:50%;background:var(--kv-teal);color:#fff;display:flex;align-items:center;justify-content:center;font:700 13px "DM Mono",monospace}
+.kv .kv-steps b{font-size:16px;color:var(--kv-teal)}
+.kv .kv-step-d{font-size:15px;line-height:1.65;color:var(--kv-text)}
+.kv .kv-safety-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:center}
+.kv .kv-safety-text{display:flex;flex-direction:column;gap:14px;min-width:0}
+.kv .kv-safety-text>p{color:var(--kv-text)}
+.kv .kv-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--kv-line);font-size:14px;font-weight:600;color:var(--kv-teal)}
+.kv .kv-points{overflow:hidden;border-top:1px solid var(--kv-line);border-bottom:1px solid var(--kv-line);margin-top:6px}
+.kv .kv-track{display:flex;transition:transform .6s ease}
+.kv .kv-point{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:16px 0;display:flex;flex-direction:column;gap:4px}
+.kv .kv-count{font:700 11px "DM Mono",monospace;letter-spacing:.12em;color:var(--kv-gold)}
+.kv .kv-point b{font-size:16px;color:var(--kv-teal)}
+.kv .kv-point-d{font-size:15px;line-height:1.55;color:var(--kv-text)}
+.kv .kv-safety .kv-ctrl{margin-left:-14px;margin-top:2px}
+.kv .kv-doc{margin:0;display:flex;flex-direction:column;gap:12px}
+.kv .kv-doc img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:20px;border:1px solid var(--kv-line);box-sizing:border-box;background:#eef1f0}
+.kv .kv-doc-name{display:block;font-family:"Playfair Display",Georgia,serif;font-size:18px;line-height:1.3;color:var(--kv-teal)}
+.kv .kv-doc-role{display:block;margin-top:3px;font:500 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--kv-gold)}
+.kv .kv-doc-card{display:none}
+.kv .kv-reviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.kv .kv-review{margin:0;background:#fff;border:1px solid var(--kv-line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.kv .kv-review blockquote{margin:0;font-size:16px;line-height:1.7;color:var(--kv-text)}
+.kv .kv-review figcaption{font-size:14px;font-weight:600;color:var(--kv-teal)}
+.kv .kv-after{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 24px}
+.kv .kv-areas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+.kv .kv-areas h2{font-size:28px!important}
+.kv .kv-areas p{margin-top:12px;color:var(--kv-text)}
+.kv .kv-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.kv .kv-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;box-sizing:border-box;border:1px solid var(--kv-line);border-radius:999px;background:#fff;font-size:14px;color:var(--kv-teal);text-decoration:none}
+.kv .kv-chip:hover{border-color:#c28e38}
+.kv .kv-chip.is-here{min-height:40px;background:var(--kv-teal);border-color:var(--kv-teal);color:#fff}
+.kv .kv-faq{border-top:1px solid var(--kv-line)}
+.kv .kv-faq details{border-bottom:1px solid var(--kv-line);padding:0}
+.kv .kv-faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;list-style:none;color:var(--kv-teal)}
+.kv .kv-faq summary::-webkit-details-marker{display:none}
+.kv .kv-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;color:var(--kv-gold);transition:transform .2s}
+.kv .kv-faq details[open] summary::after{transform:rotate(45deg)}
+.kv .kv-faq details p{margin:0 0 20px;color:var(--kv-text)}
+.kv .kv-book{background:var(--kv-teal)}
+.kv .kv-book-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.kv .kv-book-text{display:flex;flex-direction:column;gap:16px}
+.kv .kv-book h2{color:#fff}
+.kv .kv-book .eyebrow{color:#e2bd73}
+.kv .kv-book-text p{color:#d6e7e3}
+.kv .kv-book-text .belly-note{color:#b7d0cb}
+.kv .kv-form{background:#fff;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.kv .kv-field{display:flex;flex-direction:column;gap:6px}
+.kv .kv-field label{font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--kv-teal)}
+.kv .kv-field input,.kv .kv-field textarea{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1px solid #c9dad6;border-radius:12px;font:16px/1.5 "DM Sans",Arial,sans-serif;color:var(--kv-teal);background:#fff}
+.kv .kv-field textarea{min-height:96px;resize:vertical}
+.kv .kv-field input::placeholder,.kv .kv-field textarea::placeholder{color:#7d918f}
+.kv .kv-send{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:var(--kv-teal);color:#fff;font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.kv .kv-form .belly-note{color:var(--kv-muted)}
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:900;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 10px;box-sizing:border-box;border-radius:999px;background:#133e3d;color:#fff;text-decoration:none;box-shadow:0 0 0 2px #fff,0 10px 28px rgba(14,47,46,.35)}
+.wa-float:hover{background:#0e2f2e;color:#fff}
+.wa-float .wa-i{flex:none;width:38px;height:38px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center}
+.wa-float .wa-t{display:flex;flex-direction:column;gap:1px;line-height:1.3}
+.wa-float .wa-t b{font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.wa-float .wa-t span{font-size:12px;color:#b7d0cb}
+footer.kv-footer{background:#0e2f2e!important;padding:64px 0 104px!important;margin:0!important;border:0!important;color:#b7d0cb}
+footer.kv-footer a{text-decoration:none}
+footer.kv-footer h2{margin:0;font:700 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.kv-foot{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:40px}
+.kv-foot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 40px}
+.kv-foot-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kv-foot-brand{display:flex;align-items:center;gap:12px;color:#fff}
+.kv-foot-brand img{width:44px;height:44px;border-radius:50%}
+.kv-foot-brand strong{font:400 24px "Playfair Display",Georgia,serif;color:#fff}
+.kv-foot-tag{font:400 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#e2bd73}
+.kv-foot-p{font-size:14px;line-height:1.65;color:#b7d0cb}
+.kv-foot-row{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:#fff}
+.kv-foot-row svg{flex:none;margin-top:1px}
+.kv-foot-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.kv-foot-list a{font-size:14px;line-height:1.5;color:#b7d0cb}
+.kv-foot-list a:hover,.kv-foot-row:hover{color:#fff}
+.kv-foot-social{display:flex;gap:10px;flex-wrap:wrap}
+.kv-foot-social a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:13px;color:#fff}
+.kv-foot-pay{border-top:1px solid rgba(255,255,255,.14);padding-top:28px;display:flex;flex-direction:column;gap:12px}
+.kv-pay{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.kv-pay-logo{display:flex;align-items:center;justify-content:center;width:84px;height:40px;box-sizing:border-box;border-radius:8px;background:#fff}
+.kv-pay-logo svg{display:block;width:62px;height:26px}
+.kv-pay-chip{display:inline-flex;align-items:center;height:40px;padding:0 14px;box-sizing:border-box;border:1px solid rgba(255,255,255,.28);border-radius:8px;font-size:13px;color:#fff}
+.kv-foot-legal{border-top:1px solid rgba(255,255,255,.14);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:400 10px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#9fbab5}
+@media (max-width:1024px){.kv .kv-trust-grid,.kv .kv-cards,.kv .kv-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.kv .kv-checks{grid-template-columns:repeat(2,minmax(0,1fr))}.kv-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.kv .kv-hero-grid,.kv .kv-safety-grid,.kv .kv-book-grid,.kv .kv-areas,.kv .kv-reviews{grid-template-columns:minmax(0,1fr)}.kv .kv-slider{justify-self:stretch;max-width:none}.kv .kv-doc{display:none}.kv .kv-doc-card{display:flex;align-items:center;gap:14px;margin:0;padding:12px 14px;border:1px solid var(--kv-line);border-radius:16px;background:#fff}.kv .kv-doc-card img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}.kv .kv-doc-card .kv-doc-name{font-size:17px}.kv .kv-doc-card .kv-doc-role{font-size:10px}}
+@media (max-width:768px){body{padding-bottom:0!important}.kv section{padding:48px 0}.kv .kv-hero{padding:32px 0 28px}.kv .kv-trust{padding:28px 0}.kv .kv-trust-grid{gap:22px 16px}.kv .kv-trust-item{flex-direction:column;gap:8px}.kv .kv-trust-item svg{width:28px;height:28px}.kv .kv-trust-t{font-size:11px}.kv .kv-trust-d{font-size:13px}.kv .kv-cards,.kv .kv-steps,.kv .kv-checks,.kv-foot-grid{grid-template-columns:minmax(0,1fr)}.kv .kv-actions{flex-direction:column}.kv .kv-actions a{width:100%}.kv .kv-form{padding:22px}footer.kv-footer{padding:40px 0 104px!important}.wa-float{right:14px;bottom:14px}}
+@media (prefers-reduced-motion:reduce){.kv .kv-frame img,.kv .kv-track,.kv .kv-dot span{transition:none}}
+</style>
+<style id="ivh-hub">
+.kv .ivh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.kv .ivh-card{background:#fff;border:1px solid var(--kv-line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:96px}
+.kv .ivh-card h3 a{color:inherit;text-decoration:none}
+.kv .ivh-card p{color:var(--kv-text)}
+.kv .ivh-foot{margin-top:auto;padding-top:16px;border-top:1px solid #e4ecea;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kv .ivh-price{font:700 18px "DM Sans",sans-serif;color:var(--kv-teal)}
+.kv .ivh-tag{display:inline-flex;align-self:flex-start;padding:4px 10px;border-radius:999px;background:#f6efe2;color:#7a5414;font:700 10px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.kv .ivh-ing{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.kv .ivh-ing li{display:flex;gap:10px;align-items:flex-start;color:var(--kv-text);margin:0;font-size:15px!important;line-height:1.6!important}
+.kv .ivh-ing li strong{color:var(--kv-teal);font-weight:600}
+.kv .ivh-ing svg{flex:none;margin-top:4px}
+.kv .ivh-card .kv-link{font-size:14px}
+.kv .ivh-sec{padding:80px 0}
+.kv .ivh-reviews{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kv .ivh-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kv .ivh-chips .kv-chip{justify-content:center;text-align:center}
+@media (max-width:1024px){.kv .ivh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kv .ivh-chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1024px){.kv .ivh-reviews{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.kv .ivh-grid{grid-template-columns:minmax(0,1fr)}.kv .ivh-chips{grid-template-columns:repeat(2,minmax(0,1fr))}.kv .ivh-sec{padding:56px 0}}
+</style>
+<style id="ct-page">
+.kv .ct-card{background:var(--kv-teal);color:#fff;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 48px -24px rgba(19,62,61,.45)}
+.kv .ct-card .eyebrow{color:#e2bd73}
+.kv .ct-card h2{color:#fff!important}
+.kv .ct-card p{color:#d5e4e1}
+.kv .ct-big{font:500 34px/1.15 "Playfair Display",Georgia,serif;color:#fff;text-decoration:none}
+.kv .ct-card .btn-cta{align-self:flex-start;background:#fff;color:var(--kv-teal);margin-top:8px}
+.kv .ct-row{display:flex;gap:10px;align-items:center;color:#d5e4e1;font-size:15px}
+.kv .ct-item{gap:12px}
+.kv .ct-ico{width:44px;height:44px;border-radius:12px;background:#f6efe2;display:inline-flex;align-items:center;justify-content:center}
+.kv .ct-item a:not(.kv-link){color:var(--kv-teal);font-weight:600;text-decoration:none;font-size:17px}
+.kv .ct-hero-p a{color:var(--kv-teal);text-decoration:underline;text-underline-offset:3px}
+</style>
 </head>
-
 <body id="top">
 
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -605,173 +778,210 @@ main .belly-btn,main a.btn-cta,main button{font-family:"DM Mono",monospace!impor
 
 <main id="main">
 <nav aria-label="Breadcrumb" class="dw-crumbs"><a href="https://www.dripwellbali.com/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Contact</span></nav>
-
-  <!-- HERO SECTION -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow"><span></span> Get in Touch With Our Medical Team</div>
-      <h1 class="display">Contact <span class="green-text">Dripwell Bali</span></h1>
-      <p>
-        Available 24/7 for mobile <a class="dw-i24" href="https://www.dripwellbali.com/home-doctor-bali/">home doctor visits</a>, <a class="dw-i24" href="https://www.dripwellbali.com/">IV vitamin therapy</a>, and <a class="dw-i24" href="https://www.dripwellbali.com/bali-belly-package/">Bali Belly treatments</a> across Bali, including Tabanan, Canggu, Seminyak, Ubud, Jimbaran, Kuta, Nusa Dua, Sanur and Uluwatu.
-      </p>
-    </div>
-  </section>
-
-  <!-- CONTACT CONTENT SECTION -->
-  <section class="wrap">
-    <div class="contact-container">
-      <div class="contact-info-box">
-        <div class="eyebrow">Direct Assistance</div>
-        <h2 class="display dw-j28">We're Here 24/7</h2>
-
-        <div class="contact-info-item">
-          <h3>WhatsApp Dispatch (Preferred)</h3>
-          <p><a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20ask%20about%20Dripwell%20Bali%20services." target="_blank" rel="noopener noreferrer">+62 822 2161 4966</a></p>
-          <p class="dw-j29">Available for instant booking and inquiries. Visit our <a class="dw-i24" href="https://www.dripwellbali.com/faq/">FAQ page</a> for common questions.</p>
-        </div>
-
-        <div class="contact-info-item">
-          <h3>Email Inquiry</h3>
-          <p><a href="mailto:dripwellbali@gmail.com">dripwellbali@gmail.com</a></p>
-        </div>
-
-        <div class="contact-info-item">
-          <h3>Practice Address</h3>
-          <p>Perumahan Griya Batu Indah, Jl. Batu Sangian No. A5, Gubug, Tabanan, Bali 82115</p>
-        </div>
-
-        <div class="contact-info-item">
-          <h3>Service Coverage Area</h3>
-          <p>Tabanan, Kedungu, Tanah Lot, Nuanu, Canggu, Pererenan, Seminyak, Kerobokan, Umalas, Ubud, Jimbaran, Kuta, Legian, Nusa Dua, Sanur, Denpasar, Uluwatu, and nearby regions in Bali.</p>
-        </div>
-
-        <div class="contact-info-item">
-          <h3>Operating Hours</h3>
-          <p>24 Hours / 7 Days a Week (Mobile Home &amp; Villa Care)</p>
-        </div>
-
-        <div class="dw-j30">
-          <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20ask%20about%20Dripwell%20Bali%20services." target="_blank" rel="noopener noreferrer" class="btn-cta dw-i14">Book Now on WhatsApp →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- FOOTER -->
-<footer>
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="brand" href="https://www.dripwellbali.com/" aria-label="Back to Dripwell Bali homepage">
-          <span class="logo"><img src="https://www.dripwellbali.com/dripwell-logo.webp" width="40" height="40" alt="Dripwell Bali logo" loading="lazy" decoding="async"></span>
-          <span><strong>Dripwell <i>Bali</i></strong></span>
-        </a>
-        <p class="dw-i2">Recover • Rehydrate • Revive</p>
-        <p>Available 24/7 across Bali for villa visits and medical consultations.</p>
-        <a href="tel:+6282221614966" class="footer-phone">📞 Phone: +62 822 2161 4966</a>
-        <p class="footer-address dw-i3">📍 Perumahan Griya Batu Indah, Jl. Batu Sangian No. A5, Gubug, Tabanan, Bali 82115</p>
-        <div class="footer-contact-links">
-          <a href="mailto:dripwellbali@gmail.com">dripwellbali@gmail.com</a><a href="https://www.instagram.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <a href="https://maps.app.goo.gl/pkGnDAKp4qALJbZq5" target="_blank" rel="noopener noreferrer" class="footer-map-link">📍 Dripwell Bali on Google Maps</a>
-        </div>
-      </div>
-      <section class="dw-i4" id="priority-service-locations" aria-label="Explore Dripwell Bali service locations">
-        <div class="service-locations-box">
-          <div class="service-location-group">
-            <h3>Bali Belly Treatment Locations</h3>
-            <ul class="service-location-list">
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-canggu/">Bali Belly Treatment in Canggu</a></li>
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-seminyak/">Bali Belly Treatment in Seminyak</a></li>
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-tabanan/">Bali Belly Treatment in Tabanan</a></li>
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-ubud/">Bali Belly Treatment in Ubud</a></li>
-            <li><a href="https://www.dripwellbali.com/bali-belly-treatment-jimbaran/">Bali Belly Treatment in Jimbaran</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-kuta/">Bali Belly Treatment in Kuta and Legian</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-nusa-dua/">Bali Belly Treatment in Nusa Dua</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-sanur/">Bali Belly Treatment in Sanur and Denpasar</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-uluwatu/">Bali Belly Treatment in Uluwatu</a></li></ul>
-          </div>
-          <div class="service-location-group">
-            <h3>IV Drip Service Locations</h3>
-            <ul class="service-location-list">
-              <li><a href="https://www.dripwellbali.com/iv-drip-canggu/">IV Drip in Canggu</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-seminyak/">IV Drip in Seminyak</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-tabanan/">IV Drip in Tabanan</a></li><li><a href="https://www.dripwellbali.com/iv-drip-seseh/">IV Drip in Seseh</a></li><li><a href="https://www.dripwellbali.com/iv-drip-pererenan/">IV Drip in Pererenan</a></li><li><a href="https://www.dripwellbali.com/iv-drip-berawa/">IV Drip in Berawa</a></li><li><a href="https://www.dripwellbali.com/iv-drip-umalas/">IV Drip in Umalas</a></li><li><a href="https://www.dripwellbali.com/iv-drip-petitenget/">IV Drip in Petitenget</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-ubud/">IV Drip in Ubud</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-kuta/">IV Drip in Kuta &amp; Legian</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-jimbaran/">IV Drip in Jimbaran</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-uluwatu/">IV Drip in Uluwatu</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-nusa-dua/">IV Drip in Nusa Dua</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-sanur/">IV Drip in Sanur &amp; Denpasar</a></li>
-            </ul>
-          </div>
-          <div class="service-location-group">
-            <h3>Patient Information</h3>
-            <ul class="service-location-list">
-              <li><a href="https://www.dripwellbali.com/bali-belly-guide/">Bali Belly Guide: Symptoms, Food &amp; Costs</a></li><li><a href="https://www.dripwellbali.com/hangover-guide/">Hangover Guide: Recovery &amp; Warning Signs</a></li><li><a href="https://www.dripwellbali.com/fever-flu-guide/">Fever &amp; Flu Guide: Dengue Warning Signs</a></li><li><a href="https://www.dripwellbali.com/travel-insurance-medical-report/">Medical Report for Travel Insurance</a></li>
-              <li><a href="https://www.dripwellbali.com/faq/">Frequently Asked Questions</a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <div class="accepted-payment">
-      <h2>Accepted Payment</h2>
-      <div class="payment-methods" aria-label="Accepted payment methods: Wise, Mastercard, Visa, cash, bank transfer and QRIS">
-        <div class="payment-logo" role="img" aria-label="Wise" title="Wise">
-          <svg viewBox="0 0 80 30" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <text x="40" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" font-style="italic" fill="#9FE870">wise</text>
-          </svg>
-        </div>
-        <div class="payment-logo" role="img" aria-label="Mastercard" title="Mastercard">
-          <svg viewBox="0 0 60 30" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="24" cy="15" r="10" fill="#EB001B"/>
-            <circle cx="36" cy="15" r="10" fill="#F79E1B"/>
-            <path d="M30 7.7a10 10 0 0 1 0 14.6 10 10 0 0 1 0-14.6z" fill="#FF5F00"/>
-          </svg>
-        </div>
-        <div class="payment-logo" role="img" aria-label="Visa" title="Visa">
-          <svg viewBox="0 0 70 30" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <text x="35" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" font-style="italic" fill="#1A1F71">VISA</text>
-          </svg>
-        </div>
-      </div>
-    </div>
-      <p class="payment-note dw-i5">Also accepted: cash, debit cards, bank transfer and QRIS (IDR).</p>
-
-    <div class="copyright">
-      <span>© 2026 Dripwell Bali</span>
-      <span>Medical care across Bali.</span>
-    </div>
-  </div>
-</footer>
-
-<!-- STICKY MOBILE CTA BAR -->
-<div class="sticky-bar">
-  <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20ask%20about%20Dripwell%20Bali%20services." target="_blank" rel="noopener noreferrer">
-    Book Now on WhatsApp →
-  </a>
+<div class="kv">
+<section class="kv-hero">
+<div class="kv-wrap kv-hero-grid">
+<div class="kv-hero-text">
+<div class="eyebrow">Get in touch with our medical team</div>
+<h1>Contact <span class="green-text">Dripwell Bali</span></h1>
+<p class="ct-hero-p">Available 24/7 for mobile <a href="https://www.dripwellbali.com/home-doctor-bali/">home doctor visits</a>, <a href="https://www.dripwellbali.com/">IV vitamin therapy</a>, and <a href="https://www.dripwellbali.com/bali-belly-package/">Bali Belly treatments</a> across Bali, including Tabanan, Canggu, Seminyak, Ubud, Jimbaran, Kuta, Nusa Dua, Sanur and Uluwatu.</p>
+<div class="kv-actions">
+<a class="btn-cta" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20ask%20about%20Dripwell%20Bali%20services." target="_blank" rel="noopener noreferrer">Book Now on WhatsApp</a>
+<a class="kv-btn-outline" href="#book">Send your details</a>
 </div>
+<p class="belly-note">Available 24/7 · Rated 5.0 on <a class="kv-link" href="https://maps.app.goo.gl/uDVfcM7baUd3PosQ6" target="_blank" rel="noopener noreferrer">Google reviews</a></p>
+</div>
+<div class="ct-card">
+<div class="eyebrow">Direct assistance</div>
+<h2>We're Here 24/7</h2>
+<p>WhatsApp Dispatch (Preferred)</p>
+<a class="ct-big" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20ask%20about%20Dripwell%20Bali%20services." target="_blank" rel="noopener noreferrer">+62 822 2161 4966</a>
+<p>Available for instant booking and inquiries.</p>
+<span class="ct-row"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9.5 2.5h5"/></svg>24 Hours / 7 Days a Week</span>
+<a class="btn-cta" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20ask%20about%20Dripwell%20Bali%20services." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+</div>
+</div>
+</section>
 
+<section class="ivh-sec">
+<div class="kv-wrap">
+<div class="kv-head"><div class="eyebrow">Contact details</div><h2>How to reach us</h2></div>
+<div class="ivh-grid">
+<article class="kv-card ct-item"><span class="ct-ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></span><h3>WhatsApp Dispatch (Preferred)</h3><p><a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20ask%20about%20Dripwell%20Bali%20services." target="_blank" rel="noopener noreferrer">+62 822 2161 4966</a></p><p>Available for instant booking and inquiries. Visit our <a class="kv-link" href="https://www.dripwellbali.com/faq/">FAQ page</a> for common questions.</p></article>
+<article class="kv-card ct-item"><span class="ct-ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>Practice Address</h3><p>Perumahan Griya Batu Indah, Jl. Batu Sangian No. A5, Gubug, Tabanan, Bali 82115</p><a class="kv-link" href="https://maps.app.goo.gl/pkGnDAKp4qALJbZq5" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></article>
+<article class="kv-card ct-item"><span class="ct-ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9.5 2.5h5"/></svg></span><h3>Operating Hours</h3><p>24 Hours / 7 Days a Week (Mobile Home &amp; Villa Care)</p></article>
+</div>
+</div>
+</section>
+
+<section class="kv-soft ivh-sec" id="areas">
+<div class="kv-wrap">
+<div class="kv-head"><div class="eyebrow">Where we visit</div><h2>Service Coverage Area</h2><p>Tabanan, Kedungu, Tanah Lot, Nuanu, Canggu, Pererenan, Seminyak, Kerobokan, Umalas, Ubud, Jimbaran, Kuta, Legian, Nusa Dua, Sanur, Denpasar, Uluwatu, and nearby regions in Bali.</p></div>
+<div class="kv-chips ivh-chips"><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-berawa/">Berawa</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-canggu/">Canggu</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-jimbaran/">Jimbaran</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-kuta/">Kuta &amp; Legian</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-nusa-dua/">Nusa Dua</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-pererenan/">Pererenan</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-petitenget/">Petitenget</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-sanur/">Sanur &amp; Denpasar</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-seminyak/">Seminyak</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-seseh/">Seseh</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-tabanan/">Tabanan</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-ubud/">Ubud</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-uluwatu/">Uluwatu</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-umalas/">Umalas</a></div>
+</div>
+</section>
+
+<section class="kv-book" id="book">
+<div class="kv-wrap kv-book-grid">
+<div class="kv-book-text">
+<div class="eyebrow">Book a visit</div>
+<h2>Send us your details</h2>
+<p>Tell us how you feel and where you are staying in Bali. A member of our medical team answers on WhatsApp and confirms the visit.</p>
+<p class="belly-note">Available 24/7 · WhatsApp: +62 822 2161 4966</p>
+</div>
+<form class="kv-form" data-wa-form data-base="Hello Dripwell Bali, I would like to ask about Dripwell Bali services." action="https://wa.me/6282221614966" method="get" target="_blank">
+<div class="kv-field"><label for="kv-name">Your name</label><input id="kv-name" name="name" type="text" autocomplete="name"></div>
+<div class="kv-field"><label for="kv-stay">Where are you staying in Bali?</label><input id="kv-stay" name="stay" type="text" placeholder="Area, villa or hotel name"></div>
+<div class="kv-field"><label for="kv-when">When suits you?</label><input id="kv-when" name="when" type="text" placeholder="For example: today, 3 pm"></div>
+<div class="kv-field"><label for="kv-feel">How can we help?</label><textarea id="kv-feel" name="feel" rows="3" placeholder="Symptoms, the package you want, or your question"></textarea></div>
+<a class="kv-send" data-wa-send href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20ask%20about%20Dripwell%20Bali%20services." target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+<p class="belly-note">Opens WhatsApp with your details typed in. Nothing is sent until you press send there.</p>
+</form>
+</div>
+</section>
+</div>
+</main>
+<!-- FOOTER -->
+<footer class="kv-footer">
+<div class="kv-foot">
+<div class="kv-foot-grid">
+<div class="kv-foot-col">
+<a class="kv-foot-brand" href="https://www.dripwellbali.com/" aria-label="Back to Dripwell Bali homepage"><img src="https://www.dripwellbali.com/dripwell-logo.webp" width="44" height="44" alt="Dripwell Bali logo" loading="lazy" decoding="async"><strong>Dripwell <i>Bali</i></strong></a>
+<span class="kv-foot-tag">Recover • Rehydrate • Revive</span>
+<p class="kv-foot-p">Available 24/7 across Bali for villa visits and medical consultations.</p>
+</div>
+<div class="kv-foot-col">
+<h2>Contact</h2>
+<a class="kv-foot-row" href="tel:+6282221614966"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+62 822 2161 4966</span></a>
+<a class="kv-foot-row" href="https://wa.me/6282221614966" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg><span>WhatsApp, 24/7</span></a>
+<a class="kv-foot-row" href="mailto:dripwellbali@gmail.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>dripwellbali@gmail.com</span></a>
+<p class="kv-foot-row"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Perumahan Griya Batu Indah, Jl. Batu Sangian No. A5, Gubug, Tabanan, Bali 82115</span></p>
+<a class="kv-foot-row" href="https://maps.app.goo.gl/pkGnDAKp4qALJbZq5" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Dripwell Bali on Google Maps</span></a>
+<div class="kv-foot-social"><a href="https://www.instagram.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Facebook</a></div>
+</div>
+<div class="kv-foot-col">
+<h2>Bali Belly treatment</h2>
+<ul class="kv-foot-list"><li><a href="https://www.dripwellbali.com/bali-belly-treatment-canggu/">Canggu</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-seminyak/">Seminyak</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-tabanan/">Tabanan</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-ubud/">Ubud</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-jimbaran/">Jimbaran</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-kuta/">Kuta &amp; Legian</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-nusa-dua/">Nusa Dua</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-sanur/">Sanur &amp; Denpasar</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-uluwatu/">Uluwatu</a></li></ul>
+</div>
+<div class="kv-foot-col">
+<h2>Patient information</h2>
+<ul class="kv-foot-list"><li><a href="https://www.dripwellbali.com/iv-drip/">IV Drip Bali, all areas</a></li><li><a href="https://www.dripwellbali.com/bali-belly-guide/">Bali Belly Guide</a></li><li><a href="https://www.dripwellbali.com/hangover-guide/">Hangover Guide</a></li><li><a href="https://www.dripwellbali.com/fever-flu-guide/">Fever &amp; Flu Guide</a></li><li><a href="https://www.dripwellbali.com/travel-insurance-medical-report/">Medical report for travel insurance</a></li><li><a href="https://www.dripwellbali.com/faq/">Frequently asked questions</a></li></ul>
+</div>
+</div>
+<div class="kv-foot-pay">
+<h2>Accepted payment</h2>
+<ul class="kv-pay" aria-label="Accepted payment methods">
+<li><span class="kv-pay-logo" role="img" aria-label="Wise"><svg viewBox="0 0 80 30" aria-hidden="true"><text x="40" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" font-style="italic" fill="#9FE870">wise</text></svg></span></li>
+<li><span class="kv-pay-logo" role="img" aria-label="Mastercard"><svg viewBox="0 0 60 30" aria-hidden="true"><circle cx="24" cy="15" r="10" fill="#EB001B"/><circle cx="36" cy="15" r="10" fill="#F79E1B"/><path d="M30 7.7a10 10 0 0 1 0 14.6 10 10 0 0 1 0-14.6z" fill="#FF5F00"/></svg></span></li>
+<li><span class="kv-pay-logo" role="img" aria-label="Visa"><svg viewBox="0 0 70 30" aria-hidden="true"><text x="35" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" font-style="italic" fill="#1A1F71">VISA</text></svg></span></li>
+<li><span class="kv-pay-chip">Cash</span></li><li><span class="kv-pay-chip">Debit cards</span></li><li><span class="kv-pay-chip">Bank transfer</span></li><li><span class="kv-pay-chip">QRIS (IDR)</span></li>
+</ul>
+</div>
+<div class="kv-foot-legal"><span>© 2026 Dripwell Bali</span><span>Medical care across Bali</span></div>
+</div>
+</footer>
+<a class="wa-float" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali%2C%20I%20would%20like%20to%20ask%20about%20Dripwell%20Bali%20services." target="_blank" rel="noopener noreferrer"><span class="wa-i"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></span><span class="wa-t"><b>Chat on WhatsApp</b><span>Available 24/7</span></span></a>
 <script>
-function toggleMenu(){
-  const panel = document.getElementById("mobilePanel");
-  const btn = document.querySelector(".mobile-menu");
-  const open = panel.classList.toggle("show");
+function toggleMenu() {
+  var panel = document.getElementById("mobilePanel");
+  var btn = document.querySelector(".mobile-menu");
+  var open = panel.classList.toggle("show");
   btn.setAttribute("aria-expanded", String(open));
-  btn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
 }
 
-function closeMenu(){
-  const panel = document.getElementById("mobilePanel");
-  const btn = document.querySelector(".mobile-menu");
+function closeMenu() {
+  var panel = document.getElementById("mobilePanel");
   panel.classList.remove("show");
-  btn.setAttribute("aria-expanded", "false");
-  btn.setAttribute("aria-label", "Open navigation menu");
+  var btn = document.querySelector(".mobile-menu");
+  if (btn) btn.setAttribute("aria-expanded", "false");
+}
+
+function toggleFaq(btn) {
+  var item = btn.parentElement;
+  var isOpen = item.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(isOpen));
 }
 </script>
-
 <script id="dw-shared-menu">
 function toggleMenu(){var p=document.getElementById("mobilePanel");if(!p)return;var o=p.classList.toggle("show");var b=document.querySelector(".mobile-menu");if(b)b.setAttribute("aria-expanded",String(o));}
 function closeMenu(){var p=document.getElementById("mobilePanel");if(p)p.classList.remove("show");var b=document.querySelector(".mobile-menu");if(b)b.setAttribute("aria-expanded","false");}
+</script>
+<script id="kv-area-js">
+(function () {
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function reduced() { return !!(mq && mq.matches); }
+  function setup(root) {
+    var slides = root.querySelectorAll('[data-slide]');
+    var dots = root.querySelectorAll('[data-dot]');
+    var toggle = root.querySelector('[data-toggle]');
+    var track = root.querySelector('[data-track]');
+    var cap = root.querySelector('[data-caption]');
+    var ms = parseInt(root.getAttribute('data-ms'), 10) || 5000;
+    var label = toggle ? toggle.getAttribute('aria-label').replace(/^Pause /, '') : '';
+    var i = 0, timer = null, stopped = false, userPlay = false, hover = false;
+    if (!slides.length) return;
+    function playing() { return !stopped && (!reduced() || userPlay); }
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      for (var k = 0; k < slides.length; k++) {
+        if (track) { if (k === i) slides[k].removeAttribute('aria-hidden'); else slides[k].setAttribute('aria-hidden', 'true'); }
+        else slides[k].classList.toggle('is-on', k === i);
+      }
+      for (var d = 0; d < dots.length; d++) { if (d === i) dots[d].setAttribute('aria-current', 'true'); else dots[d].removeAttribute('aria-current'); }
+      if (track) track.style.transform = 'translateX(' + (-100 * i) + '%)';
+      if (cap) cap.textContent = slides[i].getAttribute('data-cap') || '';
+    }
+    function sync() {
+      clearInterval(timer); timer = null;
+      if (playing() && !hover && !document.hidden) timer = setInterval(function () { show(i + 1); }, ms);
+      if (toggle) {
+        var on = playing();
+        toggle.classList.toggle('is-paused', !on);
+        toggle.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + label);
+      }
+    }
+    for (var d = 0; d < dots.length; d++) (function (n) { dots[n].addEventListener('click', function () { show(n); }); })(d);
+    if (toggle) toggle.addEventListener('click', function () {
+      if (playing()) { stopped = true; userPlay = false; } else { stopped = false; userPlay = true; }
+      sync();
+    });
+    root.addEventListener('mouseenter', function () { hover = true; sync(); });
+    root.addEventListener('mouseleave', function () { hover = false; sync(); });
+    root.addEventListener('focusin', function () { hover = true; sync(); });
+    root.addEventListener('focusout', function () { hover = false; sync(); });
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); sync(); }
+    }, { passive: true });
+    if (mq) { if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync); }
+    document.addEventListener('visibilitychange', sync);
+    show(0); sync();
+  }
+  var sliders = document.querySelectorAll('[data-slider]');
+  for (var s = 0; s < sliders.length; s++) setup(sliders[s]);
+
+  var form = document.querySelector('[data-wa-form]');
+  if (form) {
+    var send = form.querySelector('[data-wa-send]');
+    var base = form.getAttribute('data-base') || '';
+    var fields = [['name', 'Name'], ['stay', 'Staying at'], ['when', 'When'], ['feel', 'How I feel']];
+    function update() {
+      var lines = [base];
+      for (var f = 0; f < fields.length; f++) {
+        var el = form.elements[fields[f][0]];
+        var v = el && el.value.trim();
+        if (v) lines.push(fields[f][1] + ': ' + v);
+      }
+      send.href = 'https://wa.me/6282221614966?text=' + encodeURIComponent(lines.join('\n'));
+    }
+    form.addEventListener('input', update);
+    form.addEventListener('submit', function (e) { e.preventDefault(); update(); send.click(); });
+    update();
+  }
+})();
 </script>
 </body>
 </html>
