@@ -1102,12 +1102,11 @@ html body header nav .btn-cta{margin:0}
 <style id="rv-style">
   .rv-section{padding-top:20px}
   .rv-lead{font-size:15px;line-height:1.6;margin:6px 0 18px;max-width:720px}
-  .rv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-  @media(max-width:1000px){.rv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .rv-item{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--border-teal);background:#fff}
+  .rv-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+  .rv-item{flex:0 0 calc((100% - 42px)/4);margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--border-teal);background:#fff}
   .rv-item img,.rv-item video{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;background:#000}
   .rv-item figcaption{font-size:13px;padding:9px 12px;color:#3d5553}
-  @media(max-width:700px){.rv-grid{grid-template-columns:1fr 1fr;gap:10px}.rv-item figcaption{font-size:12px;padding:7px 9px}}
+  @media(max-width:700px){.rv-grid{gap:10px}.rv-item{flex-basis:calc((100% - 10px)/2)}.rv-item.rv-video{flex-basis:100%}.rv-item figcaption{font-size:12px;padding:7px 9px}}
 </style>
 <link rel="stylesheet" href="https://www.dripwellbali.com/assets/site-utilities.css">
 <style id="dw-typography">
@@ -1650,7 +1649,6 @@ main .belly-btn,main a.btn-cta,main button{font-family:"DM Mono",monospace!impor
         <figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-nurse-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-nurse-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-nurse-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="Member of the Dripwell Bali medical team in scrubs at a villa visit" loading="lazy" decoding="async"><figcaption>Our medical team at a villa visit</figcaption></figure>
         <figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-guest-smile-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-guest-smile-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-guest-smile-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="Smiling guest in bed during her IV drip" loading="lazy" decoding="async"><figcaption>Feeling better during the drip</figcaption></figure>
         <figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-1-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-1-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-1-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="Our medical team setting up an IV drip for a guest on a terrace" loading="lazy" decoding="async"><figcaption>Setting up a drip on a terrace</figcaption></figure>
-        <figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-4-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-4-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-4-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="Two guests treated with IV drips in the same visit" loading="lazy" decoding="async"><figcaption>Two guests treated in one visit</figcaption></figure>
         <figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-6-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-6-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-6-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="Guest working at a desk while receiving an IV drip" loading="lazy" decoding="async"><figcaption>Working while on a drip</figcaption></figure>
       </div>
     </div>
