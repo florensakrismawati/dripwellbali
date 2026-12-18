@@ -701,6 +701,167 @@ main .belly-note{font-family:"DM Sans",Arial,sans-serif!important;font-size:13px
 main .dw-price-note{font-family:"DM Sans",Arial,sans-serif!important;font-size:13px!important;line-height:1.6!important}
 main .belly-btn,main a.btn-cta,main button{font-family:"DM Mono",monospace!important;font-size:11px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important}
 </style>
+<style id="kv-area">
+.kv{--kv-teal:#133e3d;--kv-line:#d8e6e4;--kv-soft:#f3f8f6;--kv-text:#405c5a;--kv-muted:#5b7472;--kv-gold:#8a6119}
+.kv section{padding:80px 0;margin:0}
+.kv .kv-wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.kv .kv-narrow{max-width:880px;margin:0 auto;padding:0 20px}
+.kv .kv-soft{background:var(--kv-soft)}
+.kv h1,.kv h2,.kv h3{margin:0;color:var(--kv-teal)}
+.kv p{margin:0;max-width:none;opacity:1}
+.kv .kv-head{display:flex;flex-direction:column;gap:12px;max-width:760px;margin-bottom:32px}
+.kv .kv-head p{color:var(--kv-text)}
+.kv .kv-link{color:var(--kv-teal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.kv .kv-hero{background:var(--kv-soft);border-top:1px solid #e3ecea;border-bottom:1px solid #e3ecea;padding:56px 0 64px}
+.kv .kv-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.kv .kv-hero-text{display:flex;flex-direction:column;gap:20px}
+.kv .kv-hero-text p{color:var(--kv-text)}
+.kv .kv-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.kv .kv-actions .btn-cta,.kv .kv-btn-outline{min-height:50px;padding:0 28px;box-sizing:border-box}
+.kv .kv-btn-outline{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid #c9dad6;background:#fff;color:var(--kv-teal);font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.kv .kv-slider{width:100%;max-width:480px;justify-self:end}
+.kv .kv-frame{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#dfe9e6;box-shadow:0 24px 48px -24px rgba(19,62,61,.35)}
+.kv .kv-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.kv .kv-frame img.is-on{opacity:1}
+.kv .kv-cap{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px);box-sizing:border-box;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.94);font-size:13px;line-height:1.4;color:var(--kv-teal)}
+.kv .kv-ctrl{display:flex;align-items:center;margin-top:6px}
+.kv .kv-hero .kv-ctrl{justify-content:center}
+.kv .kv-dot{width:40px;height:44px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.kv .kv-dot span{display:block;width:8px;height:8px;border-radius:999px;background:#6f8f89;transition:width .3s ease,background .3s ease}
+.kv .kv-dot[aria-current="true"] span{width:24px;background:var(--kv-teal)}
+.kv .kv-toggle{width:44px;height:44px;margin-left:8px;border:1px solid #c9dad6;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.kv .kv-toggle .i-play,.kv .kv-toggle.is-paused .i-pause{display:none}
+.kv .kv-toggle.is-paused .i-play{display:block}
+.kv .kv-trust{background:var(--kv-teal);padding:32px 0}
+.kv .kv-trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px}
+.kv .kv-trust-item{display:flex;gap:14px;align-items:flex-start}
+.kv .kv-trust-item svg{flex:none}
+.kv .kv-trust-t{display:block;font:700 12px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.kv .kv-trust-d{display:block;margin-top:4px;font-size:14px;line-height:1.55;color:#d6e7e3}
+.kv .kv-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.kv .kv-card{background:#fff;border:1px solid var(--kv-line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.kv .kv-card p{color:var(--kv-text)}
+.kv .kv-card .kv-link{margin-top:auto;font-size:14px}
+.kv .kv-tip{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:24px;padding:20px 24px;border-radius:16px;background:#f6efe2}
+.kv .kv-tip b{font:700 11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#7a5414}
+.kv .kv-tip span{font-size:15px;line-height:1.6;color:#4b3b1c}
+.kv .kv-included{margin-top:24px;background:#fff;border:1px solid var(--kv-line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.kv .kv-included-t{color:var(--kv-teal)}.kv .kv-included-t strong{font-weight:600}
+.kv .kv-checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
+.kv .kv-checks li{display:flex;gap:10px;align-items:flex-start;color:var(--kv-text);margin:0}
+.kv .kv-checks svg{flex:none;margin-top:5px}
+.kv .kv-included .belly-note{padding-top:14px;border-top:1px solid #e4ecea;color:var(--kv-muted)}
+.kv .kv-steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.kv .kv-steps li{border:1px solid var(--kv-line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;margin:0}
+.kv .kv-num{width:32px;height:32px;border-radius:50%;background:var(--kv-teal);color:#fff;display:flex;align-items:center;justify-content:center;font:700 13px "DM Mono",monospace}
+.kv .kv-steps b{font-size:16px;color:var(--kv-teal)}
+.kv .kv-step-d{font-size:15px;line-height:1.65;color:var(--kv-text)}
+.kv .kv-safety-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:center}
+.kv .kv-safety-text{display:flex;flex-direction:column;gap:14px;min-width:0}
+.kv .kv-safety-text>p{color:var(--kv-text)}
+.kv .kv-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--kv-line);font-size:14px;font-weight:600;color:var(--kv-teal)}
+.kv .kv-points{overflow:hidden;border-top:1px solid var(--kv-line);border-bottom:1px solid var(--kv-line);margin-top:6px}
+.kv .kv-track{display:flex;transition:transform .6s ease}
+.kv .kv-point{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:16px 0;display:flex;flex-direction:column;gap:4px}
+.kv .kv-count{font:700 11px "DM Mono",monospace;letter-spacing:.12em;color:var(--kv-gold)}
+.kv .kv-point b{font-size:16px;color:var(--kv-teal)}
+.kv .kv-point-d{font-size:15px;line-height:1.55;color:var(--kv-text)}
+.kv .kv-safety .kv-ctrl{margin-left:-14px;margin-top:2px}
+.kv .kv-doc{margin:0;display:flex;flex-direction:column;gap:12px}
+.kv .kv-doc img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:20px;border:1px solid var(--kv-line);box-sizing:border-box;background:#eef1f0}
+.kv .kv-doc-name{display:block;font-family:"Playfair Display",Georgia,serif;font-size:18px;line-height:1.3;color:var(--kv-teal)}
+.kv .kv-doc-role{display:block;margin-top:3px;font:500 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--kv-gold)}
+.kv .kv-doc-card{display:none}
+.kv .kv-reviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.kv .kv-review{margin:0;background:#fff;border:1px solid var(--kv-line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.kv .kv-review blockquote{margin:0;font-size:16px;line-height:1.7;color:var(--kv-text)}
+.kv .kv-review figcaption{font-size:14px;font-weight:600;color:var(--kv-teal)}
+.kv .kv-after{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 24px}
+.kv .kv-areas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+.kv .kv-areas h2{font-size:28px!important}
+.kv .kv-areas p{margin-top:12px;color:var(--kv-text)}
+.kv .kv-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.kv .kv-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;box-sizing:border-box;border:1px solid var(--kv-line);border-radius:999px;background:#fff;font-size:14px;color:var(--kv-teal);text-decoration:none}
+.kv .kv-chip:hover{border-color:#c28e38}
+.kv .kv-chip.is-here{min-height:40px;background:var(--kv-teal);border-color:var(--kv-teal);color:#fff}
+.kv .kv-faq{border-top:1px solid var(--kv-line)}
+.kv .kv-faq details{border-bottom:1px solid var(--kv-line);padding:0}
+.kv .kv-faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;list-style:none;color:var(--kv-teal)}
+.kv .kv-faq summary::-webkit-details-marker{display:none}
+.kv .kv-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;color:var(--kv-gold);transition:transform .2s}
+.kv .kv-faq details[open] summary::after{transform:rotate(45deg)}
+.kv .kv-faq details p{margin:0 0 20px;color:var(--kv-text)}
+.kv .kv-book{background:var(--kv-teal)}
+.kv .kv-book-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.kv .kv-book-text{display:flex;flex-direction:column;gap:16px}
+.kv .kv-book h2{color:#fff}
+.kv .kv-book .eyebrow{color:#e2bd73}
+.kv .kv-book-text p{color:#d6e7e3}
+.kv .kv-book-text .belly-note{color:#b7d0cb}
+.kv .kv-form{background:#fff;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.kv .kv-field{display:flex;flex-direction:column;gap:6px}
+.kv .kv-field label{font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--kv-teal)}
+.kv .kv-field input,.kv .kv-field textarea{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1px solid #c9dad6;border-radius:12px;font:16px/1.5 "DM Sans",Arial,sans-serif;color:var(--kv-teal);background:#fff}
+.kv .kv-field textarea{min-height:96px;resize:vertical}
+.kv .kv-field input::placeholder,.kv .kv-field textarea::placeholder{color:#7d918f}
+.kv .kv-send{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:var(--kv-teal);color:#fff;font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.kv .kv-form .belly-note{color:var(--kv-muted)}
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:900;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 10px;box-sizing:border-box;border-radius:999px;background:#133e3d;color:#fff;text-decoration:none;box-shadow:0 0 0 2px #fff,0 10px 28px rgba(14,47,46,.35)}
+.wa-float:hover{background:#0e2f2e;color:#fff}
+.wa-float .wa-i{flex:none;width:38px;height:38px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center}
+.wa-float .wa-t{display:flex;flex-direction:column;gap:1px;line-height:1.3}
+.wa-float .wa-t b{font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.wa-float .wa-t span{font-size:12px;color:#b7d0cb}
+footer.kv-footer{background:#0e2f2e!important;padding:64px 0 104px!important;margin:0!important;border:0!important;color:#b7d0cb}
+footer.kv-footer a{text-decoration:none}
+footer.kv-footer h2{margin:0;font:700 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.kv-foot{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:40px}
+.kv-foot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 40px}
+.kv-foot-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kv-foot-brand{display:flex;align-items:center;gap:12px;color:#fff}
+.kv-foot-brand img{width:44px;height:44px;border-radius:50%}
+.kv-foot-brand strong{font:400 24px "Playfair Display",Georgia,serif;color:#fff}
+.kv-foot-tag{font:400 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#e2bd73}
+.kv-foot-p{font-size:14px;line-height:1.65;color:#b7d0cb}
+.kv-foot-row{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:#fff}
+.kv-foot-row svg{flex:none;margin-top:1px}
+.kv-foot-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.kv-foot-list a{font-size:14px;line-height:1.5;color:#b7d0cb}
+.kv-foot-list a:hover,.kv-foot-row:hover{color:#fff}
+.kv-foot-social{display:flex;gap:10px;flex-wrap:wrap}
+.kv-foot-social a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:13px;color:#fff}
+.kv-foot-pay{border-top:1px solid rgba(255,255,255,.14);padding-top:28px;display:flex;flex-direction:column;gap:12px}
+.kv-pay{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.kv-pay-logo{display:flex;align-items:center;justify-content:center;width:84px;height:40px;box-sizing:border-box;border-radius:8px;background:#fff}
+.kv-pay-logo svg{display:block;width:62px;height:26px}
+.kv-pay-chip{display:inline-flex;align-items:center;height:40px;padding:0 14px;box-sizing:border-box;border:1px solid rgba(255,255,255,.28);border-radius:8px;font-size:13px;color:#fff}
+.kv-foot-legal{border-top:1px solid rgba(255,255,255,.14);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:400 10px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#9fbab5}
+@media (max-width:1024px){.kv .kv-trust-grid,.kv .kv-cards,.kv .kv-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.kv .kv-checks{grid-template-columns:repeat(2,minmax(0,1fr))}.kv-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.kv .kv-hero-grid,.kv .kv-safety-grid,.kv .kv-book-grid,.kv .kv-areas,.kv .kv-reviews{grid-template-columns:minmax(0,1fr)}.kv .kv-slider{justify-self:stretch;max-width:none}.kv .kv-doc{display:none}.kv .kv-doc-card{display:flex;align-items:center;gap:14px;margin:0;padding:12px 14px;border:1px solid var(--kv-line);border-radius:16px;background:#fff}.kv .kv-doc-card img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}.kv .kv-doc-card .kv-doc-name{font-size:17px}.kv .kv-doc-card .kv-doc-role{font-size:10px}}
+@media (max-width:768px){body{padding-bottom:0!important}.kv section{padding:48px 0}.kv .kv-hero{padding:32px 0 28px}.kv .kv-trust{padding:28px 0}.kv .kv-trust-grid{gap:22px 16px}.kv .kv-trust-item{flex-direction:column;gap:8px}.kv .kv-trust-item svg{width:28px;height:28px}.kv .kv-trust-t{font-size:11px}.kv .kv-trust-d{font-size:13px}.kv .kv-cards,.kv .kv-steps,.kv .kv-checks,.kv-foot-grid{grid-template-columns:minmax(0,1fr)}.kv .kv-actions{flex-direction:column}.kv .kv-actions a{width:100%}.kv .kv-form{padding:22px}footer.kv-footer{padding:40px 0 104px!important}.wa-float{right:14px;bottom:14px}}
+@media (prefers-reduced-motion:reduce){.kv .kv-frame img,.kv .kv-track,.kv .kv-dot span{transition:none}}
+</style>
+<style id="ivh-hub">
+.kv .ivh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.kv .ivh-card{background:#fff;border:1px solid var(--kv-line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:96px}
+.kv .ivh-card h3 a{color:inherit;text-decoration:none}
+.kv .ivh-card p{color:var(--kv-text)}
+.kv .ivh-foot{margin-top:auto;padding-top:16px;border-top:1px solid #e4ecea;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kv .ivh-price{font:700 18px "DM Sans",sans-serif;color:var(--kv-teal)}
+.kv .ivh-tag{display:inline-flex;align-self:flex-start;padding:4px 10px;border-radius:999px;background:#f6efe2;color:#7a5414;font:700 10px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.kv .ivh-ing{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.kv .ivh-ing li{display:flex;gap:10px;align-items:flex-start;color:var(--kv-text);margin:0;font-size:15px!important;line-height:1.6!important}
+.kv .ivh-ing li strong{color:var(--kv-teal);font-weight:600}
+.kv .ivh-ing svg{flex:none;margin-top:4px}
+.kv .ivh-card .kv-link{font-size:14px}
+.kv .ivh-sec{padding:80px 0}
+.kv .ivh-reviews{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kv .ivh-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kv .ivh-chips .kv-chip{justify-content:center;text-align:center}
+@media (max-width:1024px){.kv .ivh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kv .ivh-chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1024px){.kv .ivh-reviews{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.kv .ivh-grid{grid-template-columns:minmax(0,1fr)}.kv .ivh-chips{grid-template-columns:repeat(2,minmax(0,1fr))}.kv .ivh-sec{padding:56px 0}}
+</style>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -746,325 +907,184 @@ main .belly-btn,main a.btn-cta,main button{font-family:"DM Mono",monospace!impor
   </div>
 </header>
 <main id="main">
-<style>
-.hub-quick{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;color:#133e3d}
-.hub-quick li::before{content:"✓ ";color:#b8862b;font-weight:700}
-.hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
-.hub-card{background:#fff;border:1px solid #d8e6e4;border-radius:14px;padding:22px;display:flex;flex-direction:column}
-.hub-card h3{font:500 20px/1.25 "Playfair Display",Georgia,serif;margin:0 0 8px;color:#133e3d}
-.hub-card h3 a{color:inherit;text-decoration:none}
-.hub-desc{font-size:14px;line-height:1.7;color:#405c5a;margin:0 0 12px}
-.hub-inc{margin:0 0 16px;padding-left:18px;font-size:13px;color:#405c5a;line-height:1.6}
-.hub-foot{margin-top:auto;display:flex;align-items:baseline;gap:8px;border-top:1px solid #e4ecea;padding-top:14px}
-.hub-price{font-weight:700;color:#133e3d;font-size:16px}
-.hub-sub{font-size:12px;color:#5b7472}
-.hub-link{margin-top:10px;font-size:14px;font-weight:600;color:#133e3d}
-.hub-steps{counter-reset:s;list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.hub-steps li{counter-increment:s;background:#fff;border:1px solid #d8e6e4;border-radius:14px;padding:20px;font-size:14px;line-height:1.7;color:#405c5a}
-.hub-steps li::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#133e3d;color:#fff;font-weight:700;margin-bottom:10px}
-.hub-steps b{display:block;color:#133e3d;font-size:15px;margin-bottom:4px}
-.hub-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.hub-chip{border:1px solid #d8e6e4;border-radius:999px;padding:8px 16px;font-size:14px;color:#133e3d;text-decoration:none;background:#fff}
-.hub-chip:hover{border-color:#b8862b}
-.pk-detail{border-top:1px solid #d8e6e4;padding:28px 0 8px;margin-top:8px;scroll-margin-top:90px}
-.pk-detail h3{font:500 26px/1.2 "Playfair Display",Georgia,serif;color:#133e3d;margin:0 0 6px}
-.pk-price{font-weight:700;color:#133e3d;font-size:17px;margin:0 0 12px}
-.pk-price span{font-size:12px;font-weight:400;color:#5b7472}
-.pk-detail h4{font-size:15px;color:#133e3d;margin:18px 0 6px}
-.pk-list{margin:0;padding-left:18px;font-size:14px;line-height:1.7;color:#405c5a}
-.pk-list li{margin:4px 0}
-.pk-list strong{color:#133e3d}
-.pk-ticks{list-style:none;padding-left:0}
-.pk-ticks li::before{content:"✓ ";color:#b8862b;font-weight:700}
-.pk-detail .belly-btn{margin-top:14px}
-</style>
 <nav aria-label="Breadcrumb" class="dw-crumbs"><a href="https://www.dripwellbali.com/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">IV Drip Bali</span></nav>
-<section class="belly-hero">
-<div class="wrap belly-hero-grid">
-<div>
+<div class="kv">
+<section class="kv-hero">
+<div class="kv-wrap kv-hero-grid">
+<div class="kv-hero-text">
 <div class="eyebrow">Mobile IV Therapy · Bali</div>
 <h1>IV Drip in Bali</h1>
 <p>Dripwell Bali brings IV drip therapy to your villa, hotel or residence in Bali. You do not need to travel to a clinic: we come to you.</p>
-<ul class="hub-quick"><li>Available 24/7</li><li>Rated 5.0 on <a href="https://maps.app.goo.gl/pkGnDAKp4qALJbZq5" rel="noopener noreferrer" target="_blank">Google reviews</a></li></ul>
-<div class="belly-actions">
-<a class="belly-btn primary" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali%2C%20I%20would%20like%20to%20check%20availability%20for%20IV%20drip%20in%20Bali." rel="noopener noreferrer" target="_blank">Book Now</a>
-<a class="belly-btn secondary" href="#packages">See Packages &amp; Prices</a>
+<p>Every guest sees the doctor first, and a drip is only given when it is the right choice.</p>
+<div class="kv-actions">
+<a class="btn-cta" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali%2C%20I%20would%20like%20to%20check%20availability%20for%20IV%20drip%20in%20Bali." target="_blank" rel="noopener noreferrer">Book Now</a>
+<a class="kv-btn-outline" href="#packages">See packages &amp; prices</a>
 </div>
+<p class="belly-note">Available 24/7 · Rated 5.0 on <a class="kv-link" href="https://maps.app.goo.gl/pkGnDAKp4qALJbZq5" target="_blank" rel="noopener noreferrer">Google reviews</a></p>
 </div>
+<div class="kv-slider" data-slider="hero" data-ms="4000">
+<div class="kv-frame">
+<img class="is-on" data-slide data-cap="A drip in a bamboo villa" src="https://www.dripwellbali.com/real-visits/visit-6-720.webp" srcset="https://www.dripwellbali.com/real-visits/visit-6-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-6-720.webp 720w" sizes="(max-width: 860px) 92vw, 480px" width="720" height="960" alt="A drip set up in a bamboo villa" decoding="async" fetchpriority="high"><img class="" data-slide data-cap="dr. Florensa with guests after a late-night visit" src="https://www.dripwellbali.com/real-visits/visit-doc-1-720.webp" srcset="https://www.dripwellbali.com/real-visits/visit-doc-1-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-doc-1-720.webp 720w" sizes="(max-width: 860px) 92vw, 480px" width="720" height="960" alt="dr. Florensa with guests after a late-night visit" decoding="async" loading="lazy"><img class="" data-slide data-cap="A smile from a guest during her visit" src="https://www.dripwellbali.com/real-visits/visit-doc-2-720.webp" srcset="https://www.dripwellbali.com/real-visits/visit-doc-2-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-doc-2-720.webp 720w" sizes="(max-width: 860px) 92vw, 480px" width="720" height="960" alt="A guest and our doctor smiling during a visit" decoding="async" loading="lazy"><img class="" data-slide data-cap="Setting up a drip on a villa terrace" src="https://www.dripwellbali.com/real-visits/visit-1-720.webp" srcset="https://www.dripwellbali.com/real-visits/visit-1-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-1-720.webp 720w" sizes="(max-width: 860px) 92vw, 480px" width="720" height="960" alt="Setting up a drip on a villa terrace" decoding="async" loading="lazy"><img class="" data-slide data-cap="Our nurse at a villa visit" src="https://www.dripwellbali.com/real-visits/visit-nurse-720.webp" srcset="https://www.dripwellbali.com/real-visits/visit-nurse-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-nurse-720.webp 720w" sizes="(max-width: 860px) 92vw, 480px" width="720" height="960" alt="Our nurse at a villa visit" decoding="async" loading="lazy"><img class="" data-slide data-cap="Feeling better during the drip" src="https://www.dripwellbali.com/real-visits/visit-guest-smile-720.webp" srcset="https://www.dripwellbali.com/real-visits/visit-guest-smile-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-guest-smile-720.webp 720w" sizes="(max-width: 860px) 92vw, 480px" width="720" height="960" alt="A guest feeling better during her drip" decoding="async" loading="lazy">
+<span class="kv-cap" data-caption>A drip in a bamboo villa</span>
 </div>
-</section>
-<section class="belly-section" id="packages">
-<div class="wrap">
-<div class="eyebrow">Choose your treatment</div>
-<h2>IV Drip Packages in Bali</h2>
-<p>Prices include the 15% discount with code SAVE15. Pick the package that matches how you feel.</p>
-<div class="hub-grid">
-<article class="hub-card">
-<h3><a href="#bali-belly">Bali Belly</a></h3>
-<p class="hub-desc">For stomach upset and travel-related tummy trouble, with IV rehydration after a doctor check.</p>
-<div class="hub-foot"><span class="hub-price">Rp 1.721.250</span></div>
-<a class="hub-link" href="#bali-belly">See what is in it</a>
-</article>
-<article class="hub-card">
-<h3><a href="#hangover">Hangover</a></h3>
-<p class="hub-desc">For headache, nausea and dehydration after a big night out.</p>
-<div class="hub-foot"><span class="hub-price">Rp 2.103.750</span></div>
-<a class="hub-link" href="#hangover">See what is in it</a>
-</article>
-<article class="hub-card">
-<h3><a href="#flu-relief">Flu Relief</a></h3>
-<p class="hub-desc">For nasal congestion, sore throat, body aches and fatigue.</p>
-<div class="hub-foot"><span class="hub-price">Rp 1.572.500</span></div>
-<a class="hub-link" href="#flu-relief">See what is in it</a>
-</article>
-<article class="hub-card">
-<h3><a href="#rapid-fever-relief">Rapid Fever Relief</a></h3>
-<p class="hub-desc">For high fever, with electrolytes and fever control under doctor care.</p>
-<div class="hub-foot"><span class="hub-price">Rp 2.656.250</span></div>
-<a class="hub-link" href="#rapid-fever-relief">See what is in it</a>
-</article>
-<article class="hub-card">
-<h3><a href="#jetlag-recovery">Jetlag Recovery</a></h3>
-<p class="hub-desc">For travel fatigue, poor sleep and dehydration after long flights.</p>
-<div class="hub-foot"><span class="hub-price">Rp 828.750</span></div>
-<a class="hub-link" href="#jetlag-recovery">See what is in it</a>
-</article>
-<article class="hub-card">
-<h3><a href="#energy-booster">Energy Booster</a></h3>
-<p class="hub-desc">For fatigue, low energy and burnout, with a multivitamin drip.</p>
-<div class="hub-foot"><span class="hub-price">Rp 1.976.250</span></div>
-<a class="hub-link" href="#energy-booster">See what is in it</a>
-</article>
-<article class="hub-card">
-<h3><a href="#immune-booster-basic">Immune Booster Basic</a></h3>
-<p class="hub-desc">A simple immune boost with vitamin C and hydration.</p>
-<div class="hub-foot"><span class="hub-price">Rp 1.147.500</span></div>
-<a class="hub-link" href="#immune-booster-basic">See what is in it</a>
-</article>
-<article class="hub-card">
-<h3><a href="#immune-booster-standard">Immune Booster Standard</a></h3>
-<p class="hub-desc">For exhaustion and recovery, with B vitamins and a multivitamin.</p>
-<div class="hub-foot"><span class="hub-price">Rp 2.231.250</span></div>
-<a class="hub-link" href="#immune-booster-standard">See what is in it</a>
-</article>
-<article class="hub-card">
-<h3><a href="#ultimate-immune-booster">Ultimate Immune Booster</a></h3>
-<p class="hub-desc">The most complete option, with vitamin C, B-complex and multivitamin in one drip.</p>
-<div class="hub-foot"><span class="hub-price">Rp 2.486.250</span></div>
-<a class="hub-link" href="#ultimate-immune-booster">See what is in it</a>
-</article>
+<div class="kv-ctrl"><button type="button" class="kv-dot" data-dot="0" aria-label="Show photo 1" aria-current="true"><span></span></button><button type="button" class="kv-dot" data-dot="1" aria-label="Show photo 2"><span></span></button><button type="button" class="kv-dot" data-dot="2" aria-label="Show photo 3"><span></span></button><button type="button" class="kv-dot" data-dot="3" aria-label="Show photo 4"><span></span></button><button type="button" class="kv-dot" data-dot="4" aria-label="Show photo 5"><span></span></button><button type="button" class="kv-dot" data-dot="5" aria-label="Show photo 6"><span></span></button><button type="button" class="kv-toggle" data-toggle aria-label="Pause photos"><svg class="i-pause" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#133e3d" stroke-width="2.4" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#133e3d"><path d="M7 4.5v15l13-7.5z"/></svg></button></div>
 </div>
 </div>
 </section>
-<section class="belly-section soft">
-<div class="wrap">
-<div class="eyebrow">Ingredients</div>
-<h2>What is in each IV drip</h2>
-<article class="pk-detail" id="bali-belly">
-<h3>Bali Belly</h3>
-<ul class="pk-list"><li><strong>Electrolyte solution:</strong> Rapidly replaces lost essential salts and fluids to reverse acute dehydration from gastroenteritis.</li><li><strong>Anti-nausea:</strong> Calms gut lining irritation and helps ease persistent nausea.</li><li><strong>Anti-vomiting:</strong> Fast-acting intravenous anti-emetic that halts repeated vomiting so your body can rest.</li><li><strong>Stomach protector:</strong> Shields the gastric mucosa from acid damage and calms indigestion.</li><li><strong>Stomach ache relief:</strong> Relieves painful abdominal spasms, bloating and intestinal cramping.</li><li><strong>Vitamin B complex:</strong> Supports energy output and gut nerve function.</li></ul>
-<a class="hub-link" href="https://www.dripwellbali.com/bali-belly-package/">Full package page</a>
-</article>
-<article class="pk-detail" id="hangover">
-<h3>Hangover</h3>
-<ul class="pk-list"><li><strong>Electrolyte solution:</strong> Restores blood volume and fluid balance that alcohol has depleted.</li><li><strong>Anti-nausea:</strong> Helps ease nausea and settle an upset stomach.</li><li><strong>Anti-vomiting:</strong> Fast-acting intravenous antiemetic to help settle dry heaving and vomiting.</li><li><strong>Stomach protector:</strong> Calms stomach acidity, protects the gastric lining and prevents heartburn.</li><li><strong>Multivitamin:</strong> Essential vitamins to help replenish what your body uses up after drinking.</li></ul>
-<a class="hub-link" href="https://www.dripwellbali.com/hangover-package/">Full package page</a>
-</article>
-<article class="pk-detail" id="flu-relief">
-<h3>Flu Relief</h3>
-<ul class="pk-list"><li><strong>Saline solution:</strong> Helps restore fluid balance, clears dehydration and supports absorption.</li><li><strong>Stomach protector:</strong> Protects the stomach lining and helps prevent nausea caused by medication.</li><li><strong>Anti-inflammation:</strong> Helps ease headache, joint and muscle aches, and sore throat pain.</li><li><strong>Vitamin B complex:</strong> Supports energy output and nerve function.</li><li><strong>Vitamin C:</strong> A high-potency antioxidant that supports the body&#x27;s natural defences.</li></ul>
-<a class="hub-link" href="https://www.dripwellbali.com/flu-relief-package/">Full package page</a>
-</article>
-<article class="pk-detail" id="rapid-fever-relief">
-<h3>Rapid Fever Relief</h3>
-<ul class="pk-list"><li><strong>Electrolyte solution:</strong> Rebalances essential salts and fluids lost through fever sweating.</li><li><strong>Stomach protector:</strong> Guards the gastric lining and eases stomach upset from medication.</li><li><strong>Fever reducer:</strong> Fast-acting intravenous medication to lower temperature and ease severe body aches.</li><li><strong>Multivitamin:</strong> Full-spectrum vitamins to replenish energy and support recovery.</li></ul>
-<a class="hub-link" href="https://www.dripwellbali.com/fever-package/">Full package page</a>
-</article>
-<article class="pk-detail" id="jetlag-recovery">
-<h3>Jetlag Recovery</h3>
-<ul class="pk-list"><li><strong>Saline solution:</strong> Restores fluid balance lost in cabin air and long-haul flights.</li><li><strong>Stomach protector:</strong> Calms stomach irritation and reduces travel-related acidity.</li><li><strong>Vitamin B complex:</strong> Supports energy output and nervous system balance.</li></ul>
-<a class="hub-link" href="https://www.dripwellbali.com/jetlag-package/">Full package page</a>
-</article>
-<article class="pk-detail" id="energy-booster">
-<h3>Energy Booster</h3>
-<ul class="pk-list"><li><strong>Saline solution:</strong> Restores fluid balance and supports nutrient distribution.</li><li><strong>Stomach protector:</strong> Shields the gastric lining and supports comfortable nutrient absorption.</li><li><strong>Multivitamin:</strong> A full set of vitamins to support energy production and stamina.</li></ul>
-<a class="hub-link" href="https://www.dripwellbali.com/energy-booster-package/">Full package page</a>
-</article>
-<article class="pk-detail" id="immune-booster-basic">
-<h3>Immune Booster Basic</h3>
-<ul class="pk-list"><li><strong>Saline solution:</strong> Provides IV fluid to restore fluid balance and support recovery.</li><li><strong>Stomach protector:</strong> Protects the gastric lining, reduces acidity and supports stomach comfort.</li><li><strong>Vitamin C:</strong> A powerful antioxidant that supports immune cells and recovery.</li></ul>
-<a class="hub-link" href="https://www.dripwellbali.com/immune-booster-basic/">Full package page</a>
-</article>
-<article class="pk-detail" id="immune-booster-standard">
-<h3>Immune Booster Standard</h3>
-<ul class="pk-list"><li><strong>Saline solution:</strong> Replenishes electrolytes and restores blood volume.</li><li><strong>Stomach protector:</strong> Guards the stomach lining against acidity and supports digestion.</li><li><strong>Vitamin B complex:</strong> B1, B2, B6 and B12 to support energy production and reduce fatigue.</li><li><strong>Multivitamin:</strong> Full-spectrum micronutrients that support immune cell function.</li></ul>
-<a class="hub-link" href="https://www.dripwellbali.com/immune-booster-standard-package/">Full package page</a>
-</article>
-<article class="pk-detail" id="ultimate-immune-booster">
-<h3>Ultimate Immune Booster</h3>
-<ul class="pk-list"><li><strong>Saline solution:</strong> Replenishes electrolytes and restores blood volume.</li><li><strong>Stomach protector:</strong> Guards the stomach lining against acidity and supports digestion.</li><li><strong>Vitamin B complex:</strong> B1, B2, B6 and B12 to restore nerve nutrients and ease brain fog.</li><li><strong>Multivitamin:</strong> Full-spectrum micronutrients and coenzymes that support overall vitality.</li><li><strong>Vitamin C:</strong> A high-potency antioxidant that supports immune health.</li></ul>
-<a class="hub-link" href="https://www.dripwellbali.com/ultimate-immune-booster/">Full package page</a>
-</article>
+
+<section class="kv-trust" aria-label="Why guests book Dripwell Bali">
+<div class="kv-wrap kv-trust-grid">
+<div class="kv-trust-item"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d9a94f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h2a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="17" cy="8" r="2.5"/><path d="M15.5 13.6A4 4 0 0 1 21.5 17v3"/></svg><div><span class="kv-trust-t">Doctor and nurse</span><span class="kv-trust-d">Both come to every treatment. The doctor checks you before any IV.</span></div></div><div class="kv-trust-item"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d9a94f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9.5 2.5h5"/></svg><div><span class="kv-trust-t">30–60 minutes</span><span class="kv-trust-d">Usual arrival time, depending on your area and traffic. We confirm on WhatsApp.</span></div></div><div class="kv-trust-item"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d9a94f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg><div><span class="kv-trust-t">Final prices</span><span class="kv-trust-d">The price on this page is what you pay. No extra fees.</span></div></div><div class="kv-trust-item"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d9a94f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><div><span class="kv-trust-t">Insurance report</span><span class="kv-trust-d">Free with Bali Belly, Flu and Fever packages. On request for others.</span></div></div>
 </div>
 </section>
-<section class="belly-section">
-<div class="wrap">
-<div class="eyebrow">How a visit works</div>
-<h2>From message to treatment</h2>
-<ol class="hub-steps">
-<li><b>Send your details</b>Message us on WhatsApp with your area, address and the package you want.</li>
-<li><b>Doctor and nurse arrive</b>The team comes to you, usually within 30 to 60 minutes depending on the area and traffic.</li>
-<li><b>Doctor assessment</b>The doctor checks you first and recommends the option that fits, or none at all.</li>
-<li><b>Treatment at your villa</b>The drip is given where you are staying, usually while you rest.</li>
+
+<section class="ivh-sec" id="packages">
+<div class="kv-wrap">
+<div class="kv-head"><div class="eyebrow">Choose your treatment</div><h2>IV Drip Packages in Bali</h2><p>Prices include the 15% discount with code SAVE15. Pick the package that matches how you feel.</p></div>
+<div class="ivh-grid">
+<article class="ivh-card"><h3><a href="#bali-belly">Bali Belly</a></h3><p>For stomach upset and travel-related tummy trouble, with IV rehydration after a doctor check.</p><div class="ivh-foot"><span class="ivh-price">Rp 1.721.250</span><a class="kv-link" href="#bali-belly">See what is in it</a></div></article><article class="ivh-card"><h3><a href="#hangover">Hangover</a></h3><p>For headache, nausea and dehydration after a big night out.</p><div class="ivh-foot"><span class="ivh-price">Rp 2.103.750</span><a class="kv-link" href="#hangover">See what is in it</a></div></article><article class="ivh-card"><h3><a href="#flu-relief">Flu Relief</a></h3><p>For nasal congestion, sore throat, body aches and fatigue.</p><div class="ivh-foot"><span class="ivh-price">Rp 1.572.500</span><a class="kv-link" href="#flu-relief">See what is in it</a></div></article><article class="ivh-card"><h3><a href="#rapid-fever-relief">Rapid Fever Relief</a></h3><p>For high fever, with electrolytes and fever control under doctor care.</p><div class="ivh-foot"><span class="ivh-price">Rp 2.656.250</span><a class="kv-link" href="#rapid-fever-relief">See what is in it</a></div></article><article class="ivh-card"><h3><a href="#jetlag-recovery">Jetlag Recovery</a></h3><p>For travel fatigue, poor sleep and dehydration after long flights.</p><div class="ivh-foot"><span class="ivh-price">Rp 828.750</span><a class="kv-link" href="#jetlag-recovery">See what is in it</a></div></article><article class="ivh-card"><h3><a href="#energy-booster">Energy Booster</a></h3><p>For fatigue, low energy and burnout, with a multivitamin drip.</p><div class="ivh-foot"><span class="ivh-price">Rp 1.976.250</span><a class="kv-link" href="#energy-booster">See what is in it</a></div></article><article class="ivh-card"><h3><a href="#immune-booster-basic">Immune Booster Basic</a></h3><p>A simple immune boost with vitamin C and hydration.</p><div class="ivh-foot"><span class="ivh-price">Rp 1.147.500</span><a class="kv-link" href="#immune-booster-basic">See what is in it</a></div></article><article class="ivh-card"><h3><a href="#immune-booster-standard">Immune Booster Standard</a></h3><p>For exhaustion and recovery, with B vitamins and a multivitamin.</p><div class="ivh-foot"><span class="ivh-price">Rp 2.231.250</span><a class="kv-link" href="#immune-booster-standard">See what is in it</a></div></article><article class="ivh-card"><h3><a href="#ultimate-immune-booster">Ultimate Immune Booster</a></h3><p>The most complete option, with vitamin C, B-complex and multivitamin in one drip.</p><div class="ivh-foot"><span class="ivh-price">Rp 2.486.250</span><a class="kv-link" href="#ultimate-immune-booster">See what is in it</a></div></article>
+</div>
+</div>
+</section>
+
+<section class="kv-soft ivh-sec">
+<div class="kv-wrap">
+<div class="kv-head"><div class="eyebrow">Ingredients</div><h2>What is in each IV drip</h2></div>
+<div class="ivh-grid">
+<article class="ivh-card" id="bali-belly"><span class="ivh-tag">Rp 1.721.250</span><h3>Bali Belly</h3><ul class="ivh-ing"><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Electrolyte solution:</strong> Rapidly replaces lost essential salts and fluids to reverse acute dehydration from gastroenteritis.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Anti-nausea:</strong> Calms gut lining irritation and helps ease persistent nausea.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Anti-vomiting:</strong> Fast-acting intravenous anti-emetic that halts repeated vomiting so your body can rest.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Stomach protector:</strong> Shields the gastric mucosa from acid damage and calms indigestion.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Stomach ache relief:</strong> Relieves painful abdominal spasms, bloating and intestinal cramping.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Vitamin B complex:</strong> Supports energy output and gut nerve function.</span></li></ul><div class="ivh-foot"><a class="kv-link" href="https://www.dripwellbali.com/bali-belly-package/">Full package page</a></div></article><article class="ivh-card" id="hangover"><span class="ivh-tag">Rp 2.103.750</span><h3>Hangover</h3><ul class="ivh-ing"><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Electrolyte solution:</strong> Restores blood volume and fluid balance that alcohol has depleted.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Anti-nausea:</strong> Helps ease nausea and settle an upset stomach.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Anti-vomiting:</strong> Fast-acting intravenous antiemetic to help settle dry heaving and vomiting.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Stomach protector:</strong> Calms stomach acidity, protects the gastric lining and prevents heartburn.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Multivitamin:</strong> Essential vitamins to help replenish what your body uses up after drinking.</span></li></ul><div class="ivh-foot"><a class="kv-link" href="https://www.dripwellbali.com/hangover-package/">Full package page</a></div></article><article class="ivh-card" id="flu-relief"><span class="ivh-tag">Rp 1.572.500</span><h3>Flu Relief</h3><ul class="ivh-ing"><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Saline solution:</strong> Helps restore fluid balance, clears dehydration and supports absorption.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Stomach protector:</strong> Protects the stomach lining and helps prevent nausea caused by medication.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Anti-inflammation:</strong> Helps ease headache, joint and muscle aches, and sore throat pain.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Vitamin B complex:</strong> Supports energy output and nerve function.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Vitamin C:</strong> A high-potency antioxidant that supports the body&#x27;s natural defences.</span></li></ul><div class="ivh-foot"><a class="kv-link" href="https://www.dripwellbali.com/flu-relief-package/">Full package page</a></div></article><article class="ivh-card" id="rapid-fever-relief"><span class="ivh-tag">Rp 2.656.250</span><h3>Rapid Fever Relief</h3><ul class="ivh-ing"><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Electrolyte solution:</strong> Rebalances essential salts and fluids lost through fever sweating.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Stomach protector:</strong> Guards the gastric lining and eases stomach upset from medication.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Fever reducer:</strong> Fast-acting intravenous medication to lower temperature and ease severe body aches.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Multivitamin:</strong> Full-spectrum vitamins to replenish energy and support recovery.</span></li></ul><div class="ivh-foot"><a class="kv-link" href="https://www.dripwellbali.com/fever-package/">Full package page</a></div></article><article class="ivh-card" id="jetlag-recovery"><span class="ivh-tag">Rp 828.750</span><h3>Jetlag Recovery</h3><ul class="ivh-ing"><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Saline solution:</strong> Restores fluid balance lost in cabin air and long-haul flights.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Stomach protector:</strong> Calms stomach irritation and reduces travel-related acidity.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Vitamin B complex:</strong> Supports energy output and nervous system balance.</span></li></ul><div class="ivh-foot"><a class="kv-link" href="https://www.dripwellbali.com/jetlag-package/">Full package page</a></div></article><article class="ivh-card" id="energy-booster"><span class="ivh-tag">Rp 1.976.250</span><h3>Energy Booster</h3><ul class="ivh-ing"><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Saline solution:</strong> Restores fluid balance and supports nutrient distribution.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Stomach protector:</strong> Shields the gastric lining and supports comfortable nutrient absorption.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Multivitamin:</strong> A full set of vitamins to support energy production and stamina.</span></li></ul><div class="ivh-foot"><a class="kv-link" href="https://www.dripwellbali.com/energy-booster-package/">Full package page</a></div></article><article class="ivh-card" id="immune-booster-basic"><span class="ivh-tag">Rp 1.147.500</span><h3>Immune Booster Basic</h3><ul class="ivh-ing"><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Saline solution:</strong> Provides IV fluid to restore fluid balance and support recovery.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Stomach protector:</strong> Protects the gastric lining, reduces acidity and supports stomach comfort.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Vitamin C:</strong> A powerful antioxidant that supports immune cells and recovery.</span></li></ul><div class="ivh-foot"><a class="kv-link" href="https://www.dripwellbali.com/immune-booster-basic/">Full package page</a></div></article><article class="ivh-card" id="immune-booster-standard"><span class="ivh-tag">Rp 2.231.250</span><h3>Immune Booster Standard</h3><ul class="ivh-ing"><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Saline solution:</strong> Replenishes electrolytes and restores blood volume.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Stomach protector:</strong> Guards the stomach lining against acidity and supports digestion.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Vitamin B complex:</strong> B1, B2, B6 and B12 to support energy production and reduce fatigue.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Multivitamin:</strong> Full-spectrum micronutrients that support immune cell function.</span></li></ul><div class="ivh-foot"><a class="kv-link" href="https://www.dripwellbali.com/immune-booster-standard-package/">Full package page</a></div></article><article class="ivh-card" id="ultimate-immune-booster"><span class="ivh-tag">Rp 2.486.250</span><h3>Ultimate Immune Booster</h3><ul class="ivh-ing"><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Saline solution:</strong> Replenishes electrolytes and restores blood volume.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Stomach protector:</strong> Guards the stomach lining against acidity and supports digestion.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Vitamin B complex:</strong> B1, B2, B6 and B12 to restore nerve nutrients and ease brain fog.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Multivitamin:</strong> Full-spectrum micronutrients and coenzymes that support overall vitality.</span></li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Vitamin C:</strong> A high-potency antioxidant that supports immune health.</span></li></ul><div class="ivh-foot"><a class="kv-link" href="https://www.dripwellbali.com/ultimate-immune-booster/">Full package page</a></div></article>
+</div>
+</div>
+</section>
+
+<section class="kv-how">
+<div class="kv-wrap">
+<div class="kv-head"><div class="eyebrow">How a visit works</div><h2>From message to treatment</h2></div>
+<ol class="kv-steps">
+<li><span class="kv-num" aria-hidden="true">1</span><b>Send your details</b><span class="kv-step-d">Message us on WhatsApp with your area, address and the package you want.</span></li><li><span class="kv-num" aria-hidden="true">2</span><b>Doctor and nurse arrive</b><span class="kv-step-d">The team comes to you, usually within 30 to 60 minutes depending on the area and traffic.</span></li><li><span class="kv-num" aria-hidden="true">3</span><b>Doctor assessment</b><span class="kv-step-d">The doctor checks you first and recommends the option that fits, or none at all.</span></li><li><span class="kv-num" aria-hidden="true">4</span><b>Treatment at your villa</b><span class="kv-step-d">The drip is given where you are staying, usually while you rest.</span></li>
 </ol>
 </div>
 </section>
-<section class="belly-section soft">
-<div class="wrap">
-<div class="eyebrow">Included in every package</div>
-<h2>What a visit includes</h2>
-<p>There are no additional costs. Each package includes:</p>
-<ul class="belly-list">
-<li>IV administration of medication and vitamins</li>
-<li>Doctor consultation and nurse visit</li>
-<li>Transportation</li>
-<li>Follow-up care</li>
-<li>Direct contact with a doctor, with 24-hour support</li>
+
+<section class="kv-soft ivh-sec">
+<div class="kv-narrow">
+<div class="kv-head"><div class="eyebrow">Included in every package</div><h2>What a visit includes</h2></div>
+<div class="kv-included">
+<p class="kv-included-t"><strong>There are no additional costs. Each package includes:</strong></p>
+<ul class="kv-checks">
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>IV administration of medication and vitamins</li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Doctor consultation and nurse visit</li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Transportation</li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Follow-up care</li><li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Direct contact with a doctor, with 24-hour support</li>
 </ul>
-<p>Travel insurance documentation is provided free of charge for the Bali Belly, Rapid Fever Relief and Flu Relief packages, and can be provided on request for other packages. See our <a href="https://www.dripwellbali.com/travel-insurance-medical-report/">medical report for travel insurance</a>.</p>
-</div>
-</section>
-<section class="belly-section" id="real-visits-iv-drip"><div class="wrap"><div class="eyebrow">Real visits</div><h2>Real Dripwell Bali visits</h2><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px"><figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-doc-1-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-doc-1-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-doc-1-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="dr. Florensa Krismawati with two guests after a late-night visit" loading="lazy" decoding="async"><figcaption>dr. Florensa with guests after a late-night visit</figcaption></figure><figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-nurse-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-nurse-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-nurse-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="Member of the Dripwell Bali medical team in scrubs at a villa visit" loading="lazy" decoding="async"><figcaption>Our medical team at a villa visit</figcaption></figure><figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-guest-smile-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-guest-smile-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-guest-smile-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="Smiling guest in bed during her IV drip" loading="lazy" decoding="async"><figcaption>Feeling better during the drip</figcaption></figure><figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-1-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-1-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-1-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="Our medical team setting up an IV drip for a guest on a terrace" loading="lazy" decoding="async"><figcaption>Setting up a drip on a terrace</figcaption></figure></div></div></section>
-<section class="belly-section soft" id="reviews-iv-drip"><div class="wrap"><div class="eyebrow">Patient reviews</div><h2>What our guests say</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px"><figure style="margin:0;background:#fff;border:1px solid #d8e6e4;border-radius:12px;padding:18px"><blockquote style="margin:0 0 12px;font-size:15px;line-height:1.7">"What truly makes them stand out is that their care doesn't stop once the treatment is prescribed. They provide genuine follow-up, regularly check in on your recovery, and make sure you're feeling better."</blockquote><figcaption style="font-size:14px;color:#5b7472">Maëlle C., Google review, November 2026</figcaption></figure><figure style="margin:0;background:#fff;border:1px solid #d8e6e4;border-radius:12px;padding:18px"><blockquote style="margin:0 0 12px;font-size:15px;line-height:1.7">"Florensa provided excellent medical care. The doctor came to see me the same day I contacted them, accompanied by a very friendly nurse. They diagnosed my condition, gave me an IV treatment, and provided all the documents I needed for my insurance claim. I started feeling better that same day and was very happy with the care I received."</blockquote><figcaption style="font-size:14px;color:#5b7472">Ekaterina R., Google review</figcaption></figure><figure style="margin:0;background:#fff;border:1px solid #d8e6e4;border-radius:12px;padding:18px"><blockquote style="margin:0 0 12px;font-size:15px;line-height:1.7">"Absolutely fantastic experience with Dripwell! We had an IV drip for energy, and I couldn't be happier with the service. The doctor personally came along with a lovely nurse, and they both made us feel so comfortable."</blockquote><figcaption style="font-size:14px;color:#5b7472">The Helping Village, Google review</figcaption></figure></div><div class="belly-actions dw-i9" style="margin-top:20px"><a class="belly-btn primary" href="https://maps.app.goo.gl/uDVfcM7baUd3PosQ6" rel="noopener noreferrer" target="_blank">Read all reviews on Google</a> <a class="belly-btn" href="https://g.page/r/CVooKrnJk83GEAE/review" rel="noopener noreferrer" target="_blank">Write a review</a></div></div></section>
-<section class="belly-section" id="areas">
-<div class="wrap">
-<div class="eyebrow">Areas we visit</div>
-<h2>Choose your area</h2>
-<p>Our team is based in Tabanan and visits the areas below. Choose your area for typical arrival times and the packages available there.</p>
-<div class="hub-chips">
-<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-berawa/">IV Drip in Berawa</a>
-<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-canggu/">IV Drip in Canggu</a>
-<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-jimbaran/">IV Drip in Jimbaran</a>
-<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-kuta/">IV Drip in Kuta and Legian</a>
-<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-nusa-dua/">IV Drip in Nusa Dua</a>
-<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-pererenan/">IV Drip in Pererenan</a>
-<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-petitenget/">IV Drip in Petitenget</a>
-<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-sanur/">IV Drip in Sanur and Denpasar</a>
-<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-seminyak/">IV Drip in Seminyak</a>
-<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-seseh/">IV Drip in Seseh</a>
-<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-tabanan/">IV Drip in Tabanan</a>
-<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-ubud/">IV Drip in Ubud</a>
-<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-uluwatu/">IV Drip in Uluwatu</a>
-<a class="hub-chip" href="https://www.dripwellbali.com/iv-drip-umalas/">IV Drip in Umalas</a>
+<p class="belly-note">Travel insurance documentation is provided free of charge for the Bali Belly, Rapid Fever Relief and Flu Relief packages, and can be provided on request for other packages. See our <a class="kv-link" href="https://www.dripwellbali.com/travel-insurance-medical-report/">medical report for travel insurance</a>.</p>
 </div>
 </div>
 </section>
-<section class="belly-section soft">
-<div class="wrap belly-faq">
-<h2>Questions About IV Drip in Bali</h2>
+
+<section class="kv-safety" id="real-visits-iv-drip">
+<div class="kv-wrap kv-safety-grid">
+<div class="kv-safety-text">
+<div class="eyebrow">Your safety</div>
+<h2>Doctor-led IV therapy</h2>
+<figure class="kv-doc-card"><img src="https://www.dripwellbali.com/team/dr-florensa-krismawati-avatar-160.webp" width="160" height="160" alt="dr. Florensa Krismawati, doctor at Dripwell Bali" loading="lazy" decoding="async"><figcaption><span class="kv-doc-name">dr. Florensa Krismawati, S.Ked</span><span class="kv-doc-role">Doctor at Dripwell Bali</span></figcaption></figure>
+<p>Every Dripwell Bali IV drip visit comes with a doctor, not only a nurse. The doctor examines you and decides whether an IV drip will help, and the nurse looks after you during the treatment.</p>
+<span class="kv-pill"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A doctor at every IV drip visit</span>
+<div data-slider="safety" data-ms="5000">
+<div class="kv-points"><div class="kv-track" data-track>
+<div class="kv-point" data-slide><span class="kv-count">01 / 04</span><b>Doctor check first</b><span class="kv-point-d">Health history, medication and allergies are checked before any IV.</span></div><div class="kv-point" data-slide aria-hidden="true"><span class="kv-count">02 / 04</span><b>Sterile, single-use kit</b><span class="kv-point-d">A new, sealed needle, line and fluid bag for every guest.</span></div><div class="kv-point" data-slide aria-hidden="true"><span class="kv-count">03 / 04</span><b>A nurse by your side</b><span class="kv-point-d">Stays for the whole drip and checks how you feel.</span></div><div class="kv-point" data-slide aria-hidden="true"><span class="kv-count">04 / 04</span><b>When a hospital is safer</b><span class="kv-point-d">Fainting, chest pain, trouble breathing or severe dehydration? Go to hospital or call 112 or 119.</span></div>
+</div></div>
+<div class="kv-ctrl"><button type="button" class="kv-dot" data-dot="0" aria-label="Show safety point 1" aria-current="true"><span></span></button><button type="button" class="kv-dot" data-dot="1" aria-label="Show safety point 2"><span></span></button><button type="button" class="kv-dot" data-dot="2" aria-label="Show safety point 3"><span></span></button><button type="button" class="kv-dot" data-dot="3" aria-label="Show safety point 4"><span></span></button><button type="button" class="kv-toggle" data-toggle aria-label="Pause safety points"><svg class="i-pause" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#133e3d" stroke-width="2.4" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#133e3d"><path d="M7 4.5v15l13-7.5z"/></svg></button></div>
+</div>
+<a class="kv-link" href="https://www.dripwellbali.com/about/#doctor-credentials">Meet our medical team</a>
+</div>
+<figure class="kv-doc"><img src="https://www.dripwellbali.com/team/dr-florensa-krismawati-480.webp" srcset="https://www.dripwellbali.com/team/dr-florensa-krismawati-480.webp 480w, https://www.dripwellbali.com/team/dr-florensa-krismawati-800.webp 800w" sizes="380px" width="480" height="719" alt="dr. Florensa Krismawati, doctor at Dripwell Bali" loading="lazy" decoding="async"><figcaption><span class="kv-doc-name">dr. Florensa Krismawati, S.Ked</span><span class="kv-doc-role">Doctor at Dripwell Bali</span></figcaption></figure>
+</div>
+</section>
+
+<section class="kv-soft kv-reviews-sec" id="reviews-iv-drip">
+<div class="kv-wrap">
+<div class="kv-head"><div class="eyebrow">Patient reviews</div><h2>What our guests say</h2></div>
+<div class="kv-reviews ivh-reviews">
+<figure class="kv-review"><svg role="img" aria-label="5 out of 5 stars" width="92" height="16" viewBox="0 0 92 16" fill="#c28e38"><g transform="translate(0 0)"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></g><g transform="translate(19 0)"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></g><g transform="translate(38 0)"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></g><g transform="translate(57 0)"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></g><g transform="translate(76 0)"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></g></svg><blockquote>"What truly makes them stand out is that their care doesn't stop once the treatment is prescribed. They provide genuine follow-up, regularly check in on your recovery, and make sure you're feeling better."</blockquote><figcaption>Maëlle C. · Google review, November 2026</figcaption></figure><figure class="kv-review"><svg role="img" aria-label="5 out of 5 stars" width="92" height="16" viewBox="0 0 92 16" fill="#c28e38"><g transform="translate(0 0)"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></g><g transform="translate(19 0)"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></g><g transform="translate(38 0)"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></g><g transform="translate(57 0)"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></g><g transform="translate(76 0)"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></g></svg><blockquote>"Florensa provided excellent medical care. The doctor came to see me the same day I contacted them, accompanied by a very friendly nurse. They diagnosed my condition, gave me an IV treatment, and provided all the documents I needed for my insurance claim. I started feeling better that same day and was very happy with the care I received."</blockquote><figcaption>Ekaterina R. · Google review</figcaption></figure><figure class="kv-review"><svg role="img" aria-label="5 out of 5 stars" width="92" height="16" viewBox="0 0 92 16" fill="#c28e38"><g transform="translate(0 0)"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></g><g transform="translate(19 0)"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></g><g transform="translate(38 0)"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></g><g transform="translate(57 0)"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></g><g transform="translate(76 0)"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></g></svg><blockquote>"Absolutely fantastic experience with Dripwell! We had an IV drip for energy, and I couldn't be happier with the service. The doctor personally came along with a lovely nurse, and they both made us feel so comfortable."</blockquote><figcaption>The Helping Village · Google review</figcaption></figure>
+</div>
+<div class="kv-after"><a class="kv-link" href="https://maps.app.goo.gl/uDVfcM7baUd3PosQ6" target="_blank" rel="noopener noreferrer">Read all reviews on Google</a><a class="kv-link" href="https://g.page/r/CVooKrnJk83GEAE/review" target="_blank" rel="noopener noreferrer">Write a review</a></div>
+</div>
+</section>
+
+<section class="ivh-sec" id="areas">
+<div class="kv-wrap">
+<div class="kv-head"><div class="eyebrow">Areas we visit</div><h2>Choose your area</h2><p>Our team is based in Tabanan and visits the areas below. Choose your area for typical arrival times and the packages available there.</p></div>
+<div class="kv-chips ivh-chips"><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-berawa/">Berawa</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-canggu/">Canggu</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-jimbaran/">Jimbaran</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-kuta/">Kuta &amp; Legian</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-nusa-dua/">Nusa Dua</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-pererenan/">Pererenan</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-petitenget/">Petitenget</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-sanur/">Sanur &amp; Denpasar</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-seminyak/">Seminyak</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-seseh/">Seseh</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-tabanan/">Tabanan</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-ubud/">Ubud</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-uluwatu/">Uluwatu</a><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-umalas/">Umalas</a></div>
+</div>
+</section>
+
+<section class="kv-soft kv-faq-sec">
+<div class="kv-narrow">
+<div class="kv-head"><div class="eyebrow">FAQ</div><h2>Questions About IV Drip in Bali</h2></div>
+<div class="kv-faq">
 <details><summary>Do you visit villas in every part of Bali?</summary><p>We visit villas, hotels and residences across south, west and central Bali, including the areas listed on this page. Send your address or a Google Maps pin when you book.</p></details><details><summary>Do I need to go to a clinic?</summary><p>No. We come to your villa, hotel or residence, so you can rest where you are.</p></details><details><summary>Is IV drip a service for emergencies?</summary><p>No. We offer planned home visits, not emergency care. For an emergency, call 112 or 119.</p></details><details><summary>Can you treat several people in the same villa?</summary><p>Yes. Tell us how many people need treatment when you book, so the team can bring enough supplies. Each person is assessed by the doctor before treatment.</p></details><details><summary>Are the prices the same in every area?</summary><p>Yes. Prices are the same across the areas we visit.</p></details>
-<p class="belly-note dw-i12">More answers about prices and follow-up are in our <a href="https://www.dripwellbali.com/faq/">medical FAQ</a>.</p>
-<p class="belly-note dw-i13">Medically reviewed by <a href="https://www.dripwellbali.com/about/#doctor-credentials">dr. Florensa Krismawati, S.Ked</a>.</p>
+</div>
+<div class="ivh-notes"><p class="belly-note">More answers about prices and follow-up are in our <a class="kv-link" href="https://www.dripwellbali.com/faq/">medical FAQ</a>.</p><p class="belly-note">Medically reviewed by <a class="kv-link" href="https://www.dripwellbali.com/about/#doctor-credentials">dr. Florensa Krismawati, S.Ked</a>.</p></div>
 </div>
 </section>
-<section class="belly-section">
-<div class="wrap">
+
+<section class="kv-book" id="book">
+<div class="kv-wrap kv-book-grid">
+<div class="kv-book-text">
 <div class="eyebrow">Book</div>
 <h2>Ready to book your visit?</h2>
-<div class="belly-actions"><a class="belly-btn primary" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali%2C%20I%20would%20like%20to%20check%20availability%20for%20IV%20drip%20in%20Bali." rel="noopener noreferrer" target="_blank">Book Now on WhatsApp</a></div>
+<p>Tell us how you feel and where you are staying in Bali. A member of our medical team answers on WhatsApp and confirms the visit.</p>
+<p class="belly-note">Available 24/7 · Villas, hotels and residences across Bali</p>
+</div>
+<form class="kv-form" data-wa-form data-base="Hello Dripwell Bali, I would like to check availability for IV drip in Bali." action="https://wa.me/6282221614966" method="get" target="_blank">
+<div class="kv-field"><label for="kv-name">Your name</label><input id="kv-name" name="name" type="text" autocomplete="name"></div>
+<div class="kv-field"><label for="kv-stay">Where are you staying in Bali?</label><input id="kv-stay" name="stay" type="text" placeholder="Area, villa or hotel name"></div>
+<div class="kv-field"><label for="kv-when">When suits you?</label><input id="kv-when" name="when" type="text" placeholder="For example: today, 3 pm"></div>
+<div class="kv-field"><label for="kv-feel">How do you feel?</label><textarea id="kv-feel" name="feel" rows="3" placeholder="Symptoms, any medication or allergies"></textarea></div>
+<a class="kv-send" data-wa-send href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali%2C%20I%20would%20like%20to%20check%20availability%20for%20IV%20drip%20in%20Bali." target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+<p class="belly-note">Opens WhatsApp with your details typed in. Nothing is sent until you press send there.</p>
+</form>
 </div>
 </section>
+</div>
 </main>
 <!-- FOOTER -->
-<footer>
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="brand" href="https://www.dripwellbali.com/" aria-label="Back to Dripwell Bali homepage">
-          <span class="logo"><img src="https://www.dripwellbali.com/dripwell-logo.webp" width="40" height="40" alt="Dripwell Bali logo" loading="lazy" decoding="async"></span>
-          <span><strong>Dripwell <i>Bali</i></strong></span>
-        </a>
-        <p class="dw-i2">Recover • Rehydrate • Revive</p>
-        <p>Available 24/7 across Bali for villa visits and medical consultations.</p>
-        <a href="tel:+6282221614966" class="footer-phone">📞 Phone: +62 822 2161 4966</a>
-        <p class="footer-address dw-i3">📍 Perumahan Griya Batu Indah, Jl. Batu Sangian No. A5, Gubug, Tabanan, Bali 82115</p>
-        <div class="footer-contact-links">
-          <a href="mailto:dripwellbali@gmail.com">dripwellbali@gmail.com</a><a href="https://www.instagram.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <a href="https://maps.app.goo.gl/pkGnDAKp4qALJbZq5" target="_blank" rel="noopener noreferrer" class="footer-map-link">📍 Dripwell Bali on Google Maps</a>
-        </div>
-      </div>
-      <section class="dw-i4" id="priority-service-locations" aria-label="Explore Dripwell Bali service locations">
-        <div class="service-locations-box">
-          <div class="service-location-group">
-            <h3>Bali Belly Treatment Locations</h3>
-            <ul class="service-location-list">
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-canggu/">Bali Belly Treatment in Canggu</a></li>
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-seminyak/">Bali Belly Treatment in Seminyak</a></li>
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-tabanan/">Bali Belly Treatment in Tabanan</a></li>
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-ubud/">Bali Belly Treatment in Ubud</a></li>
-            <li><a href="https://www.dripwellbali.com/bali-belly-treatment-jimbaran/">Bali Belly Treatment in Jimbaran</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-kuta/">Bali Belly Treatment in Kuta and Legian</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-nusa-dua/">Bali Belly Treatment in Nusa Dua</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-sanur/">Bali Belly Treatment in Sanur and Denpasar</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-uluwatu/">Bali Belly Treatment in Uluwatu</a></li></ul>
-          </div>
-          <div class="service-location-group">
-            <h3>IV Drip Service Locations</h3>
-            <ul class="service-location-list">
-              <li><a href="https://www.dripwellbali.com/iv-drip-canggu/">IV Drip in Canggu</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-seminyak/">IV Drip in Seminyak</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-tabanan/">IV Drip in Tabanan</a></li><li><a href="https://www.dripwellbali.com/iv-drip-seseh/">IV Drip in Seseh</a></li><li><a href="https://www.dripwellbali.com/iv-drip-pererenan/">IV Drip in Pererenan</a></li><li><a href="https://www.dripwellbali.com/iv-drip-berawa/">IV Drip in Berawa</a></li><li><a href="https://www.dripwellbali.com/iv-drip-umalas/">IV Drip in Umalas</a></li><li><a href="https://www.dripwellbali.com/iv-drip-petitenget/">IV Drip in Petitenget</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-ubud/">IV Drip in Ubud</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-kuta/">IV Drip in Kuta &amp; Legian</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-jimbaran/">IV Drip in Jimbaran</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-uluwatu/">IV Drip in Uluwatu</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-nusa-dua/">IV Drip in Nusa Dua</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-sanur/">IV Drip in Sanur &amp; Denpasar</a></li>
-            </ul>
-          </div>
-          <div class="service-location-group">
-            <h3>Patient Information</h3>
-            <ul class="service-location-list">
-              <li><a href="https://www.dripwellbali.com/bali-belly-guide/">Bali Belly Guide: Symptoms, Food &amp; Costs</a></li><li><a href="https://www.dripwellbali.com/hangover-guide/">Hangover Guide: Recovery &amp; Warning Signs</a></li><li><a href="https://www.dripwellbali.com/fever-flu-guide/">Fever &amp; Flu Guide: Dengue Warning Signs</a></li><li><a href="https://www.dripwellbali.com/travel-insurance-medical-report/">Medical Report for Travel Insurance</a></li>
-              <li><a href="https://www.dripwellbali.com/faq/">Frequently Asked Questions</a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <div class="accepted-payment">
-      <h2>Accepted Payment</h2>
-      <div class="payment-methods" aria-label="Accepted payment methods: Wise, Mastercard, Visa, cash, bank transfer and QRIS">
-        <div class="payment-logo" role="img" aria-label="Wise" title="Wise">
-          <svg viewBox="0 0 80 30" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <text x="40" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" font-style="italic" fill="#9FE870">wise</text>
-          </svg>
-        </div>
-        <div class="payment-logo" role="img" aria-label="Mastercard" title="Mastercard">
-          <svg viewBox="0 0 60 30" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="24" cy="15" r="10" fill="#EB001B"/>
-            <circle cx="36" cy="15" r="10" fill="#F79E1B"/>
-            <path d="M30 7.7a10 10 0 0 1 0 14.6 10 10 0 0 1 0-14.6z" fill="#FF5F00"/>
-          </svg>
-        </div>
-        <div class="payment-logo" role="img" aria-label="Visa" title="Visa">
-          <svg viewBox="0 0 70 30" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <text x="35" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" font-style="italic" fill="#1A1F71">VISA</text>
-          </svg>
-        </div>
-      </div>
-    </div>
-      <p class="payment-note dw-i5">Also accepted: cash, debit cards, bank transfer and QRIS (IDR).</p>
-
-    <div class="copyright">
-      <span>© 2026 Dripwell Bali</span>
-      <span>Medical care across Bali.</span>
-    </div>
-  </div>
-</footer>
-<!-- STICKY MOBILE CTA BAR -->
-<div class="sticky-bar">
-<a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20check%20IV%20drip%20availability%20in%20Canggu." rel="noopener noreferrer" target="_blank">
-    Book Now on WhatsApp →
-  </a>
+<footer class="kv-footer">
+<div class="kv-foot">
+<div class="kv-foot-grid">
+<div class="kv-foot-col">
+<a class="kv-foot-brand" href="https://www.dripwellbali.com/" aria-label="Back to Dripwell Bali homepage"><img src="https://www.dripwellbali.com/dripwell-logo.webp" width="44" height="44" alt="Dripwell Bali logo" loading="lazy" decoding="async"><strong>Dripwell <i>Bali</i></strong></a>
+<span class="kv-foot-tag">Recover • Rehydrate • Revive</span>
+<p class="kv-foot-p">Available 24/7 across Bali for villa visits and medical consultations.</p>
 </div>
+<div class="kv-foot-col">
+<h2>Contact</h2>
+<a class="kv-foot-row" href="tel:+6282221614966"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+62 822 2161 4966</span></a>
+<a class="kv-foot-row" href="https://wa.me/6282221614966" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg><span>WhatsApp, 24/7</span></a>
+<a class="kv-foot-row" href="mailto:dripwellbali@gmail.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>dripwellbali@gmail.com</span></a>
+<p class="kv-foot-row"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Perumahan Griya Batu Indah, Jl. Batu Sangian No. A5, Gubug, Tabanan, Bali 82115</span></p>
+<a class="kv-foot-row" href="https://maps.app.goo.gl/pkGnDAKp4qALJbZq5" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Dripwell Bali on Google Maps</span></a>
+<div class="kv-foot-social"><a href="https://www.instagram.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Facebook</a></div>
+</div>
+<div class="kv-foot-col">
+<h2>Bali Belly treatment</h2>
+<ul class="kv-foot-list"><li><a href="https://www.dripwellbali.com/bali-belly-treatment-canggu/">Canggu</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-seminyak/">Seminyak</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-tabanan/">Tabanan</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-ubud/">Ubud</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-jimbaran/">Jimbaran</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-kuta/">Kuta &amp; Legian</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-nusa-dua/">Nusa Dua</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-sanur/">Sanur &amp; Denpasar</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-uluwatu/">Uluwatu</a></li></ul>
+</div>
+<div class="kv-foot-col">
+<h2>Patient information</h2>
+<ul class="kv-foot-list"><li><a href="https://www.dripwellbali.com/iv-drip/">IV Drip Bali, all areas</a></li><li><a href="https://www.dripwellbali.com/bali-belly-guide/">Bali Belly Guide</a></li><li><a href="https://www.dripwellbali.com/hangover-guide/">Hangover Guide</a></li><li><a href="https://www.dripwellbali.com/fever-flu-guide/">Fever &amp; Flu Guide</a></li><li><a href="https://www.dripwellbali.com/travel-insurance-medical-report/">Medical report for travel insurance</a></li><li><a href="https://www.dripwellbali.com/faq/">Frequently asked questions</a></li></ul>
+</div>
+</div>
+<div class="kv-foot-pay">
+<h2>Accepted payment</h2>
+<ul class="kv-pay" aria-label="Accepted payment methods">
+<li><span class="kv-pay-logo" role="img" aria-label="Wise"><svg viewBox="0 0 80 30" aria-hidden="true"><text x="40" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" font-style="italic" fill="#9FE870">wise</text></svg></span></li>
+<li><span class="kv-pay-logo" role="img" aria-label="Mastercard"><svg viewBox="0 0 60 30" aria-hidden="true"><circle cx="24" cy="15" r="10" fill="#EB001B"/><circle cx="36" cy="15" r="10" fill="#F79E1B"/><path d="M30 7.7a10 10 0 0 1 0 14.6 10 10 0 0 1 0-14.6z" fill="#FF5F00"/></svg></span></li>
+<li><span class="kv-pay-logo" role="img" aria-label="Visa"><svg viewBox="0 0 70 30" aria-hidden="true"><text x="35" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" font-style="italic" fill="#1A1F71">VISA</text></svg></span></li>
+<li><span class="kv-pay-chip">Cash</span></li><li><span class="kv-pay-chip">Debit cards</span></li><li><span class="kv-pay-chip">Bank transfer</span></li><li><span class="kv-pay-chip">QRIS (IDR)</span></li>
+</ul>
+</div>
+<div class="kv-foot-legal"><span>© 2026 Dripwell Bali</span><span>Medical care across Bali</span></div>
+</div>
+</footer>
+<a class="wa-float" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali%2C%20I%20would%20like%20an%20IV%20drip%20in%20Bali.%20Is%20a%20doctor%20available%3F" target="_blank" rel="noopener noreferrer"><span class="wa-i"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></span><span class="wa-t"><b>Chat on WhatsApp</b><span>Available 24/7</span></span></a>
 <script>
 function toggleMenu() {
   var panel = document.getElementById("mobilePanel");
@@ -1089,6 +1109,83 @@ function toggleFaq(btn) {
 <script id="dw-shared-menu">
 function toggleMenu(){var p=document.getElementById("mobilePanel");if(!p)return;var o=p.classList.toggle("show");var b=document.querySelector(".mobile-menu");if(b)b.setAttribute("aria-expanded",String(o));}
 function closeMenu(){var p=document.getElementById("mobilePanel");if(p)p.classList.remove("show");var b=document.querySelector(".mobile-menu");if(b)b.setAttribute("aria-expanded","false");}
+</script>
+<script id="kv-area-js">
+(function () {
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function reduced() { return !!(mq && mq.matches); }
+  function setup(root) {
+    var slides = root.querySelectorAll('[data-slide]');
+    var dots = root.querySelectorAll('[data-dot]');
+    var toggle = root.querySelector('[data-toggle]');
+    var track = root.querySelector('[data-track]');
+    var cap = root.querySelector('[data-caption]');
+    var ms = parseInt(root.getAttribute('data-ms'), 10) || 5000;
+    var label = toggle ? toggle.getAttribute('aria-label').replace(/^Pause /, '') : '';
+    var i = 0, timer = null, stopped = false, userPlay = false, hover = false;
+    if (!slides.length) return;
+    function playing() { return !stopped && (!reduced() || userPlay); }
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      for (var k = 0; k < slides.length; k++) {
+        if (track) { if (k === i) slides[k].removeAttribute('aria-hidden'); else slides[k].setAttribute('aria-hidden', 'true'); }
+        else slides[k].classList.toggle('is-on', k === i);
+      }
+      for (var d = 0; d < dots.length; d++) { if (d === i) dots[d].setAttribute('aria-current', 'true'); else dots[d].removeAttribute('aria-current'); }
+      if (track) track.style.transform = 'translateX(' + (-100 * i) + '%)';
+      if (cap) cap.textContent = slides[i].getAttribute('data-cap') || '';
+    }
+    function sync() {
+      clearInterval(timer); timer = null;
+      if (playing() && !hover && !document.hidden) timer = setInterval(function () { show(i + 1); }, ms);
+      if (toggle) {
+        var on = playing();
+        toggle.classList.toggle('is-paused', !on);
+        toggle.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + label);
+      }
+    }
+    for (var d = 0; d < dots.length; d++) (function (n) { dots[n].addEventListener('click', function () { show(n); }); })(d);
+    if (toggle) toggle.addEventListener('click', function () {
+      if (playing()) { stopped = true; userPlay = false; } else { stopped = false; userPlay = true; }
+      sync();
+    });
+    root.addEventListener('mouseenter', function () { hover = true; sync(); });
+    root.addEventListener('mouseleave', function () { hover = false; sync(); });
+    root.addEventListener('focusin', function () { hover = true; sync(); });
+    root.addEventListener('focusout', function () { hover = false; sync(); });
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); sync(); }
+    }, { passive: true });
+    if (mq) { if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync); }
+    document.addEventListener('visibilitychange', sync);
+    show(0); sync();
+  }
+  var sliders = document.querySelectorAll('[data-slider]');
+  for (var s = 0; s < sliders.length; s++) setup(sliders[s]);
+
+  var form = document.querySelector('[data-wa-form]');
+  if (form) {
+    var send = form.querySelector('[data-wa-send]');
+    var base = form.getAttribute('data-base') || '';
+    var fields = [['name', 'Name'], ['stay', 'Staying at'], ['when', 'When'], ['feel', 'How I feel']];
+    function update() {
+      var lines = [base];
+      for (var f = 0; f < fields.length; f++) {
+        var el = form.elements[fields[f][0]];
+        var v = el && el.value.trim();
+        if (v) lines.push(fields[f][1] + ': ' + v);
+      }
+      send.href = 'https://wa.me/6282221614966?text=' + encodeURIComponent(lines.join('\n'));
+    }
+    form.addEventListener('input', update);
+    form.addEventListener('submit', function (e) { e.preventDefault(); update(); send.click(); });
+    update();
+  }
+})();
 </script>
 </body>
 </html>
