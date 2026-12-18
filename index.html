@@ -28,7 +28,7 @@
       loadGtag();
       gtag('event', 'conversion', {'send_to': 'AW-17000832555/Miu9CMfVk_gcEKu80Ko_', 'transport_type': 'beacon'});
       // Where on the page the button sits, so GA4 can show which buttons lead to bookings.
-      var where = a.closest('.sticky-bar') ? 'sticky_bar' : a.closest('nav') ? 'header_menu' : a.closest('header') ? 'header' :
+      var where = a.closest('.wa-float') ? 'floating_button' : a.closest('.sticky-bar') ? 'sticky_bar' : a.closest('nav') ? 'header_menu' : a.closest('header') ? 'header' :
         a.closest('footer') ? 'footer' : a.closest('[class*="hero"]') ? 'hero' : a.closest('#treatments, .packages-section') ? 'packages' : 'content';
       var pkg = ''; try { pkg = (decodeURIComponent((a.href.split('text=')[1] || '').replace(/\+/g, ' ')).match(/book (?:the |an? )?(.+?)(?: with | for | at my | \(Code|\.?$)/) || [])[1] || ''; } catch (err) {}
       gtag('event', a.href.indexOf('tel:') === 0 ? 'click_call' : 'click_whatsapp', {
@@ -86,7 +86,8 @@
 
 <!-- STRUCTURED DATA (JSON-LD) FOR DRIPWELL BALI -->
 
-<script type="application/ld+json">{
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -413,14 +414,14 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Fever Package",
-          "url": "https://www.dripwellbali.com/fever-package/"
+          "name": "Flu Relief Package",
+          "url": "https://www.dripwellbali.com/flu-relief-package/"
         },
         {
           "@type": "ListItem",
           "position": 4,
-          "name": "Flu Relief Package",
-          "url": "https://www.dripwellbali.com/flu-relief-package/"
+          "name": "Fever Package",
+          "url": "https://www.dripwellbali.com/fever-package/"
         },
         {
           "@type": "ListItem",
@@ -455,7 +456,8 @@
       ]
     }
   ]
-}</script>
+}
+</script>
 
 
 
@@ -1083,31 +1085,6 @@ html body header .btn-cta:hover{background: var(--accent-gold); border-color: va
 @media(max-width: 1024px){html body header nav{display: none;}html body header .mobile-menu{display: block;}html body header .mobile-panel{position: absolute; top: 60px; left: 16px; right: 16px; background: var(--bg-white); border: 1px solid var(--border-teal); border-radius: 16px; padding: 8px; box-shadow: 0 10px 30px rgba(19, 62, 61, 0.12);}html body header .mobile-panel.show{display: block;}html body header .mobile-panel a{display: block; width: 100%; padding: 10px 12px; border-bottom: 1px solid var(--border-teal); font: 10px "DM Mono"; text-transform: uppercase; letter-spacing: .12em;}html body header .mobile-panel a:last-child{border-bottom: 0;}}
 html body header nav .btn-cta{margin:0}
 </style>
-<style id="hsa-style">
-  .hsa-section{padding-top:20px}
-  .hsa-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 24px}
-  .hsa-card{display:block;border:1px solid var(--border-teal);border-radius:14px;padding:16px;background:#fff;transition:border-color .15s}
-  .hsa-card:hover{border-color:var(--accent-gold)}
-  .hsa-card strong{display:block;color:var(--primary-green);font-size:15px;margin-bottom:4px}
-  .hsa-card span{display:block;font-size:13px;line-height:1.45;color:#3d5553}
-  .hsa-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  .hsa-cols .h4{font-size:15px;margin-bottom:8px;color:var(--text-dark)}
-  .hsa-list{list-style:none;padding:0;margin:0}
-  .hsa-list a{display:block;padding:8px 0;border-bottom:1px solid var(--border-teal);color:#176b79;font-size:14px}
-  .hsa-list a:hover{color:var(--primary-green);text-decoration:underline}
-  .hsa-note{font-size:13px;color:#3d5553;margin-top:12px;line-height:1.5}
-  @media(max-width:900px){.hsa-cards{grid-template-columns:1fr 1fr}.hsa-cols{grid-template-columns:1fr}}
-  @media(max-width:520px){.hsa-cards{grid-template-columns:1fr}}
-</style>
-<style id="rv-style">
-  .rv-section{padding-top:20px}
-  .rv-lead{font-size:15px;line-height:1.6;margin:6px 0 18px;max-width:720px}
-  .rv-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-  .rv-item{flex:0 0 calc((100% - 42px)/4);margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--border-teal);background:#fff}
-  .rv-item img,.rv-item video{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;background:#000}
-  .rv-item figcaption{font-size:13px;padding:9px 12px;color:#3d5553}
-  @media(max-width:700px){.rv-grid{gap:10px}.rv-item{flex-basis:calc((100% - 10px)/2)}.rv-item.rv-video{flex-basis:100%}.rv-item figcaption{font-size:12px;padding:7px 9px}}
-</style>
 <link rel="stylesheet" href="https://www.dripwellbali.com/assets/site-utilities.css">
 <style id="dw-typography">
 /* One typography standard for every content page (headings, body, lists, tables, FAQ, buttons) */
@@ -1125,6 +1102,257 @@ main .eyebrow{font-family:"DM Mono",monospace!important;font-size:11px!important
 main .belly-note{font-family:"DM Sans",Arial,sans-serif!important;font-size:13px!important;font-weight:400!important;line-height:1.6!important}
 main .dw-price-note{font-family:"DM Sans",Arial,sans-serif!important;font-size:13px!important;line-height:1.6!important}
 main .belly-btn,main a.btn-cta,main button{font-family:"DM Mono",monospace!important;font-size:11px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+</style>
+<style id="kv-area">
+.kv{--kv-teal:#133e3d;--kv-line:#d8e6e4;--kv-soft:#f3f8f6;--kv-text:#405c5a;--kv-muted:#5b7472;--kv-gold:#8a6119}
+.kv section{padding:80px 0;margin:0}
+.kv .kv-wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.kv .kv-narrow{max-width:880px;margin:0 auto;padding:0 20px}
+.kv .kv-soft{background:var(--kv-soft)}
+.kv h1,.kv h2,.kv h3{margin:0;color:var(--kv-teal)}
+.kv p{margin:0;max-width:none;opacity:1}
+.kv .kv-head{display:flex;flex-direction:column;gap:12px;max-width:760px;margin-bottom:32px}
+.kv .kv-head p{color:var(--kv-text)}
+.kv .kv-link{color:var(--kv-teal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.kv .kv-hero{background:var(--kv-soft);border-top:1px solid #e3ecea;border-bottom:1px solid #e3ecea;padding:56px 0 64px}
+.kv .kv-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.kv .kv-hero-text{display:flex;flex-direction:column;gap:20px}
+.kv .kv-hero-text p{color:var(--kv-text)}
+.kv .kv-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.kv .kv-actions .btn-cta,.kv .kv-btn-outline{min-height:50px;padding:0 28px;box-sizing:border-box}
+.kv .kv-btn-outline{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid #c9dad6;background:#fff;color:var(--kv-teal);font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.kv .kv-slider{width:100%;max-width:480px;justify-self:end}
+.kv .kv-frame{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#dfe9e6;box-shadow:0 24px 48px -24px rgba(19,62,61,.35)}
+.kv .kv-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.kv .kv-frame img.is-on{opacity:1}
+.kv .kv-cap{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px);box-sizing:border-box;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.94);font-size:13px;line-height:1.4;color:var(--kv-teal)}
+.kv .kv-ctrl{display:flex;align-items:center;margin-top:6px}
+.kv .kv-hero .kv-ctrl{justify-content:center}
+.kv .kv-dot{width:40px;height:44px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.kv .kv-dot span{display:block;width:8px;height:8px;border-radius:999px;background:#6f8f89;transition:width .3s ease,background .3s ease}
+.kv .kv-dot[aria-current="true"] span{width:24px;background:var(--kv-teal)}
+.kv .kv-toggle{width:44px;height:44px;margin-left:8px;border:1px solid #c9dad6;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.kv .kv-toggle .i-play,.kv .kv-toggle.is-paused .i-pause{display:none}
+.kv .kv-toggle.is-paused .i-play{display:block}
+.kv .kv-trust{background:var(--kv-teal);padding:32px 0}
+.kv .kv-trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px}
+.kv .kv-trust-item{display:flex;gap:14px;align-items:flex-start}
+.kv .kv-trust-item svg{flex:none}
+.kv .kv-trust-t{display:block;font:700 12px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.kv .kv-trust-d{display:block;margin-top:4px;font-size:14px;line-height:1.55;color:#d6e7e3}
+.kv .kv-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.kv .kv-card{background:#fff;border:1px solid var(--kv-line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.kv .kv-card p{color:var(--kv-text)}
+.kv .kv-card .kv-link{margin-top:auto;font-size:14px}
+.kv .kv-tip{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:24px;padding:20px 24px;border-radius:16px;background:#f6efe2}
+.kv .kv-tip b{font:700 11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#7a5414}
+.kv .kv-tip span{font-size:15px;line-height:1.6;color:#4b3b1c}
+.kv .kv-included{margin-top:24px;background:#fff;border:1px solid var(--kv-line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.kv .kv-included-t{color:var(--kv-teal)}.kv .kv-included-t strong{font-weight:600}
+.kv .kv-checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
+.kv .kv-checks li{display:flex;gap:10px;align-items:flex-start;color:var(--kv-text);margin:0}
+.kv .kv-checks svg{flex:none;margin-top:5px}
+.kv .kv-included .belly-note{padding-top:14px;border-top:1px solid #e4ecea;color:var(--kv-muted)}
+.kv .kv-steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.kv .kv-steps li{border:1px solid var(--kv-line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;margin:0}
+.kv .kv-num{width:32px;height:32px;border-radius:50%;background:var(--kv-teal);color:#fff;display:flex;align-items:center;justify-content:center;font:700 13px "DM Mono",monospace}
+.kv .kv-steps b{font-size:16px;color:var(--kv-teal)}
+.kv .kv-step-d{font-size:15px;line-height:1.65;color:var(--kv-text)}
+.kv .kv-safety-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:center}
+.kv .kv-safety-text{display:flex;flex-direction:column;gap:14px;min-width:0}
+.kv .kv-safety-text>p{color:var(--kv-text)}
+.kv .kv-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--kv-line);font-size:14px;font-weight:600;color:var(--kv-teal)}
+.kv .kv-points{overflow:hidden;border-top:1px solid var(--kv-line);border-bottom:1px solid var(--kv-line);margin-top:6px}
+.kv .kv-track{display:flex;transition:transform .6s ease}
+.kv .kv-point{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:16px 0;display:flex;flex-direction:column;gap:4px}
+.kv .kv-count{font:700 11px "DM Mono",monospace;letter-spacing:.12em;color:var(--kv-gold)}
+.kv .kv-point b{font-size:16px;color:var(--kv-teal)}
+.kv .kv-point-d{font-size:15px;line-height:1.55;color:var(--kv-text)}
+.kv .kv-safety .kv-ctrl{margin-left:-14px;margin-top:2px}
+.kv .kv-doc{margin:0;display:flex;flex-direction:column;gap:12px}
+.kv .kv-doc img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:20px;border:1px solid var(--kv-line);box-sizing:border-box;background:#eef1f0}
+.kv .kv-doc-name{display:block;font-family:"Playfair Display",Georgia,serif;font-size:18px;line-height:1.3;color:var(--kv-teal)}
+.kv .kv-doc-role{display:block;margin-top:3px;font:500 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--kv-gold)}
+.kv .kv-doc-card{display:none}
+.kv .kv-reviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.kv .kv-review{margin:0;background:#fff;border:1px solid var(--kv-line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.kv .kv-review blockquote{margin:0;font-size:16px;line-height:1.7;color:var(--kv-text)}
+.kv .kv-review figcaption{font-size:14px;font-weight:600;color:var(--kv-teal)}
+.kv .kv-after{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 24px}
+.kv .kv-areas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+.kv .kv-areas h2{font-size:28px!important}
+.kv .kv-areas p{margin-top:12px;color:var(--kv-text)}
+.kv .kv-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.kv .kv-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;box-sizing:border-box;border:1px solid var(--kv-line);border-radius:999px;background:#fff;font-size:14px;color:var(--kv-teal);text-decoration:none}
+.kv .kv-chip:hover{border-color:#c28e38}
+.kv .kv-chip.is-here{min-height:40px;background:var(--kv-teal);border-color:var(--kv-teal);color:#fff}
+.kv .kv-faq{border-top:1px solid var(--kv-line)}
+.kv .kv-faq details{border-bottom:1px solid var(--kv-line);padding:0}
+.kv .kv-faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;list-style:none;color:var(--kv-teal)}
+.kv .kv-faq summary::-webkit-details-marker{display:none}
+.kv .kv-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;color:var(--kv-gold);transition:transform .2s}
+.kv .kv-faq details[open] summary::after{transform:rotate(45deg)}
+.kv .kv-faq details p{margin:0 0 20px;color:var(--kv-text)}
+.kv .kv-book{background:var(--kv-teal)}
+.kv .kv-book-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.kv .kv-book-text{display:flex;flex-direction:column;gap:16px}
+.kv .kv-book h2{color:#fff}
+.kv .kv-book .eyebrow{color:#e2bd73}
+.kv .kv-book-text p{color:#d6e7e3}
+.kv .kv-book-text .belly-note{color:#b7d0cb}
+.kv .kv-form{background:#fff;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.kv .kv-field{display:flex;flex-direction:column;gap:6px}
+.kv .kv-field label{font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--kv-teal)}
+.kv .kv-field input,.kv .kv-field textarea{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1px solid #c9dad6;border-radius:12px;font:16px/1.5 "DM Sans",Arial,sans-serif;color:var(--kv-teal);background:#fff}
+.kv .kv-field textarea{min-height:96px;resize:vertical}
+.kv .kv-field input::placeholder,.kv .kv-field textarea::placeholder{color:#7d918f}
+.kv .kv-send{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:var(--kv-teal);color:#fff;font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.kv .kv-form .belly-note{color:var(--kv-muted)}
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:900;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 10px;box-sizing:border-box;border-radius:999px;background:#133e3d;color:#fff;text-decoration:none;box-shadow:0 0 0 2px #fff,0 10px 28px rgba(14,47,46,.35)}
+.wa-float:hover{background:#0e2f2e;color:#fff}
+.wa-float .wa-i{flex:none;width:38px;height:38px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center}
+.wa-float .wa-t{display:flex;flex-direction:column;gap:1px;line-height:1.3}
+.wa-float .wa-t b{font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.wa-float .wa-t span{font-size:12px;color:#b7d0cb}
+footer.kv-footer{background:#0e2f2e!important;padding:64px 0 104px!important;margin:0!important;border:0!important;color:#b7d0cb}
+footer.kv-footer a{text-decoration:none}
+footer.kv-footer h2{margin:0;font:700 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.kv-foot{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:40px}
+.kv-foot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 40px}
+.kv-foot-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kv-foot-brand{display:flex;align-items:center;gap:12px;color:#fff}
+.kv-foot-brand img{width:44px;height:44px;border-radius:50%}
+.kv-foot-brand strong{font:400 24px "Playfair Display",Georgia,serif;color:#fff}
+.kv-foot-tag{font:400 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#e2bd73}
+.kv-foot-p{font-size:14px;line-height:1.65;color:#b7d0cb}
+.kv-foot-row{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:#fff}
+.kv-foot-row svg{flex:none;margin-top:1px}
+.kv-foot-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.kv-foot-list a{font-size:14px;line-height:1.5;color:#b7d0cb}
+.kv-foot-list a:hover,.kv-foot-row:hover{color:#fff}
+.kv-foot-social{display:flex;gap:10px;flex-wrap:wrap}
+.kv-foot-social a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:13px;color:#fff}
+.kv-foot-pay{border-top:1px solid rgba(255,255,255,.14);padding-top:28px;display:flex;flex-direction:column;gap:12px}
+.kv-pay{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.kv-pay-logo{display:flex;align-items:center;justify-content:center;width:84px;height:40px;box-sizing:border-box;border-radius:8px;background:#fff}
+.kv-pay-logo svg{display:block;width:62px;height:26px}
+.kv-pay-chip{display:inline-flex;align-items:center;height:40px;padding:0 14px;box-sizing:border-box;border:1px solid rgba(255,255,255,.28);border-radius:8px;font-size:13px;color:#fff}
+.kv-foot-legal{border-top:1px solid rgba(255,255,255,.14);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:400 10px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#9fbab5}
+@media (max-width:1024px){.kv .kv-trust-grid,.kv .kv-cards,.kv .kv-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.kv .kv-checks{grid-template-columns:repeat(2,minmax(0,1fr))}.kv-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.kv .kv-hero-grid,.kv .kv-safety-grid,.kv .kv-book-grid,.kv .kv-areas,.kv .kv-reviews{grid-template-columns:minmax(0,1fr)}.kv .kv-slider{justify-self:stretch;max-width:none}.kv .kv-doc{display:none}.kv .kv-doc-card{display:flex;align-items:center;gap:14px;margin:0;padding:12px 14px;border:1px solid var(--kv-line);border-radius:16px;background:#fff}.kv .kv-doc-card img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}.kv .kv-doc-card .kv-doc-name{font-size:17px}.kv .kv-doc-card .kv-doc-role{font-size:10px}}
+@media (max-width:768px){body{padding-bottom:0!important}.kv section{padding:48px 0}.kv .kv-hero{padding:32px 0 28px}.kv .kv-trust{padding:28px 0}.kv .kv-trust-grid{gap:22px 16px}.kv .kv-trust-item{flex-direction:column;gap:8px}.kv .kv-trust-item svg{width:28px;height:28px}.kv .kv-trust-t{font-size:11px}.kv .kv-trust-d{font-size:13px}.kv .kv-cards,.kv .kv-steps,.kv .kv-checks,.kv-foot-grid{grid-template-columns:minmax(0,1fr)}.kv .kv-actions{flex-direction:column}.kv .kv-actions a{width:100%}.kv .kv-form{padding:22px}footer.kv-footer{padding:40px 0 104px!important}.wa-float{right:14px;bottom:14px}}
+@media (prefers-reduced-motion:reduce){.kv .kv-frame img,.kv .kv-track,.kv .kv-dot span{transition:none}}
+</style>
+<style id="home-v2">
+.kv section{content-visibility:visible;contain-intrinsic-size:none}
+.kv .hm-hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#edf5f2 0%,#f6faf9 70%,#fff 100%);border-bottom:1px solid #e3ecea;padding:64px 0 72px}
+.kv .hm-deco{position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.kv .hm-deco-a{right:-140px;top:-180px;width:680px;height:680px;background:radial-gradient(circle,#d7ebe6 0%,rgba(215,235,230,0) 68%)}
+.kv .hm-deco-b{left:calc(50% - 70px);top:330px;width:180px;height:180px;border:1px solid rgba(194,142,56,.4)}
+.kv .hm-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.kv .hm-hero-text{display:flex;flex-direction:column;gap:20px}
+.kv .hm-hero h1 em{display:block;font-style:italic;color:#1f5f5b}
+.kv .hm-hero-text p{color:var(--kv-text)}
+.kv .hm-promo{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#f6efe2;font-size:14px;line-height:1.4;font-weight:600;color:#5c4210}
+.kv .hm-promo svg{flex:none}
+.kv .hm-promo strong{font-weight:700}
+.kv .hm-hero-media{position:relative;width:100%;max-width:600px;justify-self:end}
+.kv .hm-hero-fig{margin:0;position:relative;aspect-ratio:3/2;border-radius:24px;overflow:hidden;background:#dfe9e6;box-shadow:0 32px 64px -32px rgba(19,62,61,.5)}
+.kv .hm-hero-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kv .hm-hero-fig figcaption{position:absolute;right:16px;bottom:16px;max-width:calc(100% - 32px);box-sizing:border-box;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.94);font-size:13px;line-height:1.4;color:var(--kv-teal)}
+.kv .hm-rating{position:absolute;left:-28px;top:28px;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border-radius:16px;background:#fff;box-shadow:0 18px 40px -20px rgba(14,47,46,.5);text-decoration:none}
+.kv .hm-rating-n{font:500 30px/1 "Playfair Display",Georgia,serif;color:var(--kv-teal)}
+.kv .hm-rating-t{display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.2;font-weight:600;color:var(--kv-text)}
+.kv .hm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 24px}
+.kv .hm-tabs button{min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--kv-teal);background:#fff;color:var(--kv-teal);cursor:pointer}
+.kv .hm-tabs button[aria-selected="true"]{background:var(--kv-teal);color:#fff}
+.kv .hm-pk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.kv .hm-pk-grid[hidden]{display:none}
+.kv .hm-card{background:#fff;border:1px solid var(--kv-line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.kv .hm-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kv .hm-tag{padding:5px 11px;border-radius:999px;background:#f6efe2;font:700 10px/1.4 "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#7a5414}
+.kv .hm-off{flex:none;padding:3px 8px;border-radius:999px;background:var(--kv-teal);color:#fff;font:700 10px/1.4 "DM Mono",monospace;letter-spacing:.06em}
+.kv .hm-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.kv .hm-price{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}
+.kv .hm-price s{font-size:14px;line-height:1.4;color:var(--kv-muted)}
+.kv .hm-price strong{font-size:20px;line-height:1.3;color:var(--kv-teal)}
+.kv .hm-desc{color:var(--kv-text)}
+.kv .hm-lists{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px 24px;padding:18px 20px;border-radius:14px;background:#f5f9f8}
+.kv .hm-lists h4{margin:0 0 8px;color:var(--kv-teal)}
+.kv .hm-lists ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
+.kv .hm-lists li{display:flex;gap:10px;align-items:flex-start;margin:0;color:var(--kv-text)}
+.kv .hm-comp li::before{content:"";flex:none;width:6px;height:6px;margin-top:11px;border-radius:50%;background:#c28e38}
+.kv .hm-incl svg{flex:none;margin-top:5px}
+.kv .hm-card-actions{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;padding-top:4px}
+.kv .hm-card-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;box-sizing:border-box;border-radius:999px;text-decoration:none}
+.kv .hm-card-actions .btn-cta{background:var(--kv-teal);color:#fff}
+.kv .hm-lift{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.kv .hm-lift:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(14,47,46,.5);border-color:#d9bd84}
+.kv .hm-why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.kv .hm-svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.kv .hm-svc-card{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--kv-line);border-radius:18px;padding:24px;text-decoration:none}
+.kv .hm-svc-d{font-size:15px;line-height:1.6;color:var(--kv-text)}
+.kv .hm-arrow{margin-top:auto;padding-top:8px;font-size:18px;line-height:1;color:var(--kv-gold);transition:transform .2s ease}
+.kv .hm-svc-card:hover .hm-arrow{transform:translateX(5px)}
+.kv .hm-svc-note{margin-top:24px;max-width:860px;color:var(--kv-text)}
+.kv .hm-rv{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:14px}
+.kv .hm-rv-item{position:relative;margin:0;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#dfe9e6}
+.kv .hm-rv-item img,.kv .hm-rv-item video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.kv .hm-rv-item img{transition:transform .6s ease}
+.kv .hm-rv-item:hover img{transform:scale(1.04)}
+.kv .hm-rv-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 12px;background:linear-gradient(to top,rgba(8,28,27,.86),rgba(8,28,27,0));font-size:13px;line-height:1.4;color:#fff;pointer-events:none}
+.kv .hm-rv-video{grid-row:span 2;aspect-ratio:auto;background:#0e2f2e}
+.kv .hm-rv-video video{background:#0e2f2e}
+.kv .hm-rv-video figcaption{top:0;bottom:auto;padding:14px 16px 44px;background:linear-gradient(to bottom,rgba(8,28,27,.82),rgba(8,28,27,0));font-size:14px}
+.kv .hm-dots{display:none}
+.kv .hm-rev{position:relative;overflow:hidden;isolation:isolate;background:var(--kv-teal)}
+.kv .hm-deco-c{right:-180px;top:-200px;width:520px;height:520px;border:1px solid rgba(226,189,115,.28)}
+.kv .hm-deco-d{right:-90px;top:-110px;width:340px;height:340px;border:1px solid rgba(226,189,115,.18)}
+.kv .hm-rev-grid{display:flex;flex-wrap:wrap;gap:32px 56px;align-items:center;justify-content:space-between}
+.kv .hm-rev-text{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.kv .hm-rev .eyebrow{color:#e2bd73}
+.kv .hm-rev h2{color:#fff}
+.kv .hm-rev-text p{max-width:600px;color:#cfe3df}
+.kv .hm-rev-score{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.kv .hm-rev-n{font:500 60px/1 "Playfair Display",Georgia,serif;color:#fff}
+.kv .hm-rev-s{display:flex;flex-direction:column;gap:6px}
+.kv .hm-rev-r{font-size:15px;line-height:1.4;font-weight:600;color:#fff}
+.kv .hm-rev-actions{display:flex;gap:12px;flex-wrap:wrap}
+.kv .hm-rev-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;box-sizing:border-box;border-radius:999px;font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.kv .hm-btn-gold{background:#e2bd73;color:#0e2f2e}
+.kv .hm-btn-gold:hover{background:#ecd09a;color:#0e2f2e}
+.kv .hm-btn-line{border:1px solid rgba(255,255,255,.45);color:#fff}
+.kv .hm-btn-line:hover{border-color:#fff;color:#fff}
+.kv .hm-faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 72px;align-items:start}
+.kv .hm-faq-grid .kv-head{margin-bottom:0}
+.kv .hm-glance{border:1px solid var(--kv-line);border-radius:22px;padding:36px 40px;display:flex;flex-direction:column;gap:18px}
+.kv .hm-glance>p{max-width:860px;color:var(--kv-text)}
+.kv .hm-glance dl{margin:0;border-top:1px solid #e4ecea}
+.kv .hm-glance dl>div{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #e4ecea}
+.kv .hm-glance dt{font:700 11px/1.5 "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--kv-teal);padding-top:3px}
+.kv .hm-glance dd{margin:0;font-size:15px;line-height:1.65;color:var(--kv-text)}
+.kv .hm-glance a{color:var(--kv-teal);text-decoration:underline;text-underline-offset:3px}
+.kv .hm-glance-foot{font-size:14px;line-height:1.65;color:var(--kv-muted)}
+.kv .hm-loc-wrap{display:flex;flex-direction:column;gap:36px}
+.kv ul.kv-chips{list-style:none;margin:14px 0 0;padding:0}
+.kv ul.kv-chips li{margin:0}
+@media (max-width:1024px){.kv .hm-svc{grid-template-columns:repeat(2,minmax(0,1fr))}.kv .hm-why-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.kv .hm-hero-grid,.kv .hm-faq-grid{grid-template-columns:minmax(0,1fr)}.kv .hm-hero-media{justify-self:stretch;max-width:none}.kv .hm-rating{left:10px;top:10px;padding:7px 12px 7px 10px;gap:8px;border-radius:12px}.kv .hm-rating-n{font-size:20px}.kv .hm-rating-t{font-size:10px;gap:2px}.kv .hm-rating-t svg{width:58px;height:10px}.kv .hm-deco-b{display:none}.kv .hm-pk-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:768px){.kv .hm-hero{padding:28px 0 32px}.kv .hm-hide-sm{display:none}.kv .hm-hero-fig{border-radius:20px}.kv .hm-promo{border-radius:14px}.kv .hm-hero-fig figcaption{right:12px;bottom:12px;padding:7px 12px;font-size:12px}
+.kv .hm-card{padding:20px}.kv .hm-card-head{flex-direction:column;gap:6px}.kv .hm-price{flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:10px}.kv .hm-lists{grid-template-columns:minmax(0,1fr);padding:16px}
+.kv .hm-tabs{margin:0 0 16px;flex-wrap:nowrap}.kv .hm-tabs button{flex:1 1 0;padding:0 12px}.kv .hm-card-actions{flex-wrap:nowrap}.kv .hm-card-actions a{flex:1 1 0;padding:0 12px}
+.kv .hm-swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 8px;scroll-padding:0 20px;scrollbar-width:none}
+.kv .hm-swipe::-webkit-scrollbar{display:none}.kv .hm-swipe::after{content:"";flex:0 0 8px}
+.kv .hm-why-grid>*{flex:0 0 74%;box-sizing:border-box;scroll-snap-align:start}
+.kv .hm-rv{gap:10px}.kv .hm-rv-item{flex:none;height:380px;aspect-ratio:3/4;scroll-snap-align:start;border-radius:14px}.kv .hm-rv-video{aspect-ratio:9/16;grid-row:auto}
+.kv .hm-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}.kv .hm-dots span{display:block;width:7px;height:7px;border-radius:999px;background:#b9cfcb;transition:width .3s ease,background .3s ease}.kv .hm-dots span.is-on{width:20px;background:var(--kv-teal)}
+.kv .hm-svc{grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--kv-line);border-radius:16px;background:#fff;overflow:hidden}
+.kv .hm-svc-card{border:0;border-radius:0;border-bottom:1px solid #e4ecea;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:4px;align-items:center}
+.kv .hm-svc-card:last-child{border-bottom:0}.kv .hm-svc-card h3,.kv .hm-svc-d{grid-column:1}.kv .hm-arrow{grid-column:2;grid-row:1 / span 2;margin:0;padding:0}
+.kv .hm-lift:hover{transform:none;box-shadow:none}
+.kv .hm-rev-n{font-size:48px}.kv .hm-rev-actions{width:100%}.kv .hm-rev-actions a{flex:1 1 0;padding:0 12px}
+.kv .hm-glance{padding:24px 20px}.kv .hm-glance dl>div{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media (prefers-reduced-motion:reduce){.kv .hm-lift,.kv .hm-rv-item img,.kv .hm-arrow,.kv .hm-dots span{transition:none}.kv .hm-lift:hover,.kv .hm-rv-item:hover img,.kv .hm-svc-card:hover .hm-arrow{transform:none}}
 </style>
 </head>
 
@@ -1176,727 +1404,296 @@ main .belly-btn,main a.btn-cta,main button{font-family:"DM Mono",monospace!impor
 </header>
 
 <main id="main">
+<div class="kv hm">
+<section class="hm-hero">
+<div class="hm-deco hm-deco-a" aria-hidden="true"></div>
+<div class="hm-deco hm-deco-b" aria-hidden="true"></div>
+<div class="kv-wrap hm-hero-grid">
+<div class="hm-hero-text">
+<div class="eyebrow">24/7 Doctor Home Visit &amp; IV Drip · Bali</div>
+<h1>24/7 Doctor Home Visit, <em>Right Where You Are</em></h1>
+<p>Dripwell Bali brings IV drip therapy to your villa, hotel or residence, 24/7 across Bali.</p>
+<div class="hm-promo"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg><span>Enjoy 15% OFF all treatments with code <strong>SAVE15</strong>.</span></div>
+<div class="kv-actions">
+<a class="btn-cta" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20claim%20my%2015%25%20Discount%20(Code:%20SAVE15)." target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
+<a class="kv-btn-outline hm-hide-sm" href="#treatments">See packages</a>
+</div>
+</div>
+<div class="hm-hero-media">
+<figure class="hm-hero-fig">
+<img src="https://www.dripwellbali.com/home-800.webp" srcset="https://www.dripwellbali.com/home-800.webp 800w, https://www.dripwellbali.com/home.webp 1536w" sizes="(max-width: 860px) 92vw, 600px" width="800" height="533" alt="Dripwell Bali medical team providing treatment at a villa" fetchpriority="high">
+<figcaption>Professional Doctor Home Visit at Your Villa</figcaption>
+</figure>
+<a class="hm-rating" href="#reviews" aria-label="Rated 5.0 on Google reviews"><span class="hm-rating-n" aria-hidden="true">5.0</span><span class="hm-rating-t" aria-hidden="true"><svg aria-hidden="true" width="78" height="14" viewBox="0 0 92 16" fill="#c28e38"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(19 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(38 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(57 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(76 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></svg><span>Google reviews</span></span></a>
+</div>
+</div>
+</section>
 
-  <!-- HERO SECTION -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow"><span></span> 24/7 Doctor Home Visit &amp; IV Drip · Bali</div>
-        <h1 class="display">
-          24/7 Doctor Home Visit,<br>
-          <span class="green-text">Right Where You Are</span>
-        </h1>
-        <p>
-          Dripwell Bali brings IV drip therapy to your villa, hotel or residence, 24/7 across Bali. A doctor and a nurse come to every treatment, and transport and follow-up are included in the package price.
-        </p>
-        <p>Enjoy <strong>15% OFF</strong> all treatments with code <strong>SAVE15</strong>.</p>
-        <div class="hero-actions">
-          <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20claim%20my%2015%25%20Discount%20(Code:%20SAVE15)." target="_blank" rel="noopener noreferrer" class="btn-cta">Book Now on WhatsApp →</a>
-        </div>
-      </div>
+<section class="kv-trust" aria-label="Why guests book Dripwell Bali">
+<div class="kv-wrap kv-trust-grid"><div class="kv-trust-item"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d9a94f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h2a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="17" cy="8" r="2.5"/><path d="M15.5 13.6A4 4 0 0 1 21.5 17v3"/></svg><div><span class="kv-trust-t">Doctor and nurse</span><span class="kv-trust-d">Both come to every treatment. The doctor checks you before any IV.</span></div></div><div class="kv-trust-item"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d9a94f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M7.5 9h9M7.5 12.5h6"/></svg><div><span class="kv-trust-t">English-speaking</span><span class="kv-trust-d">Smooth, clear communication with no language barriers for international travelers.</span></div></div><div class="kv-trust-item"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d9a94f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg><div><span class="kv-trust-t">Final prices</span><span class="kv-trust-d">The price on this page is what you pay. No extra fees.</span></div></div><div class="kv-trust-item"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d9a94f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><div><span class="kv-trust-t">Insurance report</span><span class="kv-trust-d">Free with Bali Belly, Flu and Fever packages. On request for others.</span></div></div></div>
+</section>
 
-      <div class="photo-frame">
-        <img src="https://www.dripwellbali.com/home-800.webp" srcset="https://www.dripwellbali.com/home-800.webp 800w, https://www.dripwellbali.com/home.webp 1536w" sizes="(max-width: 900px) 92vw, 545px" alt="Dripwell Bali medical team providing treatment at a villa" width="600" height="420" loading="eager" fetchpriority="high" decoding="async">
-        <div class="photo-badge">Professional Doctor Home Visit at Your Villa</div>
-      </div>
-    </div>
-  </section>
+<section class="hm-pk" id="treatments">
+<div class="kv-wrap">
+<div class="kv-head"><div class="eyebrow">Choose your care</div><h2>Targeted Treatments. Delivered Fast with 15% Off.</h2></div>
+<div class="hm-tabs" role="tablist" aria-label="Package types">
+<button type="button" role="tab" id="hm-tab-health" aria-selected="true" aria-controls="hm-panel-health">Packages</button>
+<button type="button" role="tab" id="hm-tab-vitamin" aria-selected="false" aria-controls="hm-panel-vitamin" tabindex="-1">IV Drips Vitamin</button>
+</div>
+<div class="hm-pk-grid" role="tabpanel" id="hm-panel-health" aria-labelledby="hm-tab-health">
+<article class="hm-card hm-lift">
+<div class="hm-card-top"><span class="hm-tag">Gastroenteritis care</span><span class="hm-off">−15%</span></div>
+<div class="hm-card-head"><h3>Bali Belly Package</h3><div class="hm-price"><s>Rp 2.025.000</s><strong>Rp 1.721.250</strong></div></div>
+<p class="hm-desc">Rehydration and relief for vomiting, stomach pain and fluid loss.</p>
+<div class="hm-lists"><div><h4>Composition</h4><ul class="hm-comp"><li>Electrolyte Solution</li><li>Anti Nausea</li><li>Anti Vomiting</li><li>Stomach Protector</li><li>Stomach Ache Relief</li><li>Vitamin B Complex</li></ul></div><div><h4>Service Includes</h4><ul class="hm-incl"><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nurse + Doctor Visit</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Doctor Consultation</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Transport Included</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Follow-Up &amp; Direct Doctor Contact</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Medical Report for Travel Insurance</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>24/7 On-Call Medical Support</li></ul></div></div>
+<div class="hm-card-actions"><a class="kv-btn-outline" href="https://www.dripwellbali.com/bali-belly-package/">View details</a><a class="btn-cta" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Bali%20Belly%20Package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer">Book now</a></div>
+</article>
+<article class="hm-card hm-lift">
+<div class="hm-card-top"><span class="hm-tag">Post-party rehydration</span><span class="hm-off">−15%</span></div>
+<div class="hm-card-head"><h3>Hangover Package</h3><div class="hm-price"><s>Rp 2.475.000</s><strong>Rp 2.103.750</strong></div></div>
+<p class="hm-desc">Rehydration, nausea relief and vitamins for hangover symptoms. Not for alcohol poisoning emergencies.</p>
+<div class="hm-lists"><div><h4>Composition</h4><ul class="hm-comp"><li>Electrolyte Solution</li><li>Anti Nausea</li><li>Anti Vomiting</li><li>Stomach Protector</li><li>Multivitamin</li></ul></div><div><h4>Service Includes</h4><ul class="hm-incl"><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nurse + Doctor Visit</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Doctor Consultation</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Transport Included</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Follow-Up &amp; Direct Doctor Contact</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Medical Report on Request (No Extra Cost)</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>24/7 On-Call Medical Support</li></ul></div></div>
+<div class="hm-card-actions"><a class="kv-btn-outline" href="https://www.dripwellbali.com/hangover-package/">View details</a><a class="btn-cta" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Hangover%20Package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer">Book now</a></div>
+</article>
+<article class="hm-card hm-lift">
+<div class="hm-card-top"><span class="hm-tag">Viral recovery</span><span class="hm-off">−15%</span></div>
+<div class="hm-card-head"><h3>Flu Relief Package</h3><div class="hm-price"><s>Rp 1.850.000</s><strong>Rp 1.572.500</strong></div></div>
+<p class="hm-desc">Supportive care for flu-like symptoms.</p>
+<div class="hm-lists"><div><h4>Composition</h4><ul class="hm-comp"><li>Saline Solution</li><li>Vitamin B Complex</li><li>Vitamin C</li><li>Stomach Protector</li><li>Anti-Inflammation</li></ul></div><div><h4>Service Includes</h4><ul class="hm-incl"><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nurse + Doctor Visit</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Doctor Consultation</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Transport Included</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Follow-Up &amp; Direct Doctor Contact</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Medical Report for Travel Insurance</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>24/7 On-Call Medical Support</li></ul></div></div>
+<div class="hm-card-actions"><a class="kv-btn-outline" href="https://www.dripwellbali.com/flu-relief-package/">View details</a><a class="btn-cta" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Flu%20Relief%20Package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer">Book now</a></div>
+</article>
+<article class="hm-card hm-lift">
+<div class="hm-card-top"><span class="hm-tag">Fever &amp; pain relief</span><span class="hm-off">−15%</span></div>
+<div class="hm-card-head"><h3>Fever Package</h3><div class="hm-price"><s>Rp 3.125.000</s><strong>Rp 2.656.250</strong></div></div>
+<p class="hm-desc">Supportive care for fever and related symptoms.</p>
+<div class="hm-lists"><div><h4>Composition</h4><ul class="hm-comp"><li>Electrolyte Solution</li><li>Stomach Protector</li><li>Multivitamin</li><li>Fever Reducer</li></ul></div><div><h4>Service Includes</h4><ul class="hm-incl"><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nurse + Doctor Visit</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Doctor Consultation</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Transport Included</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Follow-Up &amp; Direct Doctor Contact</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Medical Report for Travel Insurance</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>24/7 On-Call Medical Support</li></ul></div></div>
+<div class="hm-card-actions"><a class="kv-btn-outline" href="https://www.dripwellbali.com/fever-package/">View details</a><a class="btn-cta" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Fever%20Package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer">Book now</a></div>
+</article>
+</div>
+<div class="hm-pk-grid" role="tabpanel" id="hm-panel-vitamin" aria-labelledby="hm-tab-vitamin" hidden>
+<article class="hm-card hm-lift">
+<div class="hm-card-top"><span class="hm-tag">Rehydration &amp; energy</span><span class="hm-off">−15%</span></div>
+<div class="hm-card-head"><h3>Jetlag Package</h3><div class="hm-price"><s>Rp 975.000</s><strong>Rp 828.750</strong></div></div>
+<p class="hm-desc">Hydration and vitamin B for travel fatigue.</p>
+<div class="hm-lists"><div><h4>Composition</h4><ul class="hm-comp"><li>Saline Solution</li><li>Vitamin B Complex</li><li>Stomach Protector</li></ul></div><div><h4>Service Includes</h4><ul class="hm-incl"><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nurse + Doctor Visit</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Doctor Consultation</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Transport Included</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Follow-Up &amp; Direct Doctor Contact</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Medical Report on Request (No Extra Cost)</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>24/7 On-Call Medical Support</li></ul></div></div>
+<div class="hm-card-actions"><a class="kv-btn-outline" href="https://www.dripwellbali.com/jetlag-package/">View details</a><a class="btn-cta" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Jetlag%20Package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer">Book now</a></div>
+</article>
+<article class="hm-card hm-lift">
+<div class="hm-card-top"><span class="hm-tag">Vitality &amp; performance</span><span class="hm-off">−15%</span></div>
+<div class="hm-card-head"><h3>Energy Booster Package</h3><div class="hm-price"><s>Rp 2.325.000</s><strong>Rp 1.976.250</strong></div></div>
+<p class="hm-desc">Multivitamins and hydration when you feel low on energy.</p>
+<div class="hm-lists"><div><h4>Composition</h4><ul class="hm-comp"><li>Saline Solution</li><li>Multivitamin</li><li>Stomach Protector</li></ul></div><div><h4>Service Includes</h4><ul class="hm-incl"><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nurse + Doctor Visit</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Doctor Consultation</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Transport Included</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Follow-Up &amp; Direct Doctor Contact</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Medical Report on Request (No Extra Cost)</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>24/7 On-Call Medical Support</li></ul></div></div>
+<div class="hm-card-actions"><a class="kv-btn-outline" href="https://www.dripwellbali.com/energy-booster-package/">View details</a><a class="btn-cta" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Energy%20Booster%20Package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer">Book now</a></div>
+</article>
+<article class="hm-card hm-lift">
+<div class="hm-card-top"><span class="hm-tag">Daily defense</span><span class="hm-off">−15%</span></div>
+<div class="hm-card-head"><h3>Immune Booster Basic</h3><div class="hm-price"><s>Rp 1.350.000</s><strong>Rp 1.147.500</strong></div></div>
+<p class="hm-desc">Vitamin C and hydration, our simplest vitamin drip.</p>
+<div class="hm-lists"><div><h4>Composition</h4><ul class="hm-comp"><li>Saline Solution</li><li>Vitamin C</li><li>Stomach Protector</li></ul></div><div><h4>Service Includes</h4><ul class="hm-incl"><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nurse + Doctor Visit</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Doctor Consultation</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Transport Included</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Follow-Up &amp; Direct Doctor Contact</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Medical Report on Request (No Extra Cost)</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>24/7 On-Call Medical Support</li></ul></div></div>
+<div class="hm-card-actions"><a class="kv-btn-outline" href="https://www.dripwellbali.com/immune-booster-basic/">View details</a><a class="btn-cta" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Immune%20Booster%20Basic%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer">Book now</a></div>
+</article>
+<article class="hm-card hm-lift">
+<div class="hm-card-top"><span class="hm-tag">Balanced protection</span><span class="hm-off">−15%</span></div>
+<div class="hm-card-head"><h3>Immune Booster Standard Package</h3><div class="hm-price"><s>Rp 2.625.000</s><strong>Rp 2.231.250</strong></div></div>
+<p class="hm-desc">Vitamin B complex, multivitamins and hydration.</p>
+<div class="hm-lists"><div><h4>Composition</h4><ul class="hm-comp"><li>Saline Solution</li><li>Vitamin B Complex</li><li>Multivitamin</li><li>Stomach Protector</li></ul></div><div><h4>Service Includes</h4><ul class="hm-incl"><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nurse + Doctor Visit</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Doctor Consultation</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Transport Included</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Follow-Up &amp; Direct Doctor Contact</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Medical Report on Request (No Extra Cost)</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>24/7 On-Call Medical Support</li></ul></div></div>
+<div class="hm-card-actions"><a class="kv-btn-outline" href="https://www.dripwellbali.com/immune-booster-standard-package/">View details</a><a class="btn-cta" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Immune%20Booster%20Standard%20Package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer">Book now</a></div>
+</article>
+<article class="hm-card hm-lift">
+<div class="hm-card-top"><span class="hm-tag">Most complete</span><span class="hm-off">−15%</span></div>
+<div class="hm-card-head"><h3>Ultimate Immune Booster</h3><div class="hm-price"><s>Rp 2.925.000</s><strong>Rp 2.486.250</strong></div></div>
+<p class="hm-desc">Our most complete vitamin drip: vitamin B complex, vitamin C and multivitamins.</p>
+<div class="hm-lists"><div><h4>Composition</h4><ul class="hm-comp"><li>Saline Solution</li><li>Vitamin B Complex</li><li>Vitamin C</li><li>Multivitamin</li><li>Stomach Protector</li></ul></div><div><h4>Service Includes</h4><ul class="hm-incl"><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nurse + Doctor Visit</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Doctor Consultation</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Transport Included</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Follow-Up &amp; Direct Doctor Contact</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Medical Report on Request (No Extra Cost)</li><li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>24/7 On-Call Medical Support</li></ul></div></div>
+<div class="hm-card-actions"><a class="kv-btn-outline" href="https://www.dripwellbali.com/ultimate-immune-booster/">View details</a><a class="btn-cta" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Ultimate%20Immune%20Booster%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer">Book now</a></div>
+</article>
+</div>
+</div>
+</section>
 
-  <!-- TREATMENTS SECTION -->
-  <section id="treatments" class="packages-section">
-    <div class="wrap">
-      <div class="packages-head">
-        <div>
-          <div class="eyebrow">01 — Choose Your Care</div>
-          <h2 class="display">Targeted Treatments.<br><i>Delivered Fast with 15% Off.</i></h2>
-        </div>
+<section class="kv-soft hm-why">
+<div class="kv-wrap">
+<div class="kv-head"><div class="eyebrow">What you can expect</div><h2>Why Choose Dripwell Bali?</h2></div>
+<div class="hm-why-grid hm-swipe" data-dots="why">
+<article class="kv-card hm-lift"><span class="kv-count">01</span><h3>24/7 Non-Stop Medical Service</h3><p>Our medical team is available on call anytime, 24/7 across all villas and hotels in our service areas.</p></article>
+<article class="kv-card hm-lift"><span class="kv-count">02</span><h3>Fast Response &amp; Convenient Home Visits</h3><p>Our doctors and nurses come to your location, and we confirm the estimated arrival time on WhatsApp.</p></article>
+<article class="kv-card hm-lift"><span class="kv-count">03</span><h3>Licensed Doctors &amp; Nurses</h3><p>All medical procedures and doctor home visits are conducted by certified and experienced healthcare professionals.</p></article>
+</div>
+<div class="hm-dots" data-for="why" aria-hidden="true"><span></span><span></span><span></span></div>
+</div>
+</section>
 
-        <div class="tabs" role="tablist" aria-label="Treatment Categories">
-          <button id="healthTab" role="tab" aria-selected="true" class="active" onclick="switchCategory('health')">Packages</button>
-          <button id="vitTab" role="tab" aria-selected="false" onclick="switchCategory('vitamin')">IV Drips Vitamin</button>
-        </div>
-      </div>
+<section class="hm-svc-sec">
+<div class="kv-wrap">
+<div class="kv-head"><div class="eyebrow">Where we visit</div><h2>Doctor &amp; IV Drip Services Across Bali</h2></div>
+<div class="hm-svc">
+<a class="hm-svc-card hm-lift" href="https://www.dripwellbali.com/home-doctor-bali/"><h3>24/7 Home Doctor Bali</h3><span class="hm-svc-d">A doctor visits your villa or hotel, day or night.</span><span class="hm-arrow" aria-hidden="true">→</span></a>
+<a class="hm-svc-card hm-lift" href="https://www.dripwellbali.com/iv-drip/"><h3>IV Drip Bali</h3><span class="hm-svc-d">Mobile IV therapy with a doctor and nurse, at your villa or hotel.</span><span class="hm-arrow" aria-hidden="true">→</span></a>
+<a class="hm-svc-card hm-lift" href="https://www.dripwellbali.com/bali-belly-package/"><h3>Bali Belly Doctor</h3><span class="hm-svc-d">Doctor check and IV rehydration for food poisoning.</span><span class="hm-arrow" aria-hidden="true">→</span></a>
+<a class="hm-svc-card hm-lift" href="https://www.dripwellbali.com/hangover-package/"><h3>Hangover IV Drip</h3><span class="hm-svc-d">Rehydration and relief at your villa the morning after.</span><span class="hm-arrow" aria-hidden="true">→</span></a>
+</div>
+<p class="hm-svc-note">We visit villas and hotels across Bali; all service areas are listed at the bottom of this page. Send your location on WhatsApp and we will confirm whether we can reach you and the estimated arrival time.</p>
+</div>
+</section>
 
-      <!-- Static DOM Grid for Instant Response -->
-      <div class="cards-grid">
+<section class="kv-soft hm-rv-sec">
+<div class="kv-wrap">
+<div class="kv-head"><div class="eyebrow">Real visits</div><h2>Real Treatments in Villas &amp; Hotels</h2><p>Real Dripwell Bali visits, shared with our guests' permission: dr. Florensa and our nurses come to where you are staying, and you rest in your own bed or on your sofa while the drip runs.</p></div>
+<div class="hm-rv hm-swipe" data-dots="rv">
+<figure class="hm-rv-item hm-rv-video"><video src="https://www.dripwellbali.com/real-visits/real-visit-video.mp4" poster="https://www.dripwellbali.com/real-visits/real-visit-video-poster.webp" controls muted playsinline preload="none" width="540" height="960" aria-label="Short video of our nurse treating two guests with IV drips on a villa sofa"></video><figcaption>Video: our nurse treating two guests in a villa</figcaption></figure>
+<figure class="hm-rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-doc-1-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-doc-1-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-doc-1-720.webp 720w" sizes="(max-width: 768px) 285px, 300px" width="400" height="533" alt="dr. Florensa Krismawati with two guests after a late-night visit" loading="lazy" decoding="async"><figcaption>dr. Florensa with guests after a late-night visit</figcaption></figure>
+<figure class="hm-rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-doc-2-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-doc-2-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-doc-2-720.webp 720w" sizes="(max-width: 768px) 285px, 300px" width="400" height="533" alt="dr. Florensa Krismawati with a smiling guest during her IV drip" loading="lazy" decoding="async"><figcaption>dr. Florensa with a guest during her drip</figcaption></figure>
+<figure class="hm-rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-nurse-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-nurse-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-nurse-720.webp 720w" sizes="(max-width: 768px) 285px, 300px" width="400" height="533" alt="Member of the Dripwell Bali medical team in scrubs at a villa visit" loading="lazy" decoding="async"><figcaption>Our medical team at a villa visit</figcaption></figure>
+<figure class="hm-rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-guest-smile-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-guest-smile-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-guest-smile-720.webp 720w" sizes="(max-width: 768px) 285px, 300px" width="400" height="533" alt="Smiling guest in bed during her IV drip" loading="lazy" decoding="async"><figcaption>Feeling better during the drip</figcaption></figure>
+<figure class="hm-rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-1-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-1-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-1-720.webp 720w" sizes="(max-width: 768px) 285px, 300px" width="400" height="533" alt="Our medical team setting up an IV drip for a guest on a terrace" loading="lazy" decoding="async"><figcaption>Setting up a drip on a terrace</figcaption></figure>
+<figure class="hm-rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-6-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-6-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-6-720.webp 720w" sizes="(max-width: 768px) 285px, 300px" width="400" height="533" alt="A guest working at his desk during an IV drip" loading="lazy" decoding="async"><figcaption>Working while on a drip</figcaption></figure>
+</div>
+<div class="hm-dots" data-for="rv" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+</section>
 
-        <!-- Health Package 1: Bali Belly -->
-        <div class="catalog-card" data-cat="health">
-          <div>
-            <div class="card-category-eyebrow">GASTROENTERITIS CARE</div>
-            <h3>Bali Belly Package</h3>
-            <div class="price"><span class="old-price">Rp 2.025.000</span>Rp 1.721.250</div>
-            <p class="desc">
-            Medical IV therapy and supportive care designed to help manage vomiting, stomach discomfort, fluid and electrolyte loss, and dehydration, following a doctor's assessment.</p>
-            <div class="package-details-grid">
-              <div class="package-box">
-                <h4>Composition:</h4>
-                <ul>
-                  <li>• Electrolyte Solution</li>
-                  <li>• Anti Nausea</li>
-                  <li>• Anti Vomiting</li>
-                  <li>• Stomach Protector</li>
-                  <li>• Stomach Ache Relief</li>
-                  <li>• Vitamin B Complex</li>
-                </ul>
-              </div>
-              <div class="package-box">
-                <h4>Service Includes:</h4>
-                <ul>
-                  <li>✓ Nurse + Doctor Visit</li>
-                  <li>✓ Doctor Consultation</li>
-                  <li>✓ Transport Included</li>
-                  <li>✓ Follow-Up &amp; Direct Doctor Contact</li>
-                  <li>✓ Medical Report for Travel Insurance</li>
-                  <li>✓ 24/7 On-Call Medical Support</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="card-actions">
-            <a href="https://www.dripwellbali.com/bali-belly-package/" class="btn-outline">VIEW DETAILS</a>
-            <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Bali%20Belly%20Package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer" class="btn-cta dw-i15">BOOK NOW →</a>
-          </div>
-        </div>
+<section class="hm-rev" id="reviews">
+<div class="hm-deco hm-deco-c" aria-hidden="true"></div>
+<div class="hm-deco hm-deco-d" aria-hidden="true"></div>
+<div class="kv-wrap hm-rev-grid">
+<div class="hm-rev-text">
+<div class="eyebrow">Google reviews</div>
+<h2>Trusted by Our Patients in Bali</h2>
+<div class="hm-rev-score"><span class="hm-rev-n" aria-hidden="true">5.0</span><span class="hm-rev-s"><svg role="img" aria-label="5 out of 5 stars" width="120" height="21" viewBox="0 0 92 16" fill="#e2bd73"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(19 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(38 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(57 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(76 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></svg><span class="hm-rev-r">Rated 5.0 on Google reviews.</span></span></div>
+<p>Read what patients say about their visits from our doctor and nurse team, in their own words, on our Google Business Profile.</p>
+</div>
+<div class="hm-rev-actions"><a class="hm-btn-gold" href="https://maps.app.goo.gl/uDVfcM7baUd3PosQ6" target="_blank" rel="noopener noreferrer">View on Google</a><a class="hm-btn-line" href="https://g.page/r/CVooKrnJk83GEAE/review" target="_blank" rel="noopener noreferrer">Write a review</a></div>
+</div>
+</section>
 
-        <!-- Health Package 2: Hangover -->
-        <div class="catalog-card" data-cat="health">
-          <div>
-            <div class="card-category-eyebrow">POST-PARTY REHYDRATION</div>
-            <h3>Hangover Package</h3>
-            <div class="price"><span class="old-price">Rp 2.475.000</span>Rp 2.103.750</div>
-            <p class="desc">IV rehydration and supportive care designed to address dehydration and replenish fluids and vitamins when appropriate, following a doctor's assessment. Not intended for alcohol poisoning emergencies.</p>
-            
-            <div class="package-details-grid">
-              <div class="package-box">
-                <h4>Composition:</h4>
-                <ul>
-                  <li>• Electrolyte Solution</li>
-                  <li>• Anti Nausea</li>
-                  <li>• Anti Vomiting</li>
-                  <li>• Stomach Protector</li>
-                  <li>• Multivitamin</li>
-                </ul>
-              </div>
-              <div class="package-box">
-                <h4>Service Includes:</h4>
-                <ul>
-                  <li>✓ Nurse + Doctor Visit</li>
-                  <li>✓ Doctor Consultation</li>
-                  <li>✓ Transport Included</li>
-                  <li>✓ Follow-Up &amp; Direct Doctor Contact</li>
-                  <li>✓ Medical Report on Request (No Extra Cost)</li>
-                  <li>✓ 24/7 On-Call Medical Support</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="card-actions">
-            <a href="https://www.dripwellbali.com/hangover-package/" class="btn-outline">VIEW DETAILS</a>
-            <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Hangover%20Package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer" class="btn-cta dw-i15">BOOK NOW →</a>
-          </div>
-        </div>
+<section class="kv-soft hm-faq-sec">
+<div class="kv-wrap hm-faq-grid">
+<div class="kv-head"><div class="eyebrow">Common questions</div><h2>Frequently Asked Questions</h2></div>
+<div class="kv-faq">
+<details><summary>How do I claim the 15% discount promo?</summary><p>Simply mention the promo code SAVE15 when messaging us on WhatsApp or booking your appointment. The 15% discount will be applied directly to your total package cost.</p></details>
+<details><summary>Are Dripwell Bali package prices covering everything needed?</summary><p>There are no additional costs for anything included in your package. If the doctor recommends extra tablet medication or an additional IV after the assessment, we tell you the price before it is given.</p></details>
+<details><summary>Is Dripwell Bali available 24/7?</summary><p>Yes, Dripwell Bali provides round-the-clock doctor home visits, IV drip therapy, and mobile medical services 24 hours a day, 7 days a week across our service areas.</p></details>
+<details><summary>How quickly can the doctor and nurse arrive at my villa?</summary><p>Typical arrival times: Tabanan, Kedungu, Seseh, Cemagi and Tanah Lot 20–30 minutes; Canggu, Pererenan, Berawa, Seminyak and Kerobokan 30–60 minutes; Kuta, Legian, Denpasar and Sanur under 1 hour; Ubud, Jimbaran, Uluwatu and Nusa Dua about 1 hour. Our medical team is mobile and does not always set off from the same place, so we may arrive sooner than these estimates. Times depend on traffic, and we confirm your exact time on WhatsApp once you send your location.</p></details>
+<details><summary>Are your treatments administered by certified medical staff?</summary><p>Yes, all treatments and IV drip therapies are performed by fully licensed, English-speaking Indonesian doctors and registered nurses experienced in home health services.</p></details>
+</div>
+</div>
+</section>
 
-        <!-- Health Package 3: Fever -->
-        <div class="catalog-card" data-cat="health">
-          <div>
-            <div class="card-category-eyebrow">FEVER &amp; PAIN RELIEF</div>
-            <h3>Fever Package</h3>
-            <div class="price"><span class="old-price">Rp 3.125.000</span>Rp 2.656.250</div>
-            <p class="desc">Medical assessment and supportive care for fever and associated symptoms.</p>
-            
-            <div class="package-details-grid">
-              <div class="package-box">
-                <h4>Composition:</h4>
-                <ul>
-                  <li>• Electrolyte Solution</li>
-                  <li>• Stomach Protector</li>
-                  <li>• Multivitamin</li>
-                  <li>• Fever Reducer</li>
-                </ul>
-              </div>
-              <div class="package-box">
-                <h4>Service Includes:</h4>
-                <ul>
-                  <li>✓ Nurse + Doctor Visit</li>
-                  <li>✓ Doctor Consultation</li>
-                  <li>✓ Transport Included</li>
-                  <li>✓ Follow-Up &amp; Direct Doctor Contact</li>
-                  <li>✓ Medical Report for Travel Insurance</li>
-                  <li>✓ 24/7 On-Call Medical Support</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="card-actions">
-            <a href="https://www.dripwellbali.com/fever-package/" class="btn-outline">VIEW DETAILS</a>
-            <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Fever%20Package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer" class="btn-cta dw-i15">BOOK NOW →</a>
-          </div>
-        </div>
+<section class="hm-glance-sec" id="at-a-glance">
+<div class="kv-wrap">
+<div class="hm-glance">
+<h2>Dripwell Bali at a Glance</h2>
+<p>Dripwell Bali is a mobile medical service based in Tabanan, Bali. Every package is an IV drip treatment given at your villa, hotel or residence by a doctor and a nurse.</p>
+<dl>
+<div><dt>Included in every package</dt><dd>The IV medications and recovery vitamins listed in your package, a doctor and a nurse, transport, follow-up after treatment, and direct contact with the doctor.</dd></div>
+<div><dt>Medical report</dt><dd>A <a href="https://www.dripwellbali.com/travel-insurance-medical-report/">medical report for travel insurance</a> with an itemized receipt is included in the Bali Belly, Fever and Flu Relief packages, and free on request with all other packages.</dd></div>
+<div><dt>Package prices</dt><dd>Shown on each package card above, with code SAVE15 for 15% off.</dd></div>
+<div><dt>Areas</dt><dd>Across Bali, including Tabanan, Canggu, Seminyak, Kuta, Jimbaran, Uluwatu, Nusa Dua, Sanur, Denpasar and Ubud.</dd></div>
+<div><dt>Typical arrival</dt><dd>20–30 minutes in Tabanan and the west coast, 30–60 minutes in Canggu and Seminyak, under 1 hour in Kuta, Legian, Denpasar and Sanur, about 1 hour in Ubud, Jimbaran, Uluwatu and Nusa Dua. Our team is mobile, so arrival can be sooner. The exact time is confirmed on WhatsApp once you send your address.</dd></div>
+<div><dt>Hours</dt><dd>Open 24 hours, 7 days a week.</dd></div>
+<div><dt>Doctor</dt><dd><a href="https://www.dripwellbali.com/about/#doctor-credentials">dr. Florensa Krismawati, S.Ked</a> (SIP No. 503/3577/DPMPTSP/2026)</dd></div>
+<div><dt>Address</dt><dd>Perumahan Griya Batu Indah, Jl. Batu Sangian No. A5, Gubug, Tabanan, Bali 82115</dd></div>
+<div><dt>Contact</dt><dd>WhatsApp <a href="https://wa.me/6282221614966">+62 822 2161 4966</a> · Email <a href="mailto:dripwellbali@gmail.com">dripwellbali@gmail.com</a></dd></div>
+</dl>
+<div class="hm-glance-foot">Explore our <a href="#treatments">packages</a> and <a href="https://www.dripwellbali.com/iv-drip/">IV drip therapy</a>. Availability and suitability of treatment are confirmed by our medical team. In a medical emergency, call local emergency services.</div>
+</div>
+</div>
+</section>
 
-        <!-- Health Package 4: Flu Relief -->
-        <div class="catalog-card" data-cat="health">
-          <div>
-            <div class="card-category-eyebrow">VIRAL RECOVERY</div>
-            <h3>Flu Relief Package</h3>
-            <div class="price"><span class="old-price">Rp 1.850.000</span>Rp 1.572.500</div>
-            <p class="desc">Supportive care for flu-like symptoms, based on the doctor's assessment.</p>
-            
-            <div class="package-details-grid">
-              <div class="package-box">
-                <h4>Composition:</h4>
-                <ul>
-                  <li>• Saline Solution</li>
-                  <li>• Vitamin B Complex</li>
-                  <li>• Vitamin C</li>
-                  <li>• Stomach Protector</li>
-                  <li>• Anti-Inflammation</li>
-                </ul>
-              </div>
-              <div class="package-box">
-                <h4>Service Includes:</h4>
-                <ul>
-                  <li>✓ Nurse + Doctor Visit</li>
-                  <li>✓ Doctor Consultation</li>
-                  <li>✓ Transport Included</li>
-                  <li>✓ Follow-Up &amp; Direct Doctor Contact</li>
-                  <li>✓ Medical Report for Travel Insurance</li>
-                  <li>✓ 24/7 On-Call Medical Support</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="card-actions">
-            <a href="https://www.dripwellbali.com/flu-relief-package/" class="btn-outline">VIEW DETAILS</a>
-            <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Flu%20Relief%20Package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer" class="btn-cta dw-i15">BOOK NOW →</a>
-          </div>
-        </div>
-
-        <!-- Vitamin Package 1: Jetlag -->
-        <div class="catalog-card is-hidden" data-cat="vitamin">
-          <div>
-            <div class="card-category-eyebrow">REHYDRATION &amp; ENERGY</div>
-            <h3>Jetlag Package</h3>
-            <div class="price"><span class="old-price">Rp 975.000</span>Rp 828.750</div>
-            <p class="desc">Designed to support hydration and help manage travel-related fatigue, following medical assessment.</p>
-            
-            <div class="package-details-grid">
-              <div class="package-box">
-                <h4>Composition:</h4>
-                <ul>
-                  <li>• Saline Solution</li>
-                  <li>• Vitamin B Complex</li>
-                  <li>• Stomach Protector</li>
-                </ul>
-              </div>
-              <div class="package-box">
-                <h4>Service Includes:</h4>
-                <ul>
-                  <li>✓ Nurse + Doctor Visit</li>
-                  <li>✓ Doctor Consultation</li>
-                  <li>✓ Transport Included</li>
-                  <li>✓ Follow-Up &amp; Direct Doctor Contact</li>
-                  <li>✓ Medical Report on Request (No Extra Cost)</li>
-                  <li>✓ 24/7 On-Call Medical Support</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="card-actions">
-            <a href="https://www.dripwellbali.com/jetlag-package/" class="btn-outline">VIEW DETAILS</a>
-            <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Jetlag%20Package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer" class="btn-cta dw-i15">BOOK NOW →</a>
-          </div>
-        </div>
-
-        <!-- Vitamin Package 2: Energy Booster -->
-        <div class="catalog-card is-hidden" data-cat="vitamin">
-          <div>
-            <div class="card-category-eyebrow">VITALITY &amp; PERFORMANCE</div>
-            <h3>Energy Booster Package</h3>
-            <div class="price"><span class="old-price">Rp 2.325.000</span>Rp 1.976.250</div>
-            <p class="desc">IV vitamin infusion designed to replenish selected vitamins and support hydration when clinically appropriate, following a doctor's assessment.</p>
-            
-            <div class="package-details-grid">
-              <div class="package-box">
-                <h4>Composition:</h4>
-                <ul>
-                  <li>• Saline Solution</li>
-                  <li>• Multivitamin</li>
-                  <li>• Stomach Protector</li>
-                </ul>
-              </div>
-              <div class="package-box">
-                <h4>Service Includes:</h4>
-                <ul>
-                  <li>✓ Nurse + Doctor Visit</li>
-                  <li>✓ Doctor Consultation</li>
-                  <li>✓ Transport Included</li>
-                  <li>✓ Follow-Up &amp; Direct Doctor Contact</li>
-                  <li>✓ Medical Report on Request (No Extra Cost)</li>
-                  <li>✓ 24/7 On-Call Medical Support</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="card-actions">
-            <a href="https://www.dripwellbali.com/energy-booster-package/" class="btn-outline">VIEW DETAILS</a>
-            <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Energy%20Booster%20Package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer" class="btn-cta dw-i15">BOOK NOW →</a>
-          </div>
-        </div>
-
-        <!-- Vitamin Package 3: Immune Basic -->
-        <div class="catalog-card is-hidden" data-cat="vitamin">
-          <div>
-            <div class="card-category-eyebrow">DAILY DEFENSE</div>
-            <h3>Immune Booster Basic</h3>
-            <div class="price"><span class="old-price">Rp 1.350.000</span>Rp 1.147.500</div>
-            <p class="desc">Designed to replenish selected vitamins and support hydration when clinically appropriate.</p>
-            
-            <div class="package-details-grid">
-              <div class="package-box">
-                <h4>Composition:</h4>
-                <ul>
-                  <li>• Saline Solution</li>
-                  <li>• Vitamin C</li>
-                  <li>• Stomach Protector</li>
-                </ul>
-              </div>
-              <div class="package-box">
-                <h4>Service Includes:</h4>
-                <ul>
-                  <li>✓ Nurse + Doctor Visit</li>
-                  <li>✓ Doctor Consultation</li>
-                  <li>✓ Transport Included</li>
-                  <li>✓ Follow-Up &amp; Direct Doctor Contact</li>
-                  <li>✓ Medical Report on Request (No Extra Cost)</li>
-                  <li>✓ 24/7 On-Call Medical Support</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="card-actions">
-            <a href="https://www.dripwellbali.com/immune-booster-basic/" class="btn-outline">VIEW DETAILS</a>
-            <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Immune%20Booster%20Basic%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer" class="btn-cta dw-i15">BOOK NOW →</a>
-          </div>
-        </div>
-
-        <!-- Vitamin Package 4: Immune Standard -->
-        <div class="catalog-card is-hidden" data-cat="vitamin">
-          <div>
-            <div class="card-category-eyebrow">BALANCED PROTECTION</div>
-            <h3>Immune Booster Standard Package</h3>
-            <div class="price"><span class="old-price">Rp 2.625.000</span>Rp 2.231.250</div>
-            <p class="desc">Provides selected vitamins to support nutritional needs when clinically appropriate.</p>
-            
-            <div class="package-details-grid">
-              <div class="package-box">
-                <h4>Composition:</h4>
-                <ul>
-                  <li>• Saline Solution</li>
-                  <li>• Vitamin B Complex</li>
-                  <li>• Multivitamin</li>
-                  <li>• Stomach Protector</li>
-                </ul>
-              </div>
-              <div class="package-box">
-                <h4>Service Includes:</h4>
-                <ul>
-                  <li>✓ Nurse + Doctor Visit</li>
-                  <li>✓ Doctor Consultation</li>
-                  <li>✓ Transport Included</li>
-                  <li>✓ Follow-Up &amp; Direct Doctor Contact</li>
-                  <li>✓ Medical Report on Request (No Extra Cost)</li>
-                  <li>✓ 24/7 On-Call Medical Support</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="card-actions">
-            <a href="https://www.dripwellbali.com/immune-booster-standard-package/" class="btn-outline">VIEW DETAILS</a>
-            <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Immune%20Booster%20Standard%20Package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer" class="btn-cta dw-i15">BOOK NOW →</a>
-          </div>
-        </div>
-
-        <!-- Vitamin Package 5: Ultimate Immune -->
-        <div class="catalog-card is-hidden" data-cat="vitamin">
-          <div>
-            <div class="card-category-eyebrow">MOST COMPLETE</div>
-            <h3>Ultimate Immune Booster</h3>
-            <div class="price"><span class="old-price">Rp 2.925.000</span>Rp 2.486.250</div>
-            <p class="desc">A combination of selected vitamins and supportive hydration, subject to medical assessment.</p>
-            
-            <div class="package-details-grid">
-              <div class="package-box">
-                <h4>Composition:</h4>
-                <ul>
-                  <li>• Saline Solution</li>
-                  <li>• Vitamin B Complex</li>
-                  <li>• Vitamin C</li>
-                  <li>• Multivitamin</li>
-                  <li>• Stomach Protector</li>
-                </ul>
-              </div>
-              <div class="package-box">
-                <h4>Service Includes:</h4>
-                <ul>
-                  <li>✓ Nurse + Doctor Visit</li>
-                  <li>✓ Doctor Consultation</li>
-                  <li>✓ Transport Included</li>
-                  <li>✓ Follow-Up &amp; Direct Doctor Contact</li>
-                  <li>✓ Medical Report on Request (No Extra Cost)</li>
-                  <li>✓ 24/7 On-Call Medical Support</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="card-actions">
-            <a href="https://www.dripwellbali.com/ultimate-immune-booster/" class="btn-outline">VIEW DETAILS</a>
-            <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20Ultimate%20Immune%20Booster%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer" class="btn-cta dw-i15">BOOK NOW →</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY CHOOSE US SECTION -->
-  <section class="wrap why-choose-section">
-    <div class="why-choose-card">
-      <div class="eyebrow"><span></span> What You Can Expect</div>
-      <h2 class="display why-choose-title">
-        Why Choose <span class="green-text">Dripwell Bali?</span>
-      </h2>
-
-      <div class="why-choose-grid">
-        <div class="why-item">
-          <div class="why-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 16 14"/></svg>
-          </div>
-          <div>
-            <h3 class="h4">24/7 Non-Stop Medical Service</h3>
-            <p>Our medical team is available on call anytime, 24/7 across all villas and hotels in our service areas.</p>
-          </div>
-        </div>
-
-        <div class="why-item">
-          <div class="why-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <div>
-            <h3 class="h4">Fast Response & Convenient Home Visits</h3>
-            <p>Our doctors and nurses come to your location, and we confirm the estimated arrival time on WhatsApp.</p>
-          </div>
-        </div>
-
-        <div class="why-item">
-          <div class="why-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-          </div>
-          <div>
-            <h3 class="h4">Licensed Doctors &amp; Nurses</h3>
-            <p>All medical procedures and doctor home visits are conducted by certified and experienced healthcare professionals.</p>
-          </div>
-        </div>
-
-        <div class="why-item">
-          <div class="why-icon">
-            <span class="dw-j1">En</span>
-          </div>
-          <div>
-            <h3 class="h4">English-Speaking Doctors</h3>
-            <p>Smooth and clear communication with no language barriers for international travelers.</p>
-          </div>
-        </div>
-
-        <div class="why-item">
-          <div class="why-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-          </div>
-          <div>
-            <h3 class="h4">Medical report to support travel insurance</h3>
-            <p>A signed and stamped medical report in English and an itemized receipt to support your claim: included in the Bali Belly, Fever and Flu Relief packages, and free on request with other packages. <a href="https://www.dripwellbali.com/travel-insurance-medical-report/">How it works →</a></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES & AREAS (internal links for visitors and Google) -->
-  <section class="wrap hsa-section" aria-labelledby="hsa-title">
-    <div class="why-choose-card">
-      <div class="eyebrow"><span></span> Where We Visit</div>
-      <h2 class="display why-choose-title" id="hsa-title">Doctor &amp; IV Drip Services <span class="green-text">Across Bali</span></h2>
-      <div class="hsa-cards">
-          <a class="hsa-card" href="https://www.dripwellbali.com/home-doctor-bali/"><strong>24/7 Home Doctor Bali</strong><span>A doctor visits your villa or hotel, day or night.</span></a>
-          <a class="hsa-card" href="https://www.dripwellbali.com/"><strong>IV Drip Bali</strong><span>Mobile IV therapy with a doctor and nurse, at your villa or hotel.</span></a>
-          <a class="hsa-card" href="https://www.dripwellbali.com/bali-belly-package/"><strong>Bali Belly Doctor</strong><span>Doctor check and IV rehydration for food poisoning.</span></a>
-          <a class="hsa-card" href="https://www.dripwellbali.com/hangover-package/"><strong>Hangover IV Drip</strong><span>Rehydration and relief at your villa the morning after.</span></a>
-      </div>
-      <p class="hsa-note">We visit villas and hotels across Bali; all service areas are listed at the bottom of this page. Send your location on WhatsApp and we will confirm whether we can reach you and the estimated arrival time.</p>
-    </div>
-  </section>
-
-  <!-- REAL VISITS GALLERY (real patient visits, faces not shown) -->
-  <section class="wrap rv-section" aria-labelledby="rv-title">
-    <div class="why-choose-card">
-      <div class="eyebrow"><span></span> Real Visits</div>
-      <h2 class="display why-choose-title" id="rv-title">Real Treatments in <span class="green-text">Villas &amp; Hotels</span></h2>
-      <p class="rv-lead">Real Dripwell Bali visits, shared with our guests' permission: dr. Florensa and our nurses come to where you are staying, and you rest in your own bed or on your sofa while the drip runs.</p>
-      <div class="rv-grid">
-        <figure class="rv-item rv-video"><video src="https://www.dripwellbali.com/real-visits/real-visit-video.mp4" poster="https://www.dripwellbali.com/real-visits/real-visit-video-poster.webp" controls muted playsinline preload="none" width="540" height="960" aria-label="Short video of our nurse treating two guests with IV drips on a villa sofa"></video><figcaption>Video: our nurse treating two guests in a villa</figcaption></figure>
-        <figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-doc-1-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-doc-1-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-doc-1-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="dr. Florensa Krismawati with two guests after a late-night visit" loading="lazy" decoding="async"><figcaption>dr. Florensa with guests after a late-night visit</figcaption></figure>
-        <figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-doc-2-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-doc-2-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-doc-2-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="dr. Florensa Krismawati with a smiling guest during her IV drip" loading="lazy" decoding="async"><figcaption>dr. Florensa with a guest during her drip</figcaption></figure>
-        <figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-nurse-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-nurse-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-nurse-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="Member of the Dripwell Bali medical team in scrubs at a villa visit" loading="lazy" decoding="async"><figcaption>Our medical team at a villa visit</figcaption></figure>
-        <figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-guest-smile-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-guest-smile-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-guest-smile-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="Smiling guest in bed during her IV drip" loading="lazy" decoding="async"><figcaption>Feeling better during the drip</figcaption></figure>
-        <figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-1-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-1-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-1-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="Our medical team setting up an IV drip for a guest on a terrace" loading="lazy" decoding="async"><figcaption>Setting up a drip on a terrace</figcaption></figure>
-        <figure class="rv-item"><img src="https://www.dripwellbali.com/real-visits/visit-6-400.webp" srcset="https://www.dripwellbali.com/real-visits/visit-6-400.webp 400w, https://www.dripwellbali.com/real-visits/visit-6-720.webp 720w" sizes="(max-width: 700px) 46vw, 270px" width="400" height="533" alt="Guest working at a desk while receiving an IV drip" loading="lazy" decoding="async"><figcaption>Working while on a drip</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS SECTION -->
-  <section class="wrap testimonials-section dw-j2">
-    <div class="why-choose-card">
-      <div class="dw-j3">
-        <div>
-          <div class="eyebrow"><span></span> Google Reviews</div>
-          <h2 class="display why-choose-title dw-i29">
-            Trusted by <span class="green-text">Our Patients in Bali</span>
-          </h2>
-          <!-- Google Rating Info with Google Icon -->
-          <div class="dw-j4">
-            <svg class="dw-j5" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.9C6.2 7.3 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/><path fill="#FBBC05" d="M5.3 14.7c-.2-.7-.4-1.5-.4-2.7s.2-2 .4-2.7L1.6 6.4C.6 8.4 0 10.6 0 13s.6 4.6 1.6 6.6l3.7-2.9z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.3-6.7-5.3L1.6 15.6C3.5 19.4 7.4 23 12 23z"/></svg>
-            <span class="dw-j6">★★★★★</span>
-            <span class="dw-j7">Rated 5.0 on Google reviews.</span>
-            <a class="dw-j8" href="https://maps.app.goo.gl/uDVfcM7baUd3PosQ6" target="_blank" rel="noopener noreferrer">View on Google</a>
-          </div>
-        </div>
-        <div>
-          <a href="https://g.page/r/CVooKrnJk83GEAE/review" target="_blank" rel="noopener noreferrer" class="btn-cta dw-j9">
-            Write a Review →
-          </a>
-        </div>
-      </div>
-
-      <!-- Auto-Scrolling Container -->
-      <p class="dw-j10">Read what patients say about their visits from our doctor and nurse team, in their own words, on our Google Business Profile.</p>
-    </div>
-  </section>
-
-  <!-- FAQ SECTION -->
-  <section class="wrap faq-section">
-    <div class="faq-card">
-      <div class="eyebrow">Common Questions</div>
-      <h3 class="display dw-j11">Frequently Asked Questions</h3>
-
-      <div class="faq-item">
-        <button type="button" class="faq-question" onclick="toggleFaq(this)">
-          How do I claim the 15% discount promo?
-          <span class="icon">+</span>
-        </button>
-        <div class="faq-answer">
-          Simply mention the promo code <strong>SAVE15</strong> when messaging us on WhatsApp or booking your appointment. The 15% discount will be applied directly to your total package cost.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button type="button" class="faq-question" onclick="toggleFaq(this)">
-          Are Dripwell Bali package prices covering everything needed?
-          <span class="icon">+</span>
-        </button>
-        <div class="faq-answer">
-          The listed package price includes the composition and services shown on the package page. Additional tablet medication or an additional IV, if medically required after the doctor's assessment, is not included and may incur extra charges.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button type="button" class="faq-question" onclick="toggleFaq(this)">
-          Is Dripwell Bali available 24/7?
-          <span class="icon">+</span>
-        </button>
-        <div class="faq-answer">
-          Yes, Dripwell Bali provides round-the-clock doctor home visits, IV drip therapy, and mobile medical services 24 hours a day, 7 days a week across our service areas.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button type="button" class="faq-question" onclick="toggleFaq(this)">
-          How quickly can the doctor and nurse arrive at my villa?
-          <span class="icon">+</span>
-        </button>
-        <div class="faq-answer">
-          Typical arrival times: Tabanan, Kedungu, Seseh, Cemagi and Tanah Lot 20–30 minutes; Canggu, Pererenan, Berawa, Seminyak and Kerobokan 30–60 minutes; Kuta, Legian, Denpasar and Sanur under 1 hour; Ubud, Jimbaran, Uluwatu and Nusa Dua about 1 hour. Our medical team is mobile and does not always set off from the same place, so we may arrive sooner than these estimates. Times depend on traffic, and we confirm your exact time on WhatsApp once you send your location.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button type="button" class="faq-question" onclick="toggleFaq(this)">
-          Are your treatments administered by certified medical staff?
-          <span class="icon">+</span>
-        </button>
-        <div class="faq-answer">
-          Yes, all treatments and IV drip therapies are performed by fully licensed, English-speaking Indonesian doctors and registered nurses experienced in home health services.
-        </div>
-      </div>
-    </div>
-  </section>
-
+<section class="kv-soft hm-loc" id="priority-service-locations" aria-label="Explore Dripwell Bali service locations">
+<div class="kv-wrap hm-loc-wrap">
+<div><h3>Bali Belly Treatment Locations</h3><ul class="kv-chips"><li><a class="kv-chip" href="https://www.dripwellbali.com/bali-belly-treatment-canggu/">Bali Belly Treatment in Canggu</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/bali-belly-treatment-seminyak/">Bali Belly Treatment in Seminyak</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/bali-belly-treatment-tabanan/">Bali Belly Treatment in Tabanan</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/bali-belly-treatment-ubud/">Bali Belly Treatment in Ubud</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/bali-belly-treatment-jimbaran/">Bali Belly Treatment in Jimbaran</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/bali-belly-treatment-kuta/">Bali Belly Treatment in Kuta and Legian</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/bali-belly-treatment-nusa-dua/">Bali Belly Treatment in Nusa Dua</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/bali-belly-treatment-sanur/">Bali Belly Treatment in Sanur and Denpasar</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/bali-belly-treatment-uluwatu/">Bali Belly Treatment in Uluwatu</a></li></ul></div>
+<div><h3>IV Drip Service Locations</h3><ul class="kv-chips"><li><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-canggu/">IV Drip in Canggu</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-seminyak/">IV Drip in Seminyak</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-tabanan/">IV Drip in Tabanan</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-seseh/">IV Drip in Seseh</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-pererenan/">IV Drip in Pererenan</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-berawa/">IV Drip in Berawa</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-umalas/">IV Drip in Umalas</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-petitenget/">IV Drip in Petitenget</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-ubud/">IV Drip in Ubud</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-kuta/">IV Drip in Kuta &amp; Legian</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-jimbaran/">IV Drip in Jimbaran</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-uluwatu/">IV Drip in Uluwatu</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-nusa-dua/">IV Drip in Nusa Dua</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/iv-drip-sanur/">IV Drip in Sanur &amp; Denpasar</a></li></ul></div>
+<div><h3>Patient Information</h3><ul class="kv-chips"><li><a class="kv-chip" href="https://www.dripwellbali.com/bali-belly-guide/">Bali Belly Guide: Symptoms, Food &amp; Costs</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/hangover-guide/">Hangover Guide: Recovery &amp; Warning Signs</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/fever-flu-guide/">Fever &amp; Flu Guide: Dengue Warning Signs</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/travel-insurance-medical-report/">Medical Report for Travel Insurance</a></li><li><a class="kv-chip" href="https://www.dripwellbali.com/faq/">Frequently Asked Questions</a></li></ul></div>
+</div>
+</section>
+</div>
 </main>
 
-<!-- FOOTER -->
-<section class="wrap dw-j12" id="at-a-glance">
-  <h2 class="dw-j13">Dripwell Bali at a Glance</h2>
-  <p class="dw-i34">Dripwell Bali is a mobile medical service based in Tabanan, Bali. Every package is an IV drip treatment given at your villa, hotel or residence by a doctor and a nurse.</p>
-  <ul class="dw-j14">
-    <li><strong>Included in every package:</strong> the IV medications and recovery vitamins listed in your package, a doctor and a nurse, transport, follow-up after treatment, and direct contact with the doctor. A <a class="dw-i30" href="https://www.dripwellbali.com/travel-insurance-medical-report/">medical report for travel insurance</a> with an itemized receipt is included in the Bali Belly, Fever and Flu Relief packages, and free on request with all other packages.</li>
-    <li><strong>Package prices:</strong> shown on each package card above, with code SAVE15 for 15% off.</li>
-    <li><strong>Areas:</strong> across Bali, including Tabanan, Canggu, Seminyak, Kuta, Jimbaran, Uluwatu, Nusa Dua, Sanur, Denpasar and Ubud. Typical arrival: 20–30 minutes in Tabanan and the west coast, 30–60 minutes in Canggu and Seminyak, under 1 hour in Kuta, Legian, Denpasar and Sanur, about 1 hour in Ubud, Jimbaran, Uluwatu and Nusa Dua. Our team is mobile, so arrival can be sooner. The exact time is confirmed on WhatsApp once you send your address.</li>
-    <li><strong>Hours:</strong> open 24 hours, 7 days a week.</li>
-    <li><strong>Doctor:</strong> <a class="dw-i30" href="https://www.dripwellbali.com/about/#doctor-credentials">dr. Florensa Krismawati, S.Ked</a> (SIP No. 503/3577/DPMPTSP/2026).</li>
-    <li><strong>Address:</strong> Perumahan Griya Batu Indah, Jalan Batu Sangian No. A5, Gubug, Tabanan, Bali 82115</li>
-    <li><strong>WhatsApp:</strong> <a class="dw-i30" href="https://wa.me/6282221614966">+62 822-2161-4966</a> · <strong>Email:</strong> dripwellbali@gmail.com</li>
-  </ul>
-  <p class="dw-i34">Explore our <a class="dw-i24" href="https://www.dripwellbali.com/">packages</a> and <a class="dw-i24" href="https://www.dripwellbali.com/">IV drip therapy</a>.</p>
-  <p class="dw-j15">Availability and suitability of treatment are confirmed by our medical team. In a medical emergency, call local emergency services.</p>
-</section>
-<footer>
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="brand" href="https://www.dripwellbali.com/" aria-label="Back to Dripwell Bali homepage">
-          <span class="logo"><img src="https://www.dripwellbali.com/dripwell-logo.webp" width="40" height="40" alt="Dripwell Bali logo" loading="lazy" decoding="async"></span>
-          <span><strong>Dripwell <i>Bali</i></strong></span>
-        </a>
-        <p class="dw-i2">Recover • Rehydrate • Revive</p>
-        <p>Available 24/7 across Bali for villa visits and medical consultations.</p>
-        <a href="tel:+6282221614966" class="footer-phone">📞 Phone: +62 822 2161 4966</a>
-        <p class="footer-address dw-i3">📍 Perumahan Griya Batu Indah, Jl. Batu Sangian No. A5, Gubug, Tabanan, Bali 82115</p>
-        <div class="footer-contact-links">
-          <a href="mailto:dripwellbali@gmail.com">dripwellbali@gmail.com</a><a href="https://www.instagram.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <a href="https://maps.app.goo.gl/pkGnDAKp4qALJbZq5" target="_blank" rel="noopener noreferrer" class="footer-map-link">📍 Dripwell Bali on Google Maps</a>
-        </div>
-      </div>
-      <section class="dw-i4" id="priority-service-locations" aria-label="Explore Dripwell Bali service locations">
-        <div class="service-locations-box">
-          <div class="service-location-group">
-            <h3>Bali Belly Treatment Locations</h3>
-            <ul class="service-location-list">
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-canggu/">Bali Belly Treatment in Canggu</a></li>
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-seminyak/">Bali Belly Treatment in Seminyak</a></li>
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-tabanan/">Bali Belly Treatment in Tabanan</a></li>
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-ubud/">Bali Belly Treatment in Ubud</a></li>
-            <li><a href="https://www.dripwellbali.com/bali-belly-treatment-jimbaran/">Bali Belly Treatment in Jimbaran</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-kuta/">Bali Belly Treatment in Kuta and Legian</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-nusa-dua/">Bali Belly Treatment in Nusa Dua</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-sanur/">Bali Belly Treatment in Sanur and Denpasar</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-uluwatu/">Bali Belly Treatment in Uluwatu</a></li></ul>
-          </div>
-          <div class="service-location-group">
-            <h3>IV Drip Service Locations</h3>
-            <ul class="service-location-list">
-              <li><a href="https://www.dripwellbali.com/iv-drip-canggu/">IV Drip in Canggu</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-seminyak/">IV Drip in Seminyak</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-tabanan/">IV Drip in Tabanan</a></li><li><a href="https://www.dripwellbali.com/iv-drip-seseh/">IV Drip in Seseh</a></li><li><a href="https://www.dripwellbali.com/iv-drip-pererenan/">IV Drip in Pererenan</a></li><li><a href="https://www.dripwellbali.com/iv-drip-berawa/">IV Drip in Berawa</a></li><li><a href="https://www.dripwellbali.com/iv-drip-umalas/">IV Drip in Umalas</a></li><li><a href="https://www.dripwellbali.com/iv-drip-petitenget/">IV Drip in Petitenget</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-ubud/">IV Drip in Ubud</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-kuta/">IV Drip in Kuta &amp; Legian</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-jimbaran/">IV Drip in Jimbaran</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-uluwatu/">IV Drip in Uluwatu</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-nusa-dua/">IV Drip in Nusa Dua</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-sanur/">IV Drip in Sanur &amp; Denpasar</a></li>
-            </ul>
-          </div>
-          <div class="service-location-group">
-            <h3>Patient Information</h3>
-            <ul class="service-location-list">
-              <li><a href="https://www.dripwellbali.com/bali-belly-guide/">Bali Belly Guide: Symptoms, Food &amp; Costs</a></li><li><a href="https://www.dripwellbali.com/hangover-guide/">Hangover Guide: Recovery &amp; Warning Signs</a></li><li><a href="https://www.dripwellbali.com/fever-flu-guide/">Fever &amp; Flu Guide: Dengue Warning Signs</a></li><li><a href="https://www.dripwellbali.com/travel-insurance-medical-report/">Medical Report for Travel Insurance</a></li>
-              <li><a href="https://www.dripwellbali.com/faq/">Frequently Asked Questions</a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <div class="accepted-payment">
-      <h2>Accepted Payment</h2>
-      <div class="payment-methods" aria-label="Accepted payment methods: Wise, Mastercard, Visa, cash, bank transfer and QRIS">
-        <div class="payment-logo" role="img" aria-label="Wise" title="Wise">
-          <svg viewBox="0 0 80 30" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <text x="40" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" font-style="italic" fill="#9FE870">wise</text>
-          </svg>
-        </div>
-        <div class="payment-logo" role="img" aria-label="Mastercard" title="Mastercard">
-          <svg viewBox="0 0 60 30" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="24" cy="15" r="10" fill="#EB001B"/>
-            <circle cx="36" cy="15" r="10" fill="#F79E1B"/>
-            <path d="M30 7.7a10 10 0 0 1 0 14.6 10 10 0 0 1 0-14.6z" fill="#FF5F00"/>
-          </svg>
-        </div>
-        <div class="payment-logo" role="img" aria-label="Visa" title="Visa">
-          <svg viewBox="0 0 70 30" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <text x="35" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" font-style="italic" fill="#1A1F71">VISA</text>
-          </svg>
-        </div>
-      </div>
-    </div>
-      <p class="payment-note dw-i5">Also accepted: cash, debit cards, bank transfer and QRIS (IDR).</p>
-
-    <div class="copyright">
-      <span>© 2026 Dripwell Bali</span>
-      <span>Medical care across Bali.</span>
-    </div>
-  </div>
+<footer class="kv-footer">
+<div class="kv-foot">
+<div class="kv-foot-grid">
+<div class="kv-foot-col">
+<a class="kv-foot-brand" href="https://www.dripwellbali.com/" aria-label="Back to Dripwell Bali homepage"><img src="https://www.dripwellbali.com/dripwell-logo.webp" width="44" height="44" alt="Dripwell Bali logo" loading="lazy" decoding="async"><strong>Dripwell <i>Bali</i></strong></a>
+<span class="kv-foot-tag">Recover • Rehydrate • Revive</span>
+<p class="kv-foot-p">Available 24/7 across Bali for villa visits and medical consultations.</p>
+</div>
+<div class="kv-foot-col">
+<h2>Contact</h2>
+<a class="kv-foot-row" href="tel:+6282221614966"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+62 822 2161 4966</span></a>
+<a class="kv-foot-row" href="https://wa.me/6282221614966" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg><span>WhatsApp, 24/7</span></a>
+<a class="kv-foot-row" href="mailto:dripwellbali@gmail.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>dripwellbali@gmail.com</span></a>
+<p class="kv-foot-row"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Perumahan Griya Batu Indah, Jl. Batu Sangian No. A5, Gubug, Tabanan, Bali 82115</span></p>
+<a class="kv-foot-row" href="https://maps.app.goo.gl/pkGnDAKp4qALJbZq5" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Dripwell Bali on Google Maps</span></a>
+<div class="kv-foot-social"><a href="https://www.instagram.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Facebook</a></div>
+</div>
+<div class="kv-foot-col">
+<h2>Bali Belly treatment</h2>
+<ul class="kv-foot-list"><li><a href="https://www.dripwellbali.com/bali-belly-treatment-canggu/">Canggu</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-seminyak/">Seminyak</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-tabanan/">Tabanan</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-ubud/">Ubud</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-jimbaran/">Jimbaran</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-kuta/">Kuta &amp; Legian</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-nusa-dua/">Nusa Dua</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-sanur/">Sanur &amp; Denpasar</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-uluwatu/">Uluwatu</a></li></ul>
+</div>
+<div class="kv-foot-col">
+<h2>Patient information</h2>
+<ul class="kv-foot-list"><li><a href="https://www.dripwellbali.com/iv-drip/">IV Drip Bali, all areas</a></li><li><a href="https://www.dripwellbali.com/bali-belly-guide/">Bali Belly Guide</a></li><li><a href="https://www.dripwellbali.com/hangover-guide/">Hangover Guide</a></li><li><a href="https://www.dripwellbali.com/fever-flu-guide/">Fever &amp; Flu Guide</a></li><li><a href="https://www.dripwellbali.com/travel-insurance-medical-report/">Medical report for travel insurance</a></li><li><a href="https://www.dripwellbali.com/faq/">Frequently asked questions</a></li></ul>
+</div>
+</div>
+<div class="kv-foot-pay">
+<h2>Accepted payment</h2>
+<ul class="kv-pay" aria-label="Accepted payment methods">
+<li><span class="kv-pay-logo" role="img" aria-label="Wise"><svg viewBox="0 0 80 30" aria-hidden="true"><text x="40" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" font-style="italic" fill="#9FE870">wise</text></svg></span></li>
+<li><span class="kv-pay-logo" role="img" aria-label="Mastercard"><svg viewBox="0 0 60 30" aria-hidden="true"><circle cx="24" cy="15" r="10" fill="#EB001B"/><circle cx="36" cy="15" r="10" fill="#F79E1B"/><path d="M30 7.7a10 10 0 0 1 0 14.6 10 10 0 0 1 0-14.6z" fill="#FF5F00"/></svg></span></li>
+<li><span class="kv-pay-logo" role="img" aria-label="Visa"><svg viewBox="0 0 70 30" aria-hidden="true"><text x="35" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" font-style="italic" fill="#1A1F71">VISA</text></svg></span></li>
+<li><span class="kv-pay-chip">Cash</span></li><li><span class="kv-pay-chip">Debit cards</span></li><li><span class="kv-pay-chip">Bank transfer</span></li><li><span class="kv-pay-chip">QRIS (IDR)</span></li>
+</ul>
+</div>
+<div class="kv-foot-legal"><span>© 2026 Dripwell Bali</span><span>Medical care across Bali</span></div>
+</div>
 </footer>
 
-<!-- STICKY MOBILE CTA BAR -->
-<div class="sticky-bar">
-  <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20claim%20my%2015%25%20Discount%20(Code:%20SAVE15)." target="_blank" rel="noopener noreferrer">
-    Book Now on WhatsApp →
-  </a>
-</div>
+<a class="wa-float" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20claim%20my%2015%25%20Discount%20(Code:%20SAVE15)." target="_blank" rel="noopener noreferrer"><span class="wa-i"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></span><span class="wa-t"><b>Chat on WhatsApp</b><span>Available 24/7</span></span></a>
 
-<!-- High Performance JavaScript -->
-<script>
-function switchCategory(cat) {
-  var isHealth = cat === 'health';
-  var healthBtn = document.getElementById('healthTab');
-  var vitBtn = document.getElementById('vitTab');
-  
-  healthBtn.classList.toggle('active', isHealth);
-  healthBtn.setAttribute('aria-selected', isHealth);
-  
-  vitBtn.classList.toggle('active', !isHealth);
-  vitBtn.setAttribute('aria-selected', !isHealth);
-
-  var cards = document.querySelectorAll('.catalog-card');
-  for (var i = 0; i < cards.length; i++) {
-    var cardCat = cards[i].getAttribute('data-cat');
-    if (cardCat === cat) {
-      cards[i].classList.remove('is-hidden');
-    } else {
-      cards[i].classList.add('is-hidden');
-    }
-  }
-}
-
-function toggleMenu() {
-  var panel = document.getElementById("mobilePanel");
-  var btn = document.querySelector(".mobile-menu");
-  var isShow = panel.classList.toggle("show");
-  btn.setAttribute("aria-expanded", isShow ? "true" : "false");
-}
-
-function closeMenu() {
-  var panel = document.getElementById("mobilePanel");
-  panel.classList.remove("show");
-  var btn = document.querySelector(".mobile-menu");
-  if (btn) btn.setAttribute("aria-expanded", "false");
-}
-
-function toggleFaq(btn) {
-  var item = btn.parentElement;
-  item.classList.toggle("open");
-}
-</script>
 
 <script id="dw-shared-menu">
 function toggleMenu(){var p=document.getElementById("mobilePanel");if(!p)return;var o=p.classList.toggle("show");var b=document.querySelector(".mobile-menu");if(b)b.setAttribute("aria-expanded",String(o));}
 function closeMenu(){var p=document.getElementById("mobilePanel");if(p)p.classList.remove("show");var b=document.querySelector(".mobile-menu");if(b)b.setAttribute("aria-expanded","false");}
+</script>
+<script id="home-v2-js">
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.hm-tabs [role="tab"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (b) {
+      var on = b === tab;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(b.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { select(b); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.hm-swipe[data-dots]'), function (row) {
+    var dots = document.querySelectorAll('.hm-dots[data-for="' + row.getAttribute('data-dots') + '"] span');
+    if (!dots.length) return;
+    var items = row.children, queued = false;
+    function update() {
+      queued = false;
+      var left = row.getBoundingClientRect().left + 20, best = 0, bestD = Infinity;
+      for (var k = 0; k < items.length; k++) {
+        var d = Math.abs(items[k].getBoundingClientRect().left - left);
+        if (d < bestD) { bestD = d; best = k; }
+      }
+      if (row.scrollLeft > 0 && row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) best = items.length - 1;
+      for (var j = 0; j < dots.length; j++) dots[j].classList.toggle('is-on', j === best);
+    }
+    row.addEventListener('scroll', function () { if (!queued) { queued = true; window.requestAnimationFrame(update); } }, { passive: true });
+    update();
+  });
+})();
 </script>
 </body>
 </html>
