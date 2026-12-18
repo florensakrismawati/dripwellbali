@@ -131,349 +131,332 @@
 }
 </script>
 
-  <style>
-  :root {
-    --bg-white: #ffffff;
-    --bg-soft: #f8faf9;
-    --text-dark: #133e3d;
-    --primary-green: #133e3d;
-    --accent-gold: #c28e38; --gold-text: #8a6119;
-    --border-teal: rgba(19, 62, 61, 0.15);
-    --border-gold: rgba(194, 142, 56, 0.3);
-    --shadow-soft: 0 10px 30px rgba(19, 62, 61, 0.08);
-    --alert-red: #c0392b;
-    --alert-bg: #fdf2f2;
+<style>
+
+:root {
+  --bg-white: #ffffff;
+  --bg-soft: #f8faf9;
+  --text-dark: #133e3d;
+  --primary-green: #133e3d;
+  --accent-gold: #c28e38; --gold-text: #8a6119;
+  --border-teal: rgba(19, 62, 61, 0.15);
+  --shadow-soft: 0 10px 30px rgba(19, 62, 61, 0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg-white); color: var(--text-dark); font-family: "DM Sans", Arial, sans-serif; line-height: 1.6; }
+
+.mono { font-family: "DM Mono", monospace; }
+.display { font-family: "Playfair Display", Georgia, serif; }
+.green-text { color: var(--primary-green); }
+.gold-text { color: var(--gold-text); }
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; border: none; background: none; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; height: auto; }
+
+/* Top Promo Bar */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
+}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg-white); color: var(--text-dark); font-family: "DM Sans", Arial, sans-serif; line-height: 1.6; }
-
-  .mono { font-family: "DM Mono", monospace; }
-  .display { font-family: "Playfair Display", Georgia, serif; }
-  .green-text { color: var(--primary-green); }
-  .gold-text { color: var(--gold-text); }
-
-  button, input, select, textarea { font: inherit; }
-  button { cursor: pointer; }
-  a { color: inherit; text-decoration: none; }
-  img { max-width: 100%; display: block; height: auto; }
-
-  /* Promo Banner */
 /* Accessibility */
-  .skip-link { position: fixed; left: 12px; top: -60px; z-index: 100; background: var(--text-dark); color: var(--bg-white); padding: 12px 16px; border-radius: 8px; font: 12px "DM Mono"; transition: top .2s; }
-  .skip-link:focus { top: 12px; }
+.skip-link { position: fixed; left: 12px; top: -60px; z-index: 100; background: var(--text-dark); color: var(--bg-white); padding: 12px 16px; border-radius: 8px; font: 12px "DM Mono"; transition: top .2s; }
+.skip-link:focus { top: 12px; }
 
-  /* Header Navigation */
-  header { position: sticky; top: 0; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid var(--border-teal); }
-  .nav { max-width: 1280px; margin: auto; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .logo { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; overflow: hidden; border: 1px solid var(--border-teal); }
-  .logo img { width: 100%; height: 100%; object-fit: cover; }
-  .brand small { display: block; font: 10px "DM Mono"; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); }
-  .brand strong { font: 24px "Playfair Display"; line-height: 1; color: var(--text-dark); }
-  nav { display: flex; align-items: center; gap: 14px; }
-  .navlink { font: 10px "DM Mono"; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dark); opacity: .8; transition: opacity .2s, color .2s; white-space: nowrap; }
-  .navlink:hover, .navlink.active { opacity: 1; color: var(--primary-green); font-weight: 700; }
+button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 3px;
+}
 
-  .dropdown { position: relative; display: inline-block; }
-  .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background-color: var(--bg-white); min-width: 220px; box-shadow: var(--shadow-soft); border: 1px solid var(--border-teal); border-radius: 12px; padding: 8px 0; z-index: 1001; }
-  .dropdown-menu a { display: block; padding: 10px 16px; font: 10px "DM Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dark); transition: background 0.2s, color 0.2s; }
-  .dropdown-menu a:hover, .dropdown-menu a.active-link { background: var(--bg-soft); color: var(--primary-green); font-weight: bold; }
-  .dropdown:hover .dropdown-menu { display: block; }
+/* Header Navigation */
+header {
+  position: sticky; top: 0; background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  z-index: 1000; border-bottom: 1px solid var(--border-teal);
+}
 
-  .nav-book { background: var(--primary-green); color: var(--bg-white); padding: 10px 20px; border-radius: 999px; font: 10px "DM Mono"; letter-spacing: .16em; text-transform: uppercase; transition: background .2s, transform .2s; border: 1px solid var(--primary-green); white-space: nowrap; }
-  .nav-book:hover { background: var(--accent-gold); border-color: var(--accent-gold); transform: translateY(-1px); }
+.nav { max-width: 1280px; margin: auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; overflow: hidden; border: 1px solid var(--border-teal); }
+.logo img { width: 100%; height: 100%; object-fit: cover; }
+.brand small { display: block; font: 9px "DM Mono"; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); }
+.brand strong { font: 20px "Playfair Display"; line-height: 1; color: var(--text-dark); }
 
-  .mobile-menu { display: none; width: 40px; height: 40px; border: 1px solid var(--border-teal); border-radius: 50%; background: none; color: var(--text-dark); font-size: 18px; }
-  .mobile-panel { display: none; max-height: 80vh; overflow-y: auto; }
-  .mobile-submenu { padding-left: 16px; background: rgba(19, 62, 61, 0.03); }
-  .mobile-submenu a { font-size: 9px !important; opacity: 0.85; }
-  .mobile-submenu a.active-link { color: var(--primary-green); font-weight: bold; opacity: 1; }
+nav { display: flex; align-items: center; gap: 14px; }
+.navlink { font: 10px "DM Mono"; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dark); opacity: .8; transition: opacity .2s, color .2s; white-space: nowrap; }
+.navlink:hover, .navlink.active { opacity: 1; color: var(--primary-green); font-weight: 700; }
 
-  main { position: relative; z-index: 1; }
-  .wrap { max-width: 1280px; margin: auto; padding: 0 20px; }
-  section { padding: 36px 0; content-visibility: auto; contain-intrinsic-size: 1px 500px; }
-  .hero { content-visibility: visible; }
+.dropdown { position: relative; display: inline-block; }
+.dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background-color: var(--bg-white); min-width: 220px; box-shadow: var(--shadow-soft); border: 1px solid var(--border-teal); border-radius: 12px; padding: 8px 0; z-index: 1001; }
+.dropdown-menu a { display: block; padding: 10px 16px; font: 10px "DM Mono"; letter-spacing: .1em; text-transform: uppercase; color: var(--text-dark); transition: background 0.2s, color 0.2s; }
+.dropdown-menu a:hover, .dropdown-menu a.active-link { background: var(--bg-soft); color: var(--primary-green); font-weight: bold; }
+.dropdown:hover .dropdown-menu, .dropdown:focus-within .dropdown-menu { display: block; }
 
-  .eyebrow { font: 11px "DM Mono"; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 8px; }
-  .eyebrow span { display: inline-block; width: 20px; height: 1px; background: var(--accent-gold); vertical-align: middle; margin-right: 6px; }
+.nav-book { background: var(--primary-green); color: var(--bg-white); padding: 10px 18px; border-radius: 999px; font: 10px "DM Mono"; letter-spacing: .16em; text-transform: uppercase; transition: background .2s, transform .2s; border: 1px solid var(--primary-green); white-space: nowrap; }
+.nav-book:hover { background: var(--accent-gold); border-color: var(--accent-gold); transform: translateY(-1px); }
 
-  /* Hero Section */
-  .hero { background: var(--bg-white); border-bottom: 1px solid var(--border-teal); padding: 40px 0 30px; }
-  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px; align-items: center; }
-  .hero h1 { font-size: clamp(34px, 5vw, 60px); line-height: 1.1; letter-spacing: -.03em; margin-top: 8px; color: var(--text-dark); }
-  .hero h1 em { font-style: italic; font-weight: 400; color: var(--primary-green); }
-  .hero p { font-size: 15px; margin-top: 14px; color: var(--text-dark); opacity: .9; max-width: 580px; }
-  .hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-  .tag { border: 1px solid var(--border-teal); border-radius: 999px; background: var(--bg-soft); padding: 4px 12px; font-size: 10px; font-family: "DM Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dark); }
+.mobile-menu { display: none; width: 38px; height: 38px; border: 1px solid var(--border-teal); border-radius: 50%; background: none; color: var(--text-dark); font-size: 16px; align-items: center; justify-content: center; }
+.mobile-panel { display: none; max-height: 75vh; overflow-y: auto; }
 
-  .btn-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--primary-green); color: var(--bg-white); padding: 12px 24px; border-radius: 999px; font: 10px "DM Mono"; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; transition: all .2s; border: 1px solid var(--primary-green); }
-  .btn-cta:hover { background: var(--accent-gold); border-color: var(--accent-gold); transform: translateY(-2px); }
+main { position: relative; z-index: 1; }
+.wrap { max-width: 1280px; margin: auto; padding: 0 20px; }
 
-  /* Frame Gambar Proporsional */
-  .photo-frame {
-    position: relative;
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid var(--border-teal);
-    height: 380px;
-    background: var(--bg-soft);
-    box-shadow: var(--shadow-soft);
+/* SPACING ANTAR SECTION */
+section { padding: 64px 0; }
+section.bg-soft-section { background: var(--bg-soft); border-top: 1px solid var(--border-teal); border-bottom: 1px solid var(--border-teal); }
+
+.eyebrow { font: 11px "DM Mono"; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 8px; }
+.eyebrow span { display: inline-block; width: 16px; height: 1px; background: var(--accent-gold); vertical-align: middle; margin-right: 6px; }
+
+/* Hero Section */
+.hero { background: var(--bg-white); border-bottom: 1px solid var(--border-teal); padding: 50px 0 60px; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(28px, 4vw, 48px); line-height: 1.15; letter-spacing: -.02em; margin-top: 6px; color: var(--text-dark); }
+.hero p { font-size: 14.5px; margin-top: 14px; color: var(--text-dark); opacity: .9; max-width: 580px; line-height: 1.6; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tag { border: 1px solid var(--border-teal); border-radius: 999px; background: var(--bg-soft); padding: 6px 14px; font-size: 9.5px; font-family: "DM Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dark); font-weight: 500; }
+
+.photo-frame { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--border-teal); height: 320px; background: var(--bg-soft); box-shadow: var(--shadow-soft); }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.photo-badge { position: absolute; bottom: 12px; left: 12px; background: rgba(255, 255, 255, 0.95); color: var(--text-dark); padding: 6px 12px; border-radius: 999px; font: 8.5px "DM Mono"; text-transform: uppercase; letter-spacing: .12em; border: 1px solid var(--border-teal); font-weight: 700; }
+
+.btn-cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--primary-green); color: var(--bg-white); padding: 13px 24px; border-radius: 999px; font: 10px "DM Mono"; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; transition: all .2s; border: 1px solid var(--primary-green); text-align: center; }
+.btn-cta:hover { background: var(--accent-gold); border-color: var(--accent-gold); transform: translateY(-2px); }
+
+/* Steps Section */
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 24px; }
+.step-card { border: 1px solid var(--border-teal); border-radius: 16px; padding: 24px; background: var(--bg-white); box-shadow: var(--shadow-soft); }
+.step-number { font: 11px "DM Mono"; color: var(--gold-text); letter-spacing: .15em; text-transform: uppercase; margin-bottom: 6px; font-weight: 700; }
+.step-card h3 { font: 16px "Playfair Display", serif; color: var(--primary-green); margin-bottom: 6px; }
+.step-card p { font-size: 13px; opacity: .85; line-height: 1.5; }
+
+/* Dispatch CTA Banner */
+.dispatch-banner { border: 1px solid var(--primary-green); background: var(--primary-green); color: var(--bg-white); border-radius: 20px; padding: 44px 28px; text-align: center; margin: 20px auto 0; }
+.dispatch-banner h2 { font-size: clamp(24px, 3.5vw, 36px); line-height: 1.15; margin-bottom: 12px; color: var(--bg-white); }
+.dispatch-banner p { font-size: 14px; max-width: 600px; margin: 0 auto 20px; opacity: .95; line-height: 1.6; }
+
+/* FAQ Accordion */
+.faq-card { border: 1px solid var(--border-teal); border-radius: 20px; padding: 32px; background: var(--bg-white); box-shadow: var(--shadow-soft); max-width: 800px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid var(--border-teal); padding: 16px 0; }
+.faq-item:last-child { border-bottom: none; }
+.faq-question { width: 100%; background: none; border: none; text-align: left; font: 15px "DM Sans", sans-serif; font-weight: 600; color: var(--text-dark); display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; }
+.faq-question span.icon { font-size: 16px; color: var(--gold-text); transition: transform 0.3s; }
+.faq-item.open .faq-question span.icon { transform: rotate(45deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height .3s ease, padding-top .3s ease; font-size: 13.5px; opacity: .85; line-height: 1.6; }
+.faq-item.open .faq-answer { max-height: 250px; padding-top: 10px; }
+
+/* Locations Box */
+.locations-box { border: 1px solid var(--border-teal); border-radius: 20px; padding: 36px; background: var(--bg-white); box-shadow: var(--shadow-soft); max-width: 1000px; margin: 0 auto; }
+.location-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 12px 0 24px 0; }
+.location-list li { font-size: 14px; display: flex; align-items: center; gap: 8px; color: var(--text-dark); font-weight: 500; }
+.location-list li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-text); margin-right: 10px; vertical-align: middle; color: var(--gold-text); font-size: 12px; }
+
+.area-tags-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.area-tag { border: 1px solid var(--border-teal); border-radius: 999px; background: var(--bg-white); padding: 6px 16px; font-size: 12px; font-family: "DM Sans", sans-serif; color: var(--text-dark); font-weight: 500; transition: all .2s; }
+.area-tag:hover { border-color: var(--primary-green); background: var(--bg-soft); }
+
+/* Doctor Profile Box */
+.doctor-profile-box { border: 1px solid var(--border-teal); border-radius: 20px; padding: 32px; background: var(--bg-soft); box-shadow: var(--shadow-soft); max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; }
+.doctor-img-wrap { width: 100%; height: 240px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-teal); background: var(--bg-white); }
+.doctor-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.doctor-profile-box h3 { font: 20px "Playfair Display", serif; color: var(--primary-green); margin-bottom: 4px; }
+.doctor-profile-box .license { 
+  font: 11px "DM Mono", monospace; 
+  color: var(--gold-text); 
+  margin-bottom: 12px; 
+  font-weight: 700; 
+  text-transform: uppercase; 
+  letter-spacing: .04em; 
+  word-break: break-word; 
+  overflow-wrap: break-word; 
+}
+
+/* Safety Notice Box */
+.safety-box { border: 1px solid rgba(194, 142, 56, 0.4); border-left: 4px solid var(--accent-gold); border-radius: 0 16px 16px 0; padding: 24px; background: var(--bg-soft); max-width: 800px; margin: 0 auto; }
+.safety-box h3 { font: 17px "Playfair Display", serif; color: var(--primary-green); margin-bottom: 8px; }
+.safety-box p { font-size: 13.5px; opacity: .9; line-height: 1.6; }
+
+/* Conditions Grid 2 Kolom */
+.conditions-container { max-width: 1000px; margin: 24px auto 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.condition-card { background: var(--bg-white); border: 1px solid var(--border-teal); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-soft); transition: transform .2s, border-color .2s; }
+.condition-card:hover { transform: translateY(-2px); border-color: var(--primary-green); }
+.condition-card h3 { font: 17px "Playfair Display", serif; color: var(--primary-green); margin-bottom: 2px; }
+.condition-card p { font-size: 13.5px; opacity: .85; line-height: 1.5; }
+
+/* Related Services Grid 4 Kolom */
+.related-services-container { max-width: 1200px; margin: 24px auto 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.related-service-card { background: var(--bg-white); border: 1px solid var(--border-teal); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-soft); transition: transform .2s, border-color .2s; }
+.related-service-card:hover { transform: translateY(-2px); border-color: var(--primary-green); }
+.related-service-img { width: 100%; height: 120px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border-teal); background: var(--bg-soft); }
+.related-service-img img { width: 100%; height: 100%; object-fit: cover; }
+.related-service-content h3 { font: 15.5px "Playfair Display", serif; color: var(--primary-green); margin-bottom: 4px; }
+.related-service-content p { font-size: 13px; opacity: .85; line-height: 1.4; margin-bottom: 10px; }
+.related-service-link { font: 10px "DM Mono", monospace; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--primary-green); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-top: auto; }
+.related-service-link:hover { color: var(--gold-text); }
+
+/* Footer Styles Terstandarisasi */
+footer {
+  border-top: 1px solid var(--border-teal);
+  padding: 50px 0 80px;
+  margin-top: 20px;
+  background: var(--bg-white);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.6fr);
+  align-items: start;
+  gap: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-teal);
+}
+
+.footer-brand .brand { display: flex; align-items: center; gap: 12px; font-family: "Playfair Display", Georgia, serif; }
+.footer-brand .logo { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; overflow: hidden; border: 1px solid var(--border-teal); }
+.footer-brand .logo img { width: 100%; height: 100%; object-fit: cover; }
+.footer-brand .brand strong { font: 20px "Playfair Display"; line-height: 1; color: var(--text-dark); }
+.footer-brand .brand strong i { font-style: italic; }
+
+.footer-brand p { max-width: 320px; font-size: 12px; line-height: 1.55; color: var(--text-dark); opacity: .8; margin-top: 6px; }
+.footer-phone { display: inline-block; margin-top: 8px; font-weight: 600; color: var(--primary-green); font-size: 12px; line-height: 1.5; text-decoration: none; }
+.footer-phone:hover { color: var(--gold-text); }
+
+.footer-contact-links {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+.footer-contact-links a { color: var(--text-dark); text-decoration: none; }
+.footer-contact-links a:hover { color: var(--gold-text); text-decoration: underline; }
+
+.footer-map-link { color: var(--gold-text) !important; font-weight: 600; font-size: 11.5px; text-decoration: none; display: inline-block; margin-top: 4px; }
+.footer-map-link:hover { text-decoration: underline; }
+
+#priority-service-locations { padding: 0; min-width: 0; }
+#priority-service-locations .service-locations-box {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.service-location-group h3 { font: 700 11px "DM Mono", monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--text-dark); margin-bottom: 8px; }
+.service-location-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: 0; }
+.service-location-list li { border-bottom: 1px solid var(--border-teal); padding: 7px 0; font-size: 12px; line-height: 1.4; }
+.service-location-list a { color: #176b79; text-decoration: none; display: block; }
+.service-location-list a:hover { color: var(--primary-green); text-decoration: underline; }
+
+/* Accepted Payment */
+.accepted-payment { padding: 22px 0 6px; }
+.accepted-payment h2 { font: 700 11px "DM Mono", monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--text-dark); margin-bottom: 12px; }
+.payment-methods { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.payment-logo { display: flex; align-items: center; justify-content: center; min-width: 76px; height: 34px; padding: 5px 10px; border: 1px solid var(--border-teal); border-radius: 7px; background: #fff; }
+.payment-logo svg { display: block; width: 62px; height: 26px; }
+
+.copyright { display: flex; justify-content: space-between; padding-top: 20px; font: 10px "DM Mono", monospace; text-transform: uppercase; letter-spacing: .15em; color: var(--text-dark); opacity: .7; }
+
+/* Sticky Mobile CTA Bar */
+.sticky-bar { display: none; }
+
+@media (max-width: 1024px) {
+  .related-services-container { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  body { padding-bottom: 110px !important; }
+  nav { display: none; }
+  .mobile-menu { display: flex; }
+  .mobile-panel { position: absolute; top: 60px; left: 12px; right: 12px; background: var(--bg-white); border: 1px solid var(--border-teal); border-radius: 14px; padding: 6px; box-shadow: 0 10px 30px rgba(19, 62, 61, 0.12); }
+  .mobile-panel.show { display: block; }
+  .mobile-panel a { display: block; width: 100%; padding: 10px 12px; border-bottom: 1px solid var(--border-teal); font: 9.5px "DM Mono"; text-transform: uppercase; letter-spacing: .12em; }
+  
+  section { padding: 36px 0; }
+  section.wrap { padding-top: 36px; padding-bottom: 36px; }
+  .hero-grid, .dispatch-grid, .doctor-profile-box, .conditions-container, .related-services-container { grid-template-columns: 1fr; gap: 16px; }
+  .photo-frame { height: 220px; }
+  .doctor-img-wrap { height: 200px; }
+  .related-service-img { height: 130px; }
+  
+  .locations-box, .dispatch-banner, .faq-card, .doctor-profile-box, .safety-box { padding: 24px 16px; }
+  
+  /* Footer Responsif HP */
+  footer { padding: 28px 0 28px !important; }
+  .footer-top { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 22px !important; padding-bottom: 22px !important; }
+  .footer-brand p { max-width: 100% !important; font-size: 12px; }
+  #priority-service-locations .service-locations-box { display: grid !important; grid-template-columns: 1fr !important; gap: 16px !important; }
+  
+  .copyright { flex-direction: column !important; gap: 8px !important; font-size: 9px; padding-top: 18px; }
+  
+  .sticky-bar { display: block; position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 1000; }
+  .sticky-bar a {
+    display: block; width: 100%; text-align: center;
+    background: var(--primary-green); color: var(--bg-white);
+    border-radius: 999px; padding: 14px;
+    font: 10px "DM Mono", monospace; letter-spacing: .12em;
+    text-transform: uppercase; font-weight: 600;
+    box-shadow: 0 6px 18px rgba(19, 62, 61, 0.35);
   }
-  .photo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
-  .photo-badge { position: absolute; bottom: 12px; left: 12px; background: rgba(255, 255, 255, 0.95); color: var(--text-dark); padding: 6px 12px; border-radius: 999px; font: 9px "DM Mono"; text-transform: uppercase; letter-spacing: .12em; border: 1px solid var(--border-teal); font-weight: 700; }
+}
 
-  /* Symptoms Grid Proporsional */
-  .symptoms-compact-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin-top: 16px;
-  }
+/* Bali Belly Canggu landing page */
+.belly-hero { padding: 48px 0 54px; background: linear-gradient(135deg,#f5faf8 0%,#ffffff 72%); border-bottom:1px solid var(--border-teal); }
+.belly-hero-grid { display:grid; grid-template-columns:minmax(0, 1fr); gap:34px; align-items:center; }
+.eyebrow { font:500 10px "DM Mono",monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-text); }
+.belly-hero h1 { font:500 clamp(31px,4.5vw,49px)/1.12 "Playfair Display",Georgia,serif; color:var(--text-dark); margin:12px 0 16px; letter-spacing:-.02em; }
+.belly-hero p { max-width:610px; font-size:16px; line-height:1.75; }
+.belly-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+.belly-btn { display:inline-flex; justify-content:center; align-items:center; gap:7px; padding:10px 16px; border-radius:999px; text-decoration:none; font:700 10px "DM Mono", monospace; letter-spacing:.02em; text-transform:none; transition:all .2s; text-align:center; }
+.belly-btn.primary { color:white; background:var(--primary-green); border:1px solid var(--accent-gold); box-shadow:0 2px 5px rgba(19,62,61,.08); }
+.belly-btn.primary:hover { background:var(--accent-gold); color:var(--primary-green); transform:translateY(-1px); }
+.belly-btn.secondary { color:var(--primary-green); border:1px solid var(--border-teal); background:white; }
+.belly-note { font-size:12px!important; margin-top:14px; opacity:.8; }
+.belly-card { background:#fff; border:1px solid var(--border-teal); border-radius:18px; padding:25px; box-shadow:0 12px 32px rgba(19,62,61,.07); }
+.belly-card h2 { font:500 22px/1.25 "Playfair Display",Georgia,serif; margin:0 0 14px; }
+.belly-card ul { padding-left:19px; margin:0; }
+.belly-card li { padding:5px 0; font-size:14px; }
+.belly-section { padding:52px 0; }
+.belly-section.soft { background:var(--bg-soft); border-top:1px solid var(--border-teal); border-bottom:1px solid var(--border-teal); }
+.belly-section h2 { font:500 clamp(25px,3vw,34px)/1.2 "Playfair Display",Georgia,serif; color:var(--text-dark); margin:0 0 16px; }
+.belly-section h3 { color:var(--text-dark); font-size:16px; margin:0 0 8px; }
+.belly-section p { font-size:14px; line-height:1.8; }
+.belly-two { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.belly-panel { padding:22px; border:1px solid var(--border-teal); border-radius:14px; background:#fff; }
+.belly-panel p:last-child { margin-bottom:0; }
+.belly-list { padding-left:20px; }
+.belly-list li { margin:8px 0; font-size:14px; line-height:1.65; }
+.belly-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:22px; }
+.belly-step { background:white; border:1px solid var(--border-teal); border-radius:14px; padding:19px; }
+.belly-step .num { font:700 11px "DM Mono",monospace; color:var(--gold-text); letter-spacing:.12em; }
+.belly-step h3 { margin-top:8px; }
+/* FAQ accordion styling aligned with the previous Dripwell service pages */
+.belly-faq { max-width: 860px; margin: 0 auto; }
+.belly-faq h2 { margin-bottom: 20px; }
+.belly-faq details { border-bottom: 1px solid var(--border-teal); padding: 16px 0; }
+.belly-faq details:last-of-type { border-bottom: none; }
+.belly-faq summary { cursor: pointer; list-style: none; font-size: 14px; line-height: 1.5; font-weight: 700; color: var(--text-dark); position: relative; padding-right: 28px; }
+.belly-faq summary::-webkit-details-marker { display: none; }
+.belly-faq summary::after { content: '+'; position: absolute; right: 2px; top: 0; color: var(--gold-text); font-size: 18px; line-height: 1; transition: transform .2s ease; }
+.belly-faq details[open] summary::after { content: '−'; }
+.belly-faq details p { margin: 10px 0 0; font-size: 13.5px; line-height: 1.75; }
+@media (max-width: 600px) { .belly-faq { padding-left: 19px; padding-right: 19px; } .belly-faq summary { font-size: 14px; } .belly-faq details p { font-size: 13px; } }
+.belly-locations { display:flex; flex-wrap:wrap; gap:9px; margin-top:16px; }
+.belly-locations span { display:inline-block; border:1px solid var(--border-teal); border-radius:999px; padding:7px 12px; background:white; font-size:12px; }
+.belly-disclaimer { border-left:3px solid var(--accent-gold); padding:14px 16px; background:#fff; font-size:12px!important; }
+@media(max-width:760px){ .belly-hero{padding:30px 0 36px}.belly-hero-grid,.belly-two{grid-template-columns:1fr;gap:18px}.belly-hero h1{font-size:33px}.belly-hero p{font-size:14px}.belly-card{padding:19px}.belly-section{padding:34px 0}.belly-steps{grid-template-columns:1fr;gap:10px}.belly-step{padding:16px}.belly-btn{width:auto; max-width:100%} }
 
-  .symptom-item-compact {
-    background: var(--bg-soft);
-    border: 1px solid var(--border-teal);
-    border-radius: 14px;
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    min-height: 90px;
-    box-shadow: 0 2px 8px rgba(19, 62, 61, 0.03);
-  }
-
-  .symptom-item-compact h3 {
-    font: 15px "Playfair Display", Georgia, serif;
-    color: var(--primary-green);
-    margin-bottom: 5px;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-
-  .symptom-item-compact p {
-    font-size: 11.5px;
-    color: var(--text-dark);
-    opacity: .85;
-    line-height: 1.4;
-  }
-
-  /* Package Box Section */
-  .package-box { border: 1px solid var(--border-teal); border-radius: 24px; padding: 28px; background: var(--bg-white); box-shadow: var(--shadow-soft); margin: 10px 0; position: relative; }
-  .package-header-flex { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--border-teal); padding-bottom: 16px; margin-bottom: 18px; flex-wrap: wrap; }
-  .package-header-flex h2 { font-size: clamp(24px, 3.5vw, 36px); color: var(--text-dark); line-height: 1.1; }
-  .package-price-wrap { text-align: right; }
-  .old-price { font-family: "DM Mono", monospace; font-size: 14px; color: #888; text-decoration: line-through; display: block; margin-bottom: 2px; }
-  .package-price-wrap .price { font-family: "Playfair Display", Georgia, serif; font-size: 28px; color: var(--primary-green); font-weight: 700; display: inline-block; }
-  .discount-badge { display: inline-block; background: rgba(194, 142, 56, 0.15); color: var(--gold-text); font: 700 10px "DM Mono", monospace; padding: 3px 8px; border-radius: 6px; margin-left: 8px; text-transform: uppercase; letter-spacing: 0.1em; vertical-align: middle; }
-
-  .composition-details-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; margin-top: 18px; }
-  .comp-box-card { background: var(--bg-soft); border: 1px solid var(--border-teal); border-radius: 14px; padding: 18px; }
-  .comp-box-card :is(h4,.h4) { font: 10px "DM Mono"; text-transform: uppercase; letter-spacing: .15em; color: var(--gold-text); margin-bottom: 10px; font-weight: 700; }
-  .comp-detailed-list { list-style: none; }
-  .comp-detailed-list li { font-size: 12px; margin-bottom: 10px; line-height: 1.45; }
-  .comp-detailed-list li:last-child { margin-bottom: 0; }
-  .comp-detailed-list li strong { color: var(--primary-green); display: inline-block; }
-  .service-includes-list { list-style: none; }
-  .service-includes-list li { font-size: 13px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; color: var(--text-dark); font-weight: 500; }
-  .service-includes-list li::before { content: "✓"; color: var(--primary-green); font-weight: bold; }
-
-  /* Info Card */
-  .info-card { border: 1px solid var(--border-teal); border-radius: 24px; padding: 28px; background: var(--bg-white); box-shadow: var(--shadow-soft); }
-  .step-item { display: flex; gap: 14px; margin-top: 14px; border-top: 1px solid var(--border-teal); padding-top: 14px; }
-  .step-num-simple { font: 11px "DM Mono"; color: var(--gold-text); font-weight: 700; }
-
-  /* Warning Box */
-  .warning-box { border: 1px solid var(--alert-red); background: var(--alert-bg); border-radius: 24px; padding: 24px; margin: 10px 0; color: #7f1d1d; }
-  .warning-box h3 { font: 20px "Playfair Display"; color: var(--alert-red); margin-bottom: 8px; }
-  .warning-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; list-style: none; }
-  .warning-list li { font-size: 12px; display: flex; align-items: center; gap: 6px; font-weight: 500; }
-  .warning-list li:before { content: "⚠️"; font-size: 11px; }
-
-  /* CTA Banner */
-  .cta-banner {
-    border: 1px solid var(--primary-green);
-    background: var(--primary-green);
-    color: var(--bg-white);
-    border-radius: 24px;
-    padding: 40px 24px;
-    text-align: center;
-    margin: 20px 0;
-  }
-
-  .cta-banner h2 { font-size: clamp(26px, 4vw, 42px); line-height: 1.1; margin-bottom: 12px; }
-  .cta-banner p { font-size: 14px; max-width: 600px; margin: 0 auto 20px; opacity: .95; }
-  .cta-banner .btn-cta { background: var(--bg-white); color: var(--primary-green); border-color: var(--bg-white); }
-  .cta-banner .btn-cta:hover { background: var(--accent-gold); color: var(--bg-white); border-color: var(--accent-gold); }
-
-  /* FAQ Section */
-  .faq-card { border: 1px solid var(--border-teal); border-radius: 24px; padding: 28px; background: var(--bg-white); box-shadow: var(--shadow-soft); }
-  .faq-item { border-bottom: 1px solid var(--border-teal); padding: 12px 0; }
-  .faq-item:last-child { border-bottom: none; }
-  .faq-question { width: 100%; background: none; border: none; text-align: left; font: 14px "DM Sans", sans-serif; font-weight: 600; color: var(--text-dark); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .faq-question span.icon { font-size: 16px; color: var(--gold-text); }
-  .faq-answer { max-height: 0; overflow: hidden; transition: max-height .3s ease, padding-top .3s ease; font-size: 12px; opacity: .85; line-height: 1.5; }
-  .faq-item.open .faq-answer { max-height: 200px; padding-top: 8px; }
-
-  /* FOOTER STYLES */
-  footer {
-    border-top: 1px solid var(--border-teal);
-    padding: 40px 0 30px;
-    margin-top: 60px;
-    background: var(--bg-white);
-    content-visibility: auto;
-  }
-
-  .footer-top {
-    display: grid;
-    grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.6fr);
-    align-items: start;
-    gap: 28px;
-    padding-bottom: 28px;
-    border-bottom: 1px solid var(--border-teal);
-  }
-
-  .footer-brand .brand { display: flex; align-items: center; gap: 10px; }
-  .footer-brand p { max-width: 320px; font-size: 12px; line-height: 1.55; color: var(--text-dark); opacity: .8; margin-top: 6px; }
-  .footer-phone { display: inline-block; margin-top: 8px; font-weight: 600; color: var(--primary-green); font-size: 12px; line-height: 1.5; text-decoration: none; }
-  .footer-phone:hover { color: var(--gold-text); }
-
-  .footer-contact-links {
-    margin-top: 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-    font-size: 11.5px;
-  }
-  .footer-contact-links a { color: var(--text-dark); text-decoration: none; }
-  .footer-contact-links a:hover { color: var(--gold-text); text-decoration: underline; }
-  .footer-map-link { color: var(--gold-text) !important; font-weight: 600; }
-
-  #priority-service-locations .service-locations-box {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  #priority-service-locations .service-location-group h3 {
-    font: 700 11px "DM Mono", monospace;
-    letter-spacing: .09em;
-    text-transform: uppercase;
-    color: var(--text-dark);
-    margin-bottom: 8px;
-  }
-
-  #priority-service-locations .service-location-list {
-    list-style: none;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  #priority-service-locations .service-location-list li {
-    border-bottom: 1px solid var(--border-teal);
-    padding: 7px 0;
-    font-size: 12px;
-  }
-
-  #priority-service-locations .service-location-list a {
-    color: #176b79;
-    text-decoration: none;
-    display: block;
-  }
-  #priority-service-locations .service-location-list a:hover {
-    color: var(--primary-green);
-    text-decoration: underline;
-  }
-
-  /* Accepted Payment */
-  .accepted-payment { padding: 22px 0 6px; }
-  .accepted-payment h2 { font: 700 11px "DM Mono", monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--text-dark); margin-bottom: 12px; }
-  .payment-methods { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-  .payment-logo { display: flex; align-items: center; justify-content: center; min-width: 76px; height: 34px; padding: 5px 10px; border: 1px solid var(--border-teal); border-radius: 7px; background: #fff; }
-  .payment-logo svg { display: block; width: 62px; height: 26px; }
-
-  .copyright {
-    display: flex;
-    justify-content: space-between;
-    padding-top: 20px;
-    font: 10px "DM Mono", monospace;
-    text-transform: uppercase;
-    letter-spacing: .15em;
-    color: var(--text-dark);
-    opacity: .7;
-  }
-
-  .sticky-bar { display: none; }
-
-  /* Responsive Mobile Adjustments */
-  @media (max-width: 1200px) {
-    nav { gap: 10px; }
-    .navlink { font-size: 9px; }
-  }
-
-  @media (max-width: 1024px) {
-    body { padding-bottom: 110px !important; }
-    nav { display: none; }
-    .mobile-menu { display: block; }
-
-    .mobile-panel { position: absolute; top: 60px; left: 16px; right: 16px; background: var(--bg-white); border: 1px solid var(--border-teal); border-radius: 16px; padding: 8px; box-shadow: 0 10px 30px rgba(19, 62, 61, 0.12); }
-    .mobile-panel.show { display: block; }
-    .mobile-panel a { display: block; width: 100%; padding: 10px 12px; border-bottom: 1px solid var(--border-teal); font: 10px "DM Mono"; text-transform: uppercase; letter-spacing: .12em; }
-    .mobile-panel a:last-child { border-bottom: 0; }
-    
-    .hero-grid, .composition-details-grid { grid-template-columns: 1fr; gap: 16px; }
-    .photo-frame { height: 280px; margin-top: 10px; }
-    
-    .sticky-bar { display: block; position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 1000; }
-    .sticky-bar a { display: block; width: 100%; text-align: center; background: var(--primary-green); color: var(--bg-white); border-radius: 999px; padding: 14px; font: 10px "DM Mono"; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(19, 62, 61, 0.35); }
-
-    footer {
-      padding: 30px 0 30px !important;
-    }
-    
-    .footer-top {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 24px !important;
-    }
-
-    .footer-brand p {
-      max-width: 100% !important;
-    }
-
-    #priority-service-locations .service-locations-box {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 20px !important;
-    }
-
-    .copyright {
-      flex-direction: column !important;
-      gap: 8px !important;
-    }
-    .package-price-wrap { text-align: left; }
-  }
-
-  @media (max-width: 768px) {
-    section { padding: 24px 0 !important; }
-    .hero { padding: 20px 0 16px !important; }
-    .warning-list { grid-template-columns: 1fr; }
-    .package-box, .warning-box, .faq-card, .info-card, .cta-banner { padding: 20px 16px !important; }
-    
-    .symptoms-compact-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .symptom-item-compact { padding: 12px 10px; min-height: 85px; }
-    .symptom-item-compact h3 { font-size: 13.5px; }
-    .symptom-item-compact p { font-size: 11px; }
-  }
-  </style>
+</style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Energy Booster IV Drip &amp; Doctor Visit at Villa | Dripwell Bali">
 <meta name="twitter:description" content="24/7 Energy Booster IV drip delivered to your villa or hotel in Bali with 15% off. Relief for fatigue, muscle weakness and burnout.">
@@ -493,9 +476,6 @@ html body .dw-related li{padding:7px 0;border-top:1px solid var(--border-teal);f
 html body .dw-related li:first-child{border-top:0}
 html body .dw-related a{color:var(--primary-green);font-weight:600;text-decoration:none}
 html body .dw-related a:hover{text-decoration:underline}
-
-/* Heading order fix: keep original look for re-levelled headings */
-:where(.h4){font-size:1em}
 
 /* Readability: darker text tones so small text meets WCAG AA contrast */
 html body .old-price{color:#5f6b6a!important;opacity:1!important}
@@ -655,6 +635,287 @@ main .belly-note{font-family:"DM Sans",Arial,sans-serif!important;font-size:13px
 main .dw-price-note{font-family:"DM Sans",Arial,sans-serif!important;font-size:13px!important;line-height:1.6!important}
 main .belly-btn,main a.btn-cta,main button{font-family:"DM Mono",monospace!important;font-size:11px!important;font-weight:700!important;letter-spacing:.08em!important;text-transform:uppercase!important}
 </style>
+<style id="kv-area">
+.kv{--kv-teal:#133e3d;--kv-line:#d8e6e4;--kv-soft:#f3f8f6;--kv-text:#405c5a;--kv-muted:#5b7472;--kv-gold:#8a6119}
+.kv section{padding:80px 0;margin:0}
+.kv .kv-wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.kv .kv-narrow{max-width:880px;margin:0 auto;padding:0 20px}
+.kv .kv-soft{background:var(--kv-soft)}
+.kv h1,.kv h2,.kv h3{margin:0;color:var(--kv-teal)}
+.kv p{margin:0;max-width:none;opacity:1}
+.kv .kv-head{display:flex;flex-direction:column;gap:12px;max-width:760px;margin-bottom:32px}
+.kv .kv-head p{color:var(--kv-text)}
+.kv .kv-link{color:var(--kv-teal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.kv .kv-hero{background:var(--kv-soft);border-top:1px solid #e3ecea;border-bottom:1px solid #e3ecea;padding:56px 0 64px}
+.kv .kv-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.kv .kv-hero-text{display:flex;flex-direction:column;gap:20px}
+.kv .kv-hero-text p{color:var(--kv-text)}
+.kv .kv-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.kv .kv-actions .btn-cta,.kv .kv-btn-outline{min-height:50px;padding:0 28px;box-sizing:border-box}
+.kv .kv-btn-outline{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid #c9dad6;background:#fff;color:var(--kv-teal);font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.kv .kv-slider{width:100%;max-width:480px;justify-self:end}
+.kv .kv-frame{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#dfe9e6;box-shadow:0 24px 48px -24px rgba(19,62,61,.35)}
+.kv .kv-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.kv .kv-frame img.is-on{opacity:1}
+.kv .kv-cap{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px);box-sizing:border-box;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.94);font-size:13px;line-height:1.4;color:var(--kv-teal)}
+.kv .kv-ctrl{display:flex;align-items:center;margin-top:6px}
+.kv .kv-hero .kv-ctrl{justify-content:center}
+.kv .kv-dot{width:40px;height:44px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.kv .kv-dot span{display:block;width:8px;height:8px;border-radius:999px;background:#6f8f89;transition:width .3s ease,background .3s ease}
+.kv .kv-dot[aria-current="true"] span{width:24px;background:var(--kv-teal)}
+.kv .kv-toggle{width:44px;height:44px;margin-left:8px;border:1px solid #c9dad6;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.kv .kv-toggle .i-play,.kv .kv-toggle.is-paused .i-pause{display:none}
+.kv .kv-toggle.is-paused .i-play{display:block}
+.kv .kv-trust{background:var(--kv-teal);padding:32px 0}
+.kv .kv-trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px}
+.kv .kv-trust-item{display:flex;gap:14px;align-items:flex-start}
+.kv .kv-trust-item svg{flex:none}
+.kv .kv-trust-t{display:block;font:700 12px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.kv .kv-trust-d{display:block;margin-top:4px;font-size:14px;line-height:1.55;color:#d6e7e3}
+.kv .kv-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.kv .kv-card{background:#fff;border:1px solid var(--kv-line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.kv .kv-card p{color:var(--kv-text)}
+.kv .kv-card .kv-link{margin-top:auto;font-size:14px}
+.kv .kv-tip{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin-top:24px;padding:20px 24px;border-radius:16px;background:#f6efe2}
+.kv .kv-tip b{font:700 11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#7a5414}
+.kv .kv-tip span{font-size:15px;line-height:1.6;color:#4b3b1c}
+.kv .kv-included{margin-top:24px;background:#fff;border:1px solid var(--kv-line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.kv .kv-included-t{color:var(--kv-teal)}.kv .kv-included-t strong{font-weight:600}
+.kv .kv-checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
+.kv .kv-checks li{display:flex;gap:10px;align-items:flex-start;color:var(--kv-text);margin:0}
+.kv .kv-checks svg{flex:none;margin-top:5px}
+.kv .kv-included .belly-note{padding-top:14px;border-top:1px solid #e4ecea;color:var(--kv-muted)}
+.kv .kv-steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.kv .kv-steps li{border:1px solid var(--kv-line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;margin:0}
+.kv .kv-num{width:32px;height:32px;border-radius:50%;background:var(--kv-teal);color:#fff;display:flex;align-items:center;justify-content:center;font:700 13px "DM Mono",monospace}
+.kv .kv-steps b{font-size:16px;color:var(--kv-teal)}
+.kv .kv-step-d{font-size:15px;line-height:1.65;color:var(--kv-text)}
+.kv .kv-safety-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:center}
+.kv .kv-safety-text{display:flex;flex-direction:column;gap:14px;min-width:0}
+.kv .kv-safety-text>p{color:var(--kv-text)}
+.kv .kv-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--kv-line);font-size:14px;font-weight:600;color:var(--kv-teal)}
+.kv .kv-points{overflow:hidden;border-top:1px solid var(--kv-line);border-bottom:1px solid var(--kv-line);margin-top:6px}
+.kv .kv-track{display:flex;transition:transform .6s ease}
+.kv .kv-point{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:16px 0;display:flex;flex-direction:column;gap:4px}
+.kv .kv-count{font:700 11px "DM Mono",monospace;letter-spacing:.12em;color:var(--kv-gold)}
+.kv .kv-point b{font-size:16px;color:var(--kv-teal)}
+.kv .kv-point-d{font-size:15px;line-height:1.55;color:var(--kv-text)}
+.kv .kv-safety .kv-ctrl{margin-left:-14px;margin-top:2px}
+.kv .kv-doc{margin:0;display:flex;flex-direction:column;gap:12px}
+.kv .kv-doc img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:20px;border:1px solid var(--kv-line);box-sizing:border-box;background:#eef1f0}
+.kv .kv-doc-name{display:block;font-family:"Playfair Display",Georgia,serif;font-size:18px;line-height:1.3;color:var(--kv-teal)}
+.kv .kv-doc-role{display:block;margin-top:3px;font:500 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--kv-gold)}
+.kv .kv-doc-card{display:none}
+.kv .kv-reviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.kv .kv-review{margin:0;background:#fff;border:1px solid var(--kv-line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.kv .kv-review blockquote{margin:0;font-size:16px;line-height:1.7;color:var(--kv-text)}
+.kv .kv-review figcaption{font-size:14px;font-weight:600;color:var(--kv-teal)}
+.kv .kv-after{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 24px}
+.kv .kv-areas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+.kv .kv-areas h2{font-size:28px!important}
+.kv .kv-areas p{margin-top:12px;color:var(--kv-text)}
+.kv .kv-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.kv .kv-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;box-sizing:border-box;border:1px solid var(--kv-line);border-radius:999px;background:#fff;font-size:14px;color:var(--kv-teal);text-decoration:none}
+.kv .kv-chip:hover{border-color:#c28e38}
+.kv .kv-chip.is-here{min-height:40px;background:var(--kv-teal);border-color:var(--kv-teal);color:#fff}
+.kv .kv-faq{border-top:1px solid var(--kv-line)}
+.kv .kv-faq details{border-bottom:1px solid var(--kv-line);padding:0}
+.kv .kv-faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;list-style:none;color:var(--kv-teal)}
+.kv .kv-faq summary::-webkit-details-marker{display:none}
+.kv .kv-faq summary::after{content:"+";flex:none;font-size:22px;line-height:1;color:var(--kv-gold);transition:transform .2s}
+.kv .kv-faq details[open] summary::after{transform:rotate(45deg)}
+.kv .kv-faq details p{margin:0 0 20px;color:var(--kv-text)}
+.kv .kv-book{background:var(--kv-teal)}
+.kv .kv-book-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.kv .kv-book-text{display:flex;flex-direction:column;gap:16px}
+.kv .kv-book h2{color:#fff}
+.kv .kv-book .eyebrow{color:#e2bd73}
+.kv .kv-book-text p{color:#d6e7e3}
+.kv .kv-book-text .belly-note{color:#b7d0cb}
+.kv .kv-form{background:#fff;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.kv .kv-field{display:flex;flex-direction:column;gap:6px}
+.kv .kv-field label{font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--kv-teal)}
+.kv .kv-field input,.kv .kv-field textarea{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1px solid #c9dad6;border-radius:12px;font:16px/1.5 "DM Sans",Arial,sans-serif;color:var(--kv-teal);background:#fff}
+.kv .kv-field textarea{min-height:96px;resize:vertical}
+.kv .kv-field input::placeholder,.kv .kv-field textarea::placeholder{color:#7d918f}
+.kv .kv-send{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:var(--kv-teal);color:#fff;font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.kv .kv-form .belly-note{color:var(--kv-muted)}
+.wa-float{position:fixed;right:24px;bottom:24px;z-index:900;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 20px 0 10px;box-sizing:border-box;border-radius:999px;background:#133e3d;color:#fff;text-decoration:none;box-shadow:0 0 0 2px #fff,0 10px 28px rgba(14,47,46,.35)}
+.wa-float:hover{background:#0e2f2e;color:#fff}
+.wa-float .wa-i{flex:none;width:38px;height:38px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center}
+.wa-float .wa-t{display:flex;flex-direction:column;gap:1px;line-height:1.3}
+.wa-float .wa-t b{font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.wa-float .wa-t span{font-size:12px;color:#b7d0cb}
+footer.kv-footer{background:#0e2f2e!important;padding:64px 0 104px!important;margin:0!important;border:0!important;color:#b7d0cb}
+footer.kv-footer a{text-decoration:none}
+footer.kv-footer h2{margin:0;font:700 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.kv-foot{max-width:1280px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:40px}
+.kv-foot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 40px}
+.kv-foot-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kv-foot-brand{display:flex;align-items:center;gap:12px;color:#fff}
+.kv-foot-brand img{width:44px;height:44px;border-radius:50%}
+.kv-foot-brand strong{font:400 24px "Playfair Display",Georgia,serif;color:#fff}
+.kv-foot-tag{font:400 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#e2bd73}
+.kv-foot-p{font-size:14px;line-height:1.65;color:#b7d0cb}
+.kv-foot-row{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:#fff}
+.kv-foot-row svg{flex:none;margin-top:1px}
+.kv-foot-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.kv-foot-list a{font-size:14px;line-height:1.5;color:#b7d0cb}
+.kv-foot-list a:hover,.kv-foot-row:hover{color:#fff}
+.kv-foot-social{display:flex;gap:10px;flex-wrap:wrap}
+.kv-foot-social a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:13px;color:#fff}
+.kv-foot-pay{border-top:1px solid rgba(255,255,255,.14);padding-top:28px;display:flex;flex-direction:column;gap:12px}
+.kv-pay{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.kv-pay-logo{display:flex;align-items:center;justify-content:center;width:84px;height:40px;box-sizing:border-box;border-radius:8px;background:#fff}
+.kv-pay-logo svg{display:block;width:62px;height:26px}
+.kv-pay-chip{display:inline-flex;align-items:center;height:40px;padding:0 14px;box-sizing:border-box;border:1px solid rgba(255,255,255,.28);border-radius:8px;font-size:13px;color:#fff}
+.kv-foot-legal{border-top:1px solid rgba(255,255,255,.14);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:400 10px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#9fbab5}
+@media (max-width:1024px){.kv .kv-trust-grid,.kv .kv-cards,.kv .kv-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.kv .kv-checks{grid-template-columns:repeat(2,minmax(0,1fr))}.kv-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.kv .kv-hero-grid,.kv .kv-safety-grid,.kv .kv-book-grid,.kv .kv-areas,.kv .kv-reviews{grid-template-columns:minmax(0,1fr)}.kv .kv-slider{justify-self:stretch;max-width:none}.kv .kv-doc{display:none}.kv .kv-doc-card{display:flex;align-items:center;gap:14px;margin:0;padding:12px 14px;border:1px solid var(--kv-line);border-radius:16px;background:#fff}.kv .kv-doc-card img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}.kv .kv-doc-card .kv-doc-name{font-size:17px}.kv .kv-doc-card .kv-doc-role{font-size:10px}}
+@media (max-width:768px){body{padding-bottom:0!important}.kv section{padding:48px 0}.kv .kv-hero{padding:32px 0 28px}.kv .kv-trust{padding:28px 0}.kv .kv-trust-grid{gap:22px 16px}.kv .kv-trust-item{flex-direction:column;gap:8px}.kv .kv-trust-item svg{width:28px;height:28px}.kv .kv-trust-t{font-size:11px}.kv .kv-trust-d{font-size:13px}.kv .kv-cards,.kv .kv-steps,.kv .kv-checks,.kv-foot-grid{grid-template-columns:minmax(0,1fr)}.kv .kv-actions{flex-direction:column}.kv .kv-actions a{width:100%}.kv .kv-form{padding:22px}footer.kv-footer{padding:40px 0 104px!important}.wa-float{right:14px;bottom:14px}}
+@media (prefers-reduced-motion:reduce){.kv .kv-frame img,.kv .kv-track,.kv .kv-dot span{transition:none}}
+</style>
+<style id="bb-area">
+.kv .bb-sym{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.kv .bb-sym-card{border:1px solid;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.kv .bb-sym-card.is-rest{background:#f1f7f3;border-color:#cfe3d6}
+.kv .bb-sym-card.is-call{background:#fbf4e6;border-color:#ecd9b0}
+.kv .bb-sym-card.is-er{background:#fcefed;border-color:#f0cdc8}
+.kv .bb-flag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;color:#fff;font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.kv .is-rest .bb-flag{background:#2b6544}.kv .is-call .bb-flag{background:#83560a}.kv .is-er .bb-flag{background:#a2231c}
+.kv .is-rest h3{color:#1d4a32}.kv .is-call h3{color:#5a3a06}.kv .is-er h3{color:#6e1a14}
+.kv .bb-sym-card ul{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px}
+.kv .bb-sym-card li{margin:0}.kv .is-rest li{color:#33493f}.kv .is-call li{color:#4b3b1c}.kv .is-er li{color:#5c241f}
+.kv .bb-sym-foot{margin-top:auto;padding-top:14px;font-size:14px;line-height:1.6}
+.kv .is-rest .bb-sym-foot{border-top:1px solid #cfe3d6;color:#33493f}
+.kv .is-er .bb-sym-foot{border-top:1px solid #f0cdc8;color:#6e1a14;font-weight:600}
+.kv .bb-sym-cta{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--kv-teal);color:#fff;font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.kv .bb-byline{display:flex;align-items:center;gap:14px;margin-top:28px}
+.kv .bb-byline img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--kv-line)}
+.kv .bb-byline-t{display:block;font-size:14px;font-weight:600;color:var(--kv-teal)}
+.kv .bb-byline-r{display:block;margin-top:2px;font:500 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--kv-gold)}
+.kv .bb-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.kv .bb-compare ul{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px}
+.kv .bb-compare li{margin:0;color:var(--kv-text)}
+.kv .kv-tip a{color:#4b3b1c;font-weight:600}
+.kv .bb-pkg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);border:1px solid var(--kv-line);border-radius:22px;overflow:hidden;background:#fff}
+.kv .bb-pkg-main{background:var(--kv-teal);padding:36px;display:flex;flex-direction:column;gap:14px}
+.kv .bb-pkg-name{font:700 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#e2bd73}
+.kv .bb-pkg-price{font:500 48px/1.1 "Playfair Display",Georgia,serif;color:#fff}
+.kv .bb-pkg-note{font-size:14px;line-height:1.6;color:#b7d0cb}
+.kv .bb-pkg-one{font-size:16px;line-height:1.6;color:#d6e7e3}
+.kv .bb-pkg-btn{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;background:#fff;color:var(--kv-teal);font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.kv .bb-pkg-last{margin-top:auto;padding-top:8px;font-size:13px}
+.kv .bb-pkg-lists{padding:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px;align-content:start}
+.kv .bb-pkg-lists .kv-checks{grid-template-columns:minmax(0,1fr)}
+.kv .bb-pkg-sub{display:block;margin-bottom:12px;font-size:16px;font-weight:700;color:var(--kv-teal)}
+.kv .bb-pkg-more{grid-column:1/-1;color:var(--kv-text)}
+.kv .bb-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kv .bb-steps li{background:#fff}
+.kv .bb-faq-more{margin-top:20px}
+.kv .kv-form fieldset{margin:0;padding:0;border:0;min-width:0}
+.kv .kv-form legend{padding:0;margin-bottom:8px;font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--kv-teal)}
+.kv .bb-chips{display:flex;flex-wrap:wrap;gap:8px}
+.kv .bb-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #c9dad6;background:#fff;color:var(--kv-teal);font:600 14px "DM Sans",Arial,sans-serif;cursor:pointer}
+.kv .bb-chip[aria-pressed="true"]{background:var(--kv-teal);border-color:var(--kv-teal);color:#fff}
+.kv .kv-field select{box-sizing:border-box;width:100%;min-height:48px;padding:0 12px;border:1px solid #c9dad6;border-radius:12px;font:16px "DM Sans",Arial,sans-serif;color:var(--kv-teal);background:#fff}
+.kv .bb-er-note{margin-top:8px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.08);font-size:14px;line-height:1.6;color:#fff}
+@media (max-width:860px){.kv .bb-sym,.kv .bb-pkg,.kv .bb-steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:768px){.kv .bb-compare,.kv .bb-pkg-lists{grid-template-columns:minmax(0,1fr)}.kv .bb-pkg-lists{padding:22px}.kv .bb-pkg-main{padding:24px 22px}.kv .bb-pkg-price{font-size:38px}.kv .bb-sym-card{padding:20px}}
+</style>
+<style id="bp-package">
+.kv .bp-hero{background:linear-gradient(180deg,#f6faf9 0%,#fff 100%);border-bottom:1px solid #e3ecea;padding:56px 0 64px}
+.kv .bp-hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"text fig" "more fig";column-gap:56px;row-gap:20px;align-items:end}
+.kv .bp-hero-text{grid-area:text}.kv .bp-fig{grid-area:fig;align-self:center}.kv .bp-more{grid-area:more;align-self:start}
+.kv .bp-hero-text{display:flex;flex-direction:column;gap:18px}
+.kv .bp-hero h1{font:500 52px/1.1 "Playfair Display",Georgia,serif}
+.kv .bp-hero h1 em{display:block;font-style:italic;color:#1f5f5b}
+.kv .bp-lead{font-size:17px;line-height:1.65;color:var(--kv-text)}
+.kv .bp-price{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.kv .bp-price strong{font-size:30px;line-height:1;color:var(--kv-teal)}
+.kv .bp-price s{font-size:15px;color:var(--kv-muted)}
+.kv .bp-off{padding:3px 9px;border-radius:999px;background:var(--kv-teal);color:#fff;font:700 10px "DM Mono",monospace;letter-spacing:.06em}
+.kv .bp-hero .btn-cta{align-self:flex-start;min-height:50px;padding:0 32px}
+.kv .bp-more{display:flex;flex-direction:column;gap:8px}
+.kv .bp-more p{font-size:14px;line-height:1.6;color:var(--kv-muted)}
+.kv .bp-fig{margin:0;position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:#fff;border:1px solid #e3ecea;box-shadow:0 24px 48px -28px rgba(19,62,61,.35)}
+.kv .bp-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kv .bp-rate{position:absolute;left:14px;top:14px;z-index:1;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 12px;border-radius:12px;background:rgba(255,255,255,.96);box-shadow:0 8px 20px -12px rgba(14,47,46,.5);text-decoration:none}
+.kv .bp-rate-n{font:400 22px/1 "Playfair Display",Georgia,serif;color:var(--kv-teal)}
+.kv .bp-rate-s{display:flex;flex-direction:column;gap:2px;font-size:11px;font-weight:600;color:var(--kv-text)}
+.kv .bp-sym{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border:1px solid var(--kv-line);border-radius:18px;overflow:hidden}
+.kv .bp-sym div{padding:22px 24px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid #e4ecea}
+.kv .bp-sym div:nth-child(odd){border-right:1px solid #e4ecea}
+.kv .bp-sym div:nth-last-child(-n+2){border-bottom:0}
+.kv .bp-sym h3{font:500 20px/1.3 "Playfair Display",Georgia,serif}
+.kv .bp-sym p{font-size:15px;line-height:1.6;color:var(--kv-text)}
+.kv .bp-inc-grid{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:56px;align-items:start}
+.kv .bp-comp{display:flex;flex-direction:column;gap:28px}
+.kv .bp-sub{margin:0 0 4px;font:700 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--kv-gold)}
+.kv .bp-list{margin:0;padding:0;list-style:none;border-top:1px solid #e4ecea}
+.kv .bp-list li{display:flex;flex-direction:column;gap:4px;padding:16px 0;border-bottom:1px solid #e4ecea;margin:0}
+.kv .bp-list strong{font-size:16px;font-weight:600;color:var(--kv-teal)}
+.kv .bp-list span{font-size:15px;line-height:1.65;color:var(--kv-text)}
+.kv .bp-card{position:sticky;top:96px;background:#fff;border:1px solid var(--kv-line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 24px 48px -32px rgba(14,47,46,.35)}
+.kv .bp-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kv .bp-tag{padding:5px 11px;border-radius:999px;background:#f6efe2;font:700 10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#7a5414}
+.kv .bp-card h3{font:500 26px/1.25 "Playfair Display",Georgia,serif}
+.kv .bp-card .bp-price strong{font-size:28px}
+.kv .bp-card p{font-size:15px;line-height:1.6;color:var(--kv-text)}
+.kv .bp-card-inc{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid #e4ecea}
+.kv .bp-card-inc h4{margin:0;font-size:15px;font-weight:700;color:var(--kv-teal)}
+.kv .bp-card .kv-checks{grid-template-columns:minmax(0,1fr);gap:6px}
+.kv .bp-card .kv-checks li{font-size:15px;line-height:1.55}
+.kv .bp-card .kv-checks svg{margin-top:4px}
+.kv .bp-card .kv-checks a{color:var(--kv-text)}
+.kv .bp-card .btn-cta{width:100%;min-height:50px;justify-content:center}
+.kv .bp-card .bp-fine{font-size:13px;line-height:1.55;color:var(--kv-muted)}
+.kv .bp-doc{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px;padding:18px 20px;border:1px solid var(--kv-line);border-radius:18px;background:#fff}
+.kv .bp-doc img{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;border:1px solid var(--kv-line)}
+.kv .bp-doc-t{flex:1 1 220px;display:flex;flex-direction:column;gap:3px}
+.kv .bp-warn{background:#fcefed;border:1px solid #f0cdc8;border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:16px}
+.kv .bp-warn .eyebrow{color:#a2231c;font-weight:700}
+.kv .bp-warn h2{color:#6e1a14}
+.kv .bp-warn p{color:#5c241f}
+.kv .bp-warn ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px}
+.kv .bp-warn li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.55;color:#5c241f;margin:0}
+.kv .bp-warn li svg{flex:none;margin-top:3px}
+.kv .bp-warn .bp-er{padding-top:14px;border-top:1px solid #f0cdc8;font-weight:700;color:#6e1a14}
+.kv .bp-cta{background:var(--kv-teal)}
+.kv .bp-cta-in{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.kv .bp-cta .eyebrow{color:#e2bd73}
+.kv .bp-cta h2{color:#fff}
+.kv .bp-cta-rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:600;color:#fff}
+.kv .bp-cta-link{font-size:14px;color:#cfe3df;text-decoration:underline;text-underline-offset:3px}
+.kv .bp-cta-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 32px;border-radius:999px;background:#e2bd73;color:#0e2f2e;font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.kv .bp-cta-btn:hover{background:#ecca86;color:#0e2f2e}
+main .kv h3.bp-sub{font:700 11px "DM Mono",monospace!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--kv-gold)}
+main .kv .bp-card h3{font-size:24px!important}
+main .kv .bp-more p{font-size:14px!important;line-height:1.6!important}
+main .kv .bp-card p.bp-fine{font-size:13px!important;line-height:1.55!important}
+main .kv .bp-warn p.bp-er{font-weight:700!important}
+main .kv .bp-cta-rate{font-size:14px!important;font-weight:600!important}
+@media (max-width:1024px){.kv .bp-inc-grid{grid-template-columns:minmax(0,1fr) 360px;gap:36px}}
+@media (max-width:860px){.kv .bp-hero-grid,.kv .bp-inc-grid{grid-template-columns:minmax(0,1fr)}.kv .bp-hero-grid{grid-template-areas:"text" "fig" "more"}.kv .bp-card{position:static}.kv .bp-hero-grid{row-gap:18px}}
+@media (max-width:768px){
+.kv .bp-hero{padding:28px 0 32px}
+.kv .bp-hero h1{font-size:36px;line-height:1.12}
+.kv .bp-lead{font-size:16px}
+.kv .bp-price strong{font-size:26px}
+.kv .bp-hero .btn-cta{align-self:stretch}
+.kv .bp-sym{grid-template-columns:minmax(0,1fr)}
+.kv .bp-sym div{padding:16px;gap:4px}
+.kv .bp-sym div:nth-child(odd){border-right:0}
+.kv .bp-sym div:nth-last-child(2){border-bottom:1px solid #e4ecea}
+.kv .bp-sym h3{font-size:19px}
+.kv .bp-card{padding:22px}
+.kv .bp-card h3{font-size:24px}
+.kv .bp-warn{padding:22px}
+.kv .bp-warn ul{grid-template-columns:minmax(0,1fr)}
+.kv .bp-cta-btn{align-self:stretch}
+}
+</style>
+
 </head>
 
 <body id="top">
@@ -684,7 +945,7 @@ main .belly-btn,main a.btn-cta,main button{font-family:"DM Mono",monospace!impor
       <a class="navlink" href="https://www.dripwellbali.com/blog/">BLOG</a>
       <a class="navlink" href="https://www.dripwellbali.com/faq/">FAQ</a>
       <a class="navlink" href="https://www.dripwellbali.com/contact/">CONTACT</a>
-      <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20get%20a%20Special%20Offer%20for%20Energy%20Booster%20Package%20with%2015%25%20off." target="_blank" rel="noopener noreferrer" class="btn-cta">Book Now</a>
+      <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20get%20a%20Special%20Offer." target="_blank" rel="noopener noreferrer" class="btn-cta">Book Now</a>
     </nav>
 
     <button type="button" class="mobile-menu" aria-label="Open navigation menu" onclick="toggleMenu()">☰</button>
@@ -699,344 +960,212 @@ main .belly-btn,main a.btn-cta,main button{font-family:"DM Mono",monospace!impor
     <a href="https://www.dripwellbali.com/blog/" onclick="closeMenu()">BLOG</a>
     <a href="https://www.dripwellbali.com/faq/" onclick="closeMenu()">FAQ</a>
     <a href="https://www.dripwellbali.com/contact/" onclick="closeMenu()">CONTACT</a>
-    <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20get%20a%20Special%20Offer%20for%20Energy%20Booster%20Package%20with%2015%25%20off." target="_blank" rel="noopener noreferrer" class="btn-cta">Book Now on WhatsApp</a>
+    <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20get%20a%20Special%20Offer." target="_blank" rel="noopener noreferrer" class="btn-cta">Book Now on WhatsApp</a>
   </div>
 </header>
 
 <main id="main">
 <nav aria-label="Breadcrumb" class="dw-crumbs"><a href="https://www.dripwellbali.com/">Home</a> <span aria-hidden="true">/</span> <a href="https://www.dripwellbali.com/">IV Drip Bali</a> <span aria-hidden="true">/</span> <span aria-current="page">Energy Booster Package</span></nav>
+<div class="kv">
+<section class="bp-hero">
+<div class="kv-wrap bp-hero-grid">
+<div class="bp-hero-text">
+<div class="eyebrow">24/7 Mobile Medical Care · 15% OFF Promo</div>
+<h1>Energy Booster<em>IV Therapy</em></h1>
+<p class="bp-lead">A multivitamin IV drip with fluids to help you feel less tired, given at your villa or hotel after a doctor's assessment. 15% off with code SAVE15.</p>
+<div class="bp-price"><strong>Rp 1.976.250</strong><s>Rp 2.325.000</s><span class="bp-off" aria-label="15% off with code SAVE15">−15%</span></div>
+<a class="btn-cta" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20the%20Energy%20Booster%20package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
+</div>
+<figure class="bp-fig">
+<img alt="Energy Booster IV drip therapy at villa in Bali" decoding="async" fetchpriority="high" height="800" loading="eager" sizes="(max-width: 860px) 92vw, 520px" src="https://www.dripwellbali.com/energy-booster-package/energy-booster-hero-800.webp" srcset="https://www.dripwellbali.com/energy-booster-package/energy-booster-hero-800.webp 800w, https://www.dripwellbali.com/energy-booster-package/energy-booster-hero.webp 1254w" width="800">
+<a class="bp-rate" href="#reviews" aria-label="Rated 5.0 on Google reviews"><span class="bp-rate-n" aria-hidden="true">5.0</span><span class="bp-rate-s" aria-hidden="true"><svg aria-hidden="true" width="58" height="10" viewBox="0 0 92 16" fill="#c28e38"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(19 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(38 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(57 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(76 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></svg><span>Google reviews</span></span></a>
+</figure>
+</div>
+</section>
 
-  <!-- HERO SECTION -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow"><span></span> 24/7 Mobile Medical Care · 15% OFF Promo</div>
-        <h1 class="display">Energy Booster<br><span class="green-text">IV Therapy</span></h1>
-        <p>
-          A multivitamin IV drip with fluids to help you feel less tired, given at your villa or hotel after a doctor's assessment. 15% off with code SAVE15.
-        </p>
+<section class="kv-trust" aria-label="Why guests book Dripwell Bali">
+<div class="kv-wrap kv-trust-grid">
+<div class="kv-trust-item"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d9a94f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h2a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="17" cy="8" r="2.5"/><path d="M15.5 13.6A4 4 0 0 1 21.5 17v3"/></svg><div><span class="kv-trust-t">Doctor and nurse</span><span class="kv-trust-d">Both come to every treatment. The doctor checks you before any IV.</span></div></div>
+<div class="kv-trust-item"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d9a94f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M7.5 9h9M7.5 12.5h6"/></svg><div><span class="kv-trust-t">English-speaking</span><span class="kv-trust-d">Smooth, clear communication with no language barriers for international travelers.</span></div></div>
+<div class="kv-trust-item"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d9a94f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg><div><span class="kv-trust-t">Final prices</span><span class="kv-trust-d">The price on this page is what you pay. No extra fees.</span></div></div>
+<div class="kv-trust-item"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d9a94f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><div><span class="kv-trust-t">Insurance report</span><span class="kv-trust-d">Included with this package: a signed medical report and an itemized receipt.</span></div></div>
+</div>
+</section>
 
-        <div class="hero-tags">
-          <span class="tag">Multivitamin Infusion</span>
-          <span class="tag">Rapid Rehydration</span>
-          <span class="tag">Hotel / Villa Visit</span>
-          <span class="tag">Doctor Vitals Check</span>
-        </div>
+<section class="kv-soft" id="symptoms">
+<div class="kv-wrap">
+<div class="kv-head"><div class="eyebrow">Symptoms Overview</div><h2>Common Signs of Energy Depletion</h2></div>
+<div class="bp-sym">
+<div><h3>Physical Burnout & Fatigue</h3><p>Persistent muscle weakness, heavy limbs, and difficulty completing daily activities.</p></div>
+<div><h3>Mental Fog & Poor Focus</h3><p>Reduced cognitive function, brain fog, and lack of mental clarity from stress or travel.</p></div>
+<div><h3>Nutritional Depletion</h3><p>Low vital vitamin reserves resulting from intense physical activity, work stress, or illness.</p></div>
+<div><h3>Dehydration & Sluggishness</h3><p>Loss of vital body fluids leading to dry skin, headaches, and overall sluggish metabolism.</p></div>
+</div>
+</div>
+</section>
 
-        <div class="dw-i1">
-          <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20get%20a%20Special%20Offer%20for%20Energy%20Booster%20Package%20with%2015%25%20off." target="_blank" rel="noopener noreferrer" class="btn-cta">Book Now on WhatsApp →</a>
-        </div>
-      </div>
+<section id="included">
+<div class="kv-wrap bp-inc-grid">
+<div class="bp-comp">
+<div class="kv-head" style="margin-bottom:0"><div class="eyebrow">VITALITY & PERFORMANCE · 15% OFF PROMO</div><h2>Composition &amp; Benefits</h2></div>
+<div>
+<h3 class="bp-sub">Therapeutic Components</h3>
+<ul class="bp-list">
+<li><strong>Saline Solution</strong><span>Directly restores fluid balance, clears systemic dehydration, and aids rapid nutrient distribution.</span></li>
+<li><strong>Stomach Protector</strong><span>Shields gastric mucosal lining against acid irritation and ensures comfortable nutrient absorption.</span></li>
+</ul>
+</div>
+<div>
+<h3 class="bp-sub">Vitamin Boosters</h3>
+<ul class="bp-list">
+<li><strong>Multivitamin</strong><span>Comprehensive formulation of essential vitamins to support energy production, support antioxidant balance, and revitalize overall stamina.</span></li>
+</ul>
+</div>
+</div>
+<aside class="bp-card" aria-label="Energy Booster Package price">
+<div class="bp-card-top"><span class="bp-tag">Energy boost</span><span class="bp-off">−15%</span></div>
+<h3>Energy Booster Package</h3>
+<p class="bp-price"><strong>Rp 1.976.250</strong><s>Rp 2.325.000</s></p>
+<p>High-dose vitamin infusion designed to support your energy levels and protect the stomach lining.</p>
+<div class="bp-card-inc">
+<h4>Service Includes</h4>
+<ul class="kv-checks">
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nurse + Doctor Visit</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Doctor Consultation</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Transport Included</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Follow-Up & Direct Doctor Contact</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><a href="https://www.dripwellbali.com/travel-insurance-medical-report/">Medical Report on Request (No Extra Cost)</a></li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a6119" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>24/7 On-Call Medical Support</li>
+</ul>
+</div>
+<a class="btn-cta" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20the%20Energy%20Booster%20package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
+<p class="bp-fine">The doctor assesses you first. Treatment and medication depend on that assessment. Code SAVE15 gives 15% off.</p>
+</aside>
+</div>
+</section>
 
-      <div class="photo-frame">
-        <img src="https://www.dripwellbali.com/energy-booster-package/energy-booster-hero-800.webp" srcset="https://www.dripwellbali.com/energy-booster-package/energy-booster-hero-800.webp 800w, https://www.dripwellbali.com/energy-booster-package/energy-booster-hero.webp 1254w" sizes="(max-width: 900px) 92vw, 545px" width="600" height="380" alt="Energy Booster IV drip therapy at villa in Bali" loading="eager" fetchpriority="high" decoding="async">
-        <div class="photo-badge">DRIPWELL BALI — RECOVER • REHYDRATE • REVIVE</div>
-      </div>
-    </div>
-  </section>
+<section class="kv-soft">
+<div class="kv-wrap">
+<div class="kv-head"><div class="eyebrow">Simple 3-Step Process</div><h2>How Mobile Energy Boost Works</h2></div>
+<ol class="kv-steps bb-steps">
+<li><span class="kv-num" aria-hidden="true">01</span><b>Send Message on WhatsApp</b><span class="kv-step-d">Share your villa location and energy boost request with our medical support team.</span></li>
+<li><span class="kv-num" aria-hidden="true">02</span><b>Doctor Consultation & Vitals Evaluation</b><span class="kv-step-d">Our doctor and nurse come at your accommodation to perform a health check.</span></li>
+<li><span class="kv-num" aria-hidden="true">03</span><b>Relax & Vitality Support</b><span class="kv-step-d">Rest comfortably while multivitamins support your energy levels.</span></li>
+</ol>
+<div class="bp-doc">
+<img src="https://www.dripwellbali.com/team/dr-florensa-krismawati-avatar-160.webp" width="160" height="160" alt="dr. Florensa Krismawati" loading="lazy" decoding="async">
+<div class="bp-doc-t"><span class="kv-doc-name">dr. Florensa Krismawati, S.Ked</span><span class="kv-doc-role">Licensed doctor · SIP No. 503/3577/DPMPTSP/2026</span></div>
+<a class="kv-link" href="https://www.dripwellbali.com/about/#doctor-credentials">About our doctor</a>
+</div>
+</div>
+</section>
 
-  <!-- BAGIAN COMMON FATIGUE SYMPTOMS -->
-  <section>
-    <div class="wrap">
-      <div class="dw-i20">
-        <div class="eyebrow">Symptoms Overview</div>
-        <h2 class="display dw-h2">Common Signs of Energy Depletion</h2>
-      </div>
+<section>
+<div class="kv-wrap">
+<div class="bp-warn">
+<div class="eyebrow">Safety First Advisory</div>
+<h2>When You Need Immediate Emergency Care</h2>
+<p>Energy Booster Package is designed for lifestyle wellness and general fatigue. Seek immediate emergency evaluation if you experience:</p>
+<ul>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a2231c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg>Chest pain, tightness, or irregular heart palpitations</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a2231c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg>Severe shortness of breath or difficulty breathing</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a2231c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg>Sudden, severe unexplained weakness or fainting</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a2231c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg>High sustained fever or signs of severe systemic infection</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a2231c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg>Sudden neurological deficits, slurred speech, or numbness</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a2231c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg>Severe persistent abdominal or head pain</li>
+</ul>
+<p class="bp-er">Go to a hospital emergency department, or call 112 or 119.</p>
+</div>
+</div>
+</section>
 
-      <div class="symptoms-compact-grid">
-        <div class="symptom-item-compact">
-          <h3>Physical Burnout &amp; Fatigue</h3>
-          <p>Persistent muscle weakness, heavy limbs, and difficulty completing daily activities.</p>
-        </div>
-        <div class="symptom-item-compact">
-          <h3>Mental Fog &amp; Poor Focus</h3>
-          <p>Reduced cognitive function, brain fog, and lack of mental clarity from stress or travel.</p>
-        </div>
-        <div class="symptom-item-compact">
-          <h3>Nutritional Depletion</h3>
-          <p>Low vital vitamin reserves resulting from intense physical activity, work stress, or illness.</p>
-        </div>
-        <div class="symptom-item-compact">
-          <h3>Dehydration &amp; Sluggishness</h3>
-          <p>Loss of vital body fluids leading to dry skin, headaches, and overall sluggish metabolism.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="kv-soft kv-faq-sec" id="faq">
+<div class="kv-narrow">
+<div class="kv-head"><div class="eyebrow">Common Questions</div><h2>Frequently Asked Questions</h2></div>
+<div class="kv-faq">
+<details><summary>How fast will I feel the effects of the Energy Booster Package?</summary><p>Because IV fluids and nutrients are delivered directly into the bloodstream, many patients say they feel less tired after the session. Results vary from person to person.</p></details>
+<details><summary>Is a doctor consultation included prior to receiving the drip?</summary><p>Yes, a comprehensive doctor consultation and vitals check are conducted at your villa by our medical team before any IV infusion begins.</p></details>
+<details><summary>Who can benefit from the Energy Booster IV drip?</summary><p>It is ideal for travelers experiencing burnout, physical exhaustion, long travel fatigue, or anyone looking to maximize their energy during their stay in Bali.</p></details>
+</div>
+</div>
+</section>
 
-  <!-- ENERGY BOOSTER PACKAGE SECTION -->
-  <section class="wrap">
-    <div class="package-box">
-      <div class="package-header-flex">
-        <div>
-          <div class="eyebrow dw-i17">VITALITY &amp; PERFORMANCE · 15% OFF PROMO</div>
-          <h2>Energy Booster Package</h2>
-        </div>
+<section class="bp-cta" id="reviews">
+<div class="kv-wrap bp-cta-in">
+<div class="eyebrow">Ready to Recharge Your Energy?</div>
+<h2>Our Mobile Medical Team is Ready to Assist</h2>
+<p class="bp-cta-rate"><svg role="img" aria-label="5 out of 5 stars" width="92" height="16" viewBox="0 0 92 16" fill="#e2bd73"><polygon points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(19 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(38 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(57 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/><polygon transform="translate(76 0)" points="8,1.2 10.1,5.6 14.9,6.2 11.4,9.5 12.3,14.3 8,12 3.7,14.3 4.6,9.5 1.1,6.2 5.9,5.6"/></svg><span>Rated 5.0 on Google reviews.</span></p>
+<a class="bp-cta-link" href="https://maps.app.goo.gl/uDVfcM7baUd3PosQ6" target="_blank" rel="noopener noreferrer">Read the reviews</a>
+<a class="bp-cta-btn" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20want%20to%20book%20the%20Energy%20Booster%20package%20(Code:%20SAVE15)" target="_blank" rel="noopener noreferrer">Book on WhatsApp</a>
+</div>
+</section>
 
-        <div class="package-price-wrap">
-          <span class="old-price">Rp 2.325.000</span>
-          <span class="price">Rp 1.976.250</span>
-          <span class="discount-badge">Promo 15% OFF</span>
-        </div>
-      </div>
-
-      <p class="dw-i21">
-        High-dose vitamin infusion designed to support your energy levels and protect the stomach lining.
-      </p>
-
-      <div class="composition-details-grid">
-        <div class="comp-box-card">
-          <h3 class="h4">Composition &amp; Benefits:</h3>
-          
-          <div class="dw-i18">
-            <strong class="dw-i10">Therapeutic Components:</strong>
-            <ul class="comp-detailed-list">
-              <li><strong>• Saline Solution:</strong> Directly restores fluid balance, clears systemic dehydration, and aids rapid nutrient distribution.</li>
-              <li><strong>• Stomach Protector:</strong> Shields gastric mucosal lining against acid irritation and ensures comfortable nutrient absorption.</li>
-            </ul>
-          </div>
-
-          <div>
-            <strong class="dw-i10">Vitamin Boosters:</strong>
-            <ul class="comp-detailed-list">
-              <li><strong>• Multivitamin:</strong> Comprehensive formulation of essential vitamins to support energy production, support antioxidant balance, and revitalize overall stamina.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="comp-box-card dw-i19">
-          <div>
-            <h3 class="h4">Service Includes:</h3>
-            <ul class="service-includes-list">
-              <li>Nurse + Doctor Visit</li>
-              <li>Doctor Consultation</li>
-              <li>Transport Included</li>
-              <li>Follow-Up &amp; Direct Doctor Contact</li>
-              <li><a href="https://www.dripwellbali.com/travel-insurance-medical-report/">Medical Report on Request (No Extra Cost)</a></li>
-              <li>24/7 On-Call Medical Support</li>
-            </ul>
-          </div>
-
-          <div class="dw-i1">
-            <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20get%20a%20Special%20Offer%20for%20Energy%20Booster%20Package%20with%2015%25%20off." target="_blank" rel="noopener noreferrer" class="btn-cta dw-i14">Book Now on WhatsApp →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="wrap">
-    <div class="info-card">
-      <div class="eyebrow">Simple 3-Step Process</div>
-      <h3 class="display dw-h3">How Mobile Energy Boost Works</h3>
-      
-      <div class="step-item">
-        <span class="step-num-simple">01</span>
-        <div>
-          <strong>Send Message on WhatsApp</strong>
-          <p class="dw-i6">Share your villa location and energy boost request with our medical support team.</p>
-        </div>
-      </div>
-
-      <div class="step-item">
-        <span class="step-num-simple">02</span>
-        <div>
-          <strong>Doctor Consultation &amp; Vitals Evaluation</strong>
-          <p class="dw-i6">Our doctor and nurse come at your accommodation to perform a health check.</p>
-        </div>
-      </div>
-
-      <div class="step-item">
-        <span class="step-num-simple">03</span>
-        <div>
-          <strong>Relax &amp; Vitality Support</strong>
-          <p class="dw-i6">Rest comfortably while multivitamins support your energy levels.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WARNING BOX -->
-  <section class="wrap">
-    <div class="warning-box">
-      <div class="eyebrow dw-i22">Safety First Advisory</div>
-      <h3>When You Need Immediate Emergency Care</h3>
-      <p class="dw-i23">
-        Energy Booster Package is designed for lifestyle wellness and general fatigue. Seek immediate emergency evaluation if you experience:
-      </p>
-
-      <ul class="warning-list">
-        <li>Chest pain, tightness, or irregular heart palpitations</li>
-        <li>Severe shortness of breath or difficulty breathing</li>
-        <li>Sudden, severe unexplained weakness or fainting</li>
-        <li>High sustained fever or signs of severe systemic infection</li>
-        <li>Sudden neurological deficits, slurred speech, or numbness</li>
-        <li>Severe persistent abdominal or head pain</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- CTA BANNER -->
-  <section class="wrap">
-    <div class="cta-banner">
-      <div class="eyebrow dw-i7">Ready to Recharge Your Energy?</div>
-      <h2 class="display">Our Mobile Medical Team is Ready to Assist</h2>
-      <p>
-        Licensed Doctor &amp; Nurse Villa Visit.<br>
-        Available 24/7 across Bali with fast response times.
-      </p>
-      <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20get%20a%20Special%20Offer%20for%20Energy%20Booster%20Package%20with%2015%25%20off." target="_blank" rel="noopener noreferrer" class="btn-cta">Book Now on WhatsApp →</a>
-    </div>
-  </section>
-
-  <!-- FAQ SECTION -->
-  <section class="wrap">
-    <div class="faq-card">
-      <div class="eyebrow">Common Questions</div>
-      <h3 class="display dw-h3">Frequently Asked Questions</h3>
-
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          How fast will I feel the effects of the Energy Booster Package?
-          <span class="icon">+</span>
-        </button>
-        <div class="faq-answer">
-          Because IV fluids and nutrients are delivered directly into the bloodstream, many patients say they feel less tired after the session. Results vary from person to person.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          Is a doctor consultation included prior to receiving the drip?
-          <span class="icon">+</span>
-        </button>
-        <div class="faq-answer">
-          Yes, a comprehensive doctor consultation and vitals check are conducted at your villa by our medical team before any IV infusion begins.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          Who can benefit from the Energy Booster IV drip?
-          <span class="icon">+</span>
-        </button>
-        <div class="faq-answer">
-          It is ideal for travelers experiencing burnout, physical exhaustion, long travel fatigue, or anyone looking to maximize their energy during their stay in Bali.
-        </div>
-      </div>
-    </div>
-  </section>
-
-
+</div>
 </main>
 
+
 <!-- FOOTER -->
-<footer>
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="brand" href="https://www.dripwellbali.com/" aria-label="Back to Dripwell Bali homepage">
-          <span class="logo"><img src="https://www.dripwellbali.com/dripwell-logo.webp" width="40" height="40" alt="Dripwell Bali logo" loading="lazy" decoding="async"></span>
-          <span><strong>Dripwell <i>Bali</i></strong></span>
-        </a>
-        <p class="dw-i2">Recover • Rehydrate • Revive</p>
-        <p>Available 24/7 across Bali for villa visits and medical consultations.</p>
-        <a href="tel:+6282221614966" class="footer-phone">📞 Phone: +62 822 2161 4966</a>
-        <p class="footer-address dw-i3">📍 Perumahan Griya Batu Indah, Jl. Batu Sangian No. A5, Gubug, Tabanan, Bali 82115</p>
-        <div class="footer-contact-links">
-          <a href="mailto:dripwellbali@gmail.com">dripwellbali@gmail.com</a><a href="https://www.instagram.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <a href="https://maps.app.goo.gl/pkGnDAKp4qALJbZq5" target="_blank" rel="noopener noreferrer" class="footer-map-link">📍 Dripwell Bali on Google Maps</a>
-        </div>
-      </div>
-      <section class="dw-i4" id="priority-service-locations" aria-label="Explore Dripwell Bali service locations">
-        <div class="service-locations-box">
-          <div class="service-location-group">
-            <h3>Bali Belly Treatment Locations</h3>
-            <ul class="service-location-list">
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-canggu/">Bali Belly Treatment in Canggu</a></li>
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-seminyak/">Bali Belly Treatment in Seminyak</a></li>
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-tabanan/">Bali Belly Treatment in Tabanan</a></li>
-              <li><a href="https://www.dripwellbali.com/bali-belly-treatment-ubud/">Bali Belly Treatment in Ubud</a></li>
-            <li><a href="https://www.dripwellbali.com/bali-belly-treatment-jimbaran/">Bali Belly Treatment in Jimbaran</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-kuta/">Bali Belly Treatment in Kuta and Legian</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-nusa-dua/">Bali Belly Treatment in Nusa Dua</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-sanur/">Bali Belly Treatment in Sanur and Denpasar</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-uluwatu/">Bali Belly Treatment in Uluwatu</a></li></ul>
-          </div>
-          <div class="service-location-group">
-            <h3>IV Drip Service Locations</h3>
-            <ul class="service-location-list">
-              <li><a href="https://www.dripwellbali.com/iv-drip-canggu/">IV Drip in Canggu</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-seminyak/">IV Drip in Seminyak</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-tabanan/">IV Drip in Tabanan</a></li><li><a href="https://www.dripwellbali.com/iv-drip-seseh/">IV Drip in Seseh</a></li><li><a href="https://www.dripwellbali.com/iv-drip-pererenan/">IV Drip in Pererenan</a></li><li><a href="https://www.dripwellbali.com/iv-drip-berawa/">IV Drip in Berawa</a></li><li><a href="https://www.dripwellbali.com/iv-drip-umalas/">IV Drip in Umalas</a></li><li><a href="https://www.dripwellbali.com/iv-drip-petitenget/">IV Drip in Petitenget</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-ubud/">IV Drip in Ubud</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-kuta/">IV Drip in Kuta &amp; Legian</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-jimbaran/">IV Drip in Jimbaran</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-uluwatu/">IV Drip in Uluwatu</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-nusa-dua/">IV Drip in Nusa Dua</a></li>
-              <li><a href="https://www.dripwellbali.com/iv-drip-sanur/">IV Drip in Sanur &amp; Denpasar</a></li>
-            </ul>
-          </div>
-          <div class="service-location-group">
-            <h3>Patient Information</h3>
-            <ul class="service-location-list">
-              <li><a href="https://www.dripwellbali.com/bali-belly-guide/">Bali Belly Guide: Symptoms, Food &amp; Costs</a></li><li><a href="https://www.dripwellbali.com/hangover-guide/">Hangover Guide: Recovery &amp; Warning Signs</a></li><li><a href="https://www.dripwellbali.com/fever-flu-guide/">Fever &amp; Flu Guide: Dengue Warning Signs</a></li><li><a href="https://www.dripwellbali.com/travel-insurance-medical-report/">Medical Report for Travel Insurance</a></li>
-              <li><a href="https://www.dripwellbali.com/faq/">Frequently Asked Questions</a></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <div class="accepted-payment">
-      <h2>Accepted Payment</h2>
-      <div class="payment-methods" aria-label="Accepted payment methods: Wise, Mastercard, Visa, cash, bank transfer and QRIS">
-        <div class="payment-logo" role="img" aria-label="Wise" title="Wise">
-          <svg viewBox="0 0 80 30" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <text x="40" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" font-style="italic" fill="#9FE870">wise</text>
-          </svg>
-        </div>
-        <div class="payment-logo" role="img" aria-label="Mastercard" title="Mastercard">
-          <svg viewBox="0 0 60 30" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="24" cy="15" r="10" fill="#EB001B"/>
-            <circle cx="36" cy="15" r="10" fill="#F79E1B"/>
-            <path d="M30 7.7a10 10 0 0 1 0 14.6 10 10 0 0 1 0-14.6z" fill="#FF5F00"/>
-          </svg>
-        </div>
-        <div class="payment-logo" role="img" aria-label="Visa" title="Visa">
-          <svg viewBox="0 0 70 30" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-            <text x="35" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" font-style="italic" fill="#1A1F71">VISA</text>
-          </svg>
-        </div>
-      </div>
-    </div>
-      <p class="payment-note dw-i5">Also accepted: cash, debit cards, bank transfer and QRIS (IDR).</p>
-
-    <div class="copyright">
-      <span>© 2026 Dripwell Bali</span>
-      <span>Medical care across Bali.</span>
-    </div>
-  </div>
+<footer class="kv-footer">
+<div class="kv-foot">
+<div class="kv-foot-grid">
+<div class="kv-foot-col">
+<a class="kv-foot-brand" href="https://www.dripwellbali.com/" aria-label="Back to Dripwell Bali homepage"><img src="https://www.dripwellbali.com/dripwell-logo.webp" width="44" height="44" alt="Dripwell Bali logo" loading="lazy" decoding="async"><strong>Dripwell <i>Bali</i></strong></a>
+<span class="kv-foot-tag">Recover • Rehydrate • Revive</span>
+<p class="kv-foot-p">Available 24/7 across Bali for villa visits and medical consultations.</p>
+</div>
+<div class="kv-foot-col">
+<h2>Contact</h2>
+<a class="kv-foot-row" href="tel:+6282221614966"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>+62 822 2161 4966</span></a>
+<a class="kv-foot-row" href="https://wa.me/6282221614966" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg><span>WhatsApp, 24/7</span></a>
+<a class="kv-foot-row" href="mailto:dripwellbali@gmail.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>dripwellbali@gmail.com</span></a>
+<p class="kv-foot-row"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Perumahan Griya Batu Indah, Jl. Batu Sangian No. A5, Gubug, Tabanan, Bali 82115</span></p>
+<a class="kv-foot-row" href="https://maps.app.goo.gl/pkGnDAKp4qALJbZq5" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e2bd73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Dripwell Bali on Google Maps</span></a>
+<div class="kv-foot-social"><a href="https://www.instagram.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/dripwellbali/" target="_blank" rel="noopener noreferrer">Facebook</a></div>
+</div>
+<div class="kv-foot-col">
+<h2>Bali Belly treatment</h2>
+<ul class="kv-foot-list"><li><a href="https://www.dripwellbali.com/bali-belly-treatment-canggu/">Canggu</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-seminyak/">Seminyak</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-tabanan/">Tabanan</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-ubud/">Ubud</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-jimbaran/">Jimbaran</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-kuta/">Kuta &amp; Legian</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-nusa-dua/">Nusa Dua</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-sanur/">Sanur &amp; Denpasar</a></li><li><a href="https://www.dripwellbali.com/bali-belly-treatment-uluwatu/">Uluwatu</a></li></ul>
+</div>
+<div class="kv-foot-col">
+<h2>Patient information</h2>
+<ul class="kv-foot-list"><li><a href="https://www.dripwellbali.com/iv-drip/">IV Drip Bali, all areas</a></li><li><a href="https://www.dripwellbali.com/bali-belly-guide/">Bali Belly Guide</a></li><li><a href="https://www.dripwellbali.com/hangover-guide/">Hangover Guide</a></li><li><a href="https://www.dripwellbali.com/fever-flu-guide/">Fever &amp; Flu Guide</a></li><li><a href="https://www.dripwellbali.com/travel-insurance-medical-report/">Medical report for travel insurance</a></li><li><a href="https://www.dripwellbali.com/faq/">Frequently asked questions</a></li></ul>
+</div>
+</div>
+<div class="kv-foot-pay">
+<h2>Accepted payment</h2>
+<ul class="kv-pay" aria-label="Accepted payment methods">
+<li><span class="kv-pay-logo" role="img" aria-label="Wise"><svg viewBox="0 0 80 30" aria-hidden="true"><text x="40" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" font-style="italic" fill="#9FE870">wise</text></svg></span></li>
+<li><span class="kv-pay-logo" role="img" aria-label="Mastercard"><svg viewBox="0 0 60 30" aria-hidden="true"><circle cx="24" cy="15" r="10" fill="#EB001B"/><circle cx="36" cy="15" r="10" fill="#F79E1B"/><path d="M30 7.7a10 10 0 0 1 0 14.6 10 10 0 0 1 0-14.6z" fill="#FF5F00"/></svg></span></li>
+<li><span class="kv-pay-logo" role="img" aria-label="Visa"><svg viewBox="0 0 70 30" aria-hidden="true"><text x="35" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" font-style="italic" fill="#1A1F71">VISA</text></svg></span></li>
+<li><span class="kv-pay-chip">Cash</span></li><li><span class="kv-pay-chip">Debit cards</span></li><li><span class="kv-pay-chip">Bank transfer</span></li><li><span class="kv-pay-chip">QRIS (IDR)</span></li>
+</ul>
+</div>
+<div class="kv-foot-legal"><span>© 2026 Dripwell Bali</span><span>Medical care across Bali</span></div>
+</div>
 </footer>
 
-<!-- STICKY MOBILE CTA BAR -->
-<div class="sticky-bar">
-  <a href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20get%20a%20Special%20Offer%20for%20Energy%20Booster%20Package%20with%2015%25%20off." target="_blank" rel="noopener noreferrer">
-    Book Now on WhatsApp →
-  </a>
-</div>
+
+<a class="wa-float" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali,%20I%20would%20like%20to%20get%20a%20Special%20Offer%20for%20Energy%20Booster%20Package%20with%2015%25%20off." target="_blank" rel="noopener noreferrer"><span class="wa-i"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></span><span class="wa-t"><b>Chat on WhatsApp</b><span>Available 24/7</span></span></a>
 
 <script>
 function toggleMenu() {
-  const panel = document.getElementById("mobilePanel");
-  panel.classList.toggle("show");
+  var panel = document.getElementById("mobilePanel");
+  var btn = document.querySelector(".mobile-menu");
+  var open = panel.classList.toggle("show");
+  btn.setAttribute("aria-expanded", String(open));
 }
 
 function closeMenu() {
-  const panel = document.getElementById("mobilePanel");
+  var panel = document.getElementById("mobilePanel");
   panel.classList.remove("show");
+  var btn = document.querySelector(".mobile-menu");
+  if (btn) btn.setAttribute("aria-expanded", "false");
 }
 
 function toggleFaq(btn) {
-  const item = btn.parentElement;
-  item.classList.toggle("open");
+  var item = btn.parentElement;
+  var isOpen = item.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(isOpen));
 }
 </script>
 
