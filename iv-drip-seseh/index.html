@@ -70,14 +70,27 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://www.dripwellbali.com/iv-drip-seseh/",
+      "@id": "https://www.dripwellbali.com/iv-drip-seseh/#webpage",
       "url": "https://www.dripwellbali.com/iv-drip-seseh/",
       "name": "IV Drip Seseh: Mobile IV Therapy, 24/7 | Dripwell Bali",
       "description": "IV drip in Seseh, Bali: a doctor and nurse bring IV therapy to your villa, 24/7. From Rp 950.000, including doctor check, transport and insurance report.",
-      "inLanguage": "en"
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://www.dripwellbali.com/#website"
+      },
+      "about": {
+        "@id": "https://www.dripwellbali.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://www.dripwellbali.com/iv-drip-seseh/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.dripwellbali.com/iv-drip-seseh/#service"
+      }
     },
     {
       "@type": "BreadcrumbList",
+      "@id": "https://www.dripwellbali.com/iv-drip-seseh/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -101,8 +114,9 @@
     },
     {
       "@type": "Service",
+      "@id": "https://www.dripwellbali.com/iv-drip-seseh/#service",
       "name": "IV Drip in Seseh with Doctor and Nurse",
-      "description": "IV drip in Seseh, Bali: a doctor and a nurse visit your villa, usually about 20 minutes from our base. Transport included. Not an emergency service.",
+      "serviceType": "Mobile IV drip therapy with doctor assessment, nurse care, transport and follow-up included",
       "provider": {
         "@id": "https://www.dripwellbali.com/#organization"
       },
@@ -112,6 +126,21 @@
           "name": "Seseh, Bali"
         }
       ],
+      "url": "https://www.dripwellbali.com/iv-drip-seseh/",
+      "hoursAvailable": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "00:00",
+        "closes": "23:59"
+      },
       "offers": {
         "@type": "AggregateOffer",
         "priceCurrency": "IDR",
@@ -119,10 +148,12 @@
         "highPrice": "2650000",
         "url": "https://www.dripwellbali.com/",
         "description": "Prices start from Rp 950.000. Each package includes the doctor visit, nurse, the IV medicines and vitamins in the package, transport, follow-up and a medical report for travel insurance."
-      }
+      },
+      "description": "IV drip in Seseh, Bali: a doctor and a nurse visit your villa, usually about 20 minutes from our base. Transport included. Not an emergency service."
     },
     {
       "@type": "FAQPage",
+      "@id": "https://www.dripwellbali.com/iv-drip-seseh/#faq",
       "mainEntity": [
         {
           "@type": "Question",
