@@ -26,7 +26,8 @@
       var a = e.target.closest && e.target.closest('a[href*="wa.me/"], a[href^="tel:"]');
       if (!a) return;
       loadGtag();
-      gtag('event', 'conversion', {'send_to': 'AW-17000832555/Miu9CMfVk_gcEKu80Ko_', 'transport_type': 'beacon'});
+      // The #aftercare button is for past patients, so it is not an Ads conversion.
+      if (!a.closest('#aftercare')) gtag('event', 'conversion', {'send_to': 'AW-17000832555/Miu9CMfVk_gcEKu80Ko_', 'transport_type': 'beacon'});
       // Where on the page the button sits, so GA4 can show which buttons lead to bookings.
       var where = a.closest('.sticky-bar') ? 'sticky_bar' : a.closest('nav') ? 'header_menu' : a.closest('header') ? 'header' :
         a.closest('footer') ? 'footer' : a.closest('[class*="hero"]') ? 'hero' : a.closest('#treatments, .packages-section') ? 'packages' : 'content';
@@ -728,6 +729,17 @@ footer.kv-footer h2{margin:0;font:700 11px "DM Mono",monospace;letter-spacing:.1
 .kv .ct-item a:not(.kv-link){color:var(--kv-teal);font-weight:600;text-decoration:none;font-size:17px}
 .kv .ct-hero-p a{color:var(--kv-teal);text-decoration:underline;text-underline-offset:3px}
 </style>
+<style id="dw-aftercare-short">
+.kv .ac-s{background:var(--kv-teal);padding:56px 0}
+.kv .ac-s-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 56px;align-items:center}
+.kv .ac-s-text{display:flex;flex-direction:column;gap:12px;max-width:780px}
+.kv .ac-s h2{color:#fff}
+.kv .ac-s .eyebrow{color:#e2bd73}
+.kv .ac-s p{color:#d6e7e3}
+.kv .ac-s .ac-s-note{font-size:14px!important}
+.kv .ac-s-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;box-sizing:border-box;border-radius:999px;background:#e2bd73;color:#133e3d;font:700 11px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+@media (max-width:860px){.kv .ac-s{padding:44px 0}.kv .ac-s-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body id="top">
 
@@ -812,7 +824,12 @@ footer.kv-footer h2{margin:0;font:700 11px "DM Mono",monospace;letter-spacing:.1
 </div>
 </div>
 </section>
-
+<section class="ac-s" id="aftercare">
+<div class="kv-wrap ac-s-grid">
+<div class="ac-s-text"><div class="eyebrow">Already treated by us?</div><h2>Your Doctor Is Still Here for You</h2><p>If we have treated you, you can message the doctor on WhatsApp at any hour and get a direct answer. You will also hear from the doctor the next day: a personal message to ask how your recovery is going.</p><p class="ac-s-note">Included in every package. For a medical emergency, go directly to the nearest hospital or call 112 or 119.</p></div>
+<a class="ac-s-btn" href="https://wa.me/6282221614966?text=Hello%20Dripwell%20Bali%2C%20I%20have%20been%20treated%20by%20you%20and%20have%20a%20question%20for%20the%20doctor." target="_blank" rel="noopener noreferrer">Message the doctor</a>
+</div>
+</section>
 <section class="kv-soft ivh-sec" id="areas">
 <div class="kv-wrap">
 <div class="kv-head"><div class="eyebrow">Where we visit</div><h2>Service Coverage Area</h2><p>Tabanan, Kedungu, Tanah Lot, Nuanu, Canggu, Pererenan, Seminyak, Kerobokan, Umalas, Ubud, Jimbaran, Kuta, Legian, Nusa Dua, Sanur, Denpasar, Uluwatu, and nearby regions in Bali.</p></div>
