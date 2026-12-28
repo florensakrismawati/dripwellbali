@@ -344,7 +344,7 @@
         {
           "@type": "MedicalProcedure",
           "name": "Post-Treatment Follow-Up and Doctor Consultation",
-          "description": "After every treatment the team follows up on the patient's recovery, and patients can contact the doctor directly if they have any concerns after treatment."
+          "description": "The doctor personally checks in with the patient the day after treatment, and patients can message the doctor directly on WhatsApp, 24 hours a day, if they have any questions after treatment."
         },
         {
           "@type": "MedicalProcedure",
@@ -1350,6 +1350,23 @@ footer.kv-footer h2{margin:0;font:700 11px "DM Mono",monospace;letter-spacing:.1
 .kv .hm-glance{padding:24px 20px}.kv .hm-glance dl>div{grid-template-columns:minmax(0,1fr);gap:4px}}
 @media (prefers-reduced-motion:reduce){.kv .hm-lift,.kv .hm-rv-item img,.kv .hm-arrow,.kv .hm-dots span{transition:none}.kv .hm-lift:hover,.kv .hm-rv-item:hover img,.kv .hm-svc-card:hover .hm-arrow{transform:none}}
 </style>
+<style id="hm-aftercare">
+.kv .hm-ac{background:var(--kv-teal)}
+.kv .hm-ac-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.kv .hm-ac-text{display:flex;flex-direction:column;gap:16px}
+.kv .hm-ac h2{color:#fff}
+.kv .hm-ac .eyebrow{color:#e2bd73}
+.kv .hm-ac-text>p{color:#d6e7e3}
+.kv .hm-ac blockquote{margin:8px 0 0;padding-left:18px;border-left:2px solid #d9a94f;font-size:16px;line-height:1.7;color:#fff}
+.kv .hm-ac cite{display:block;margin-top:8px;font-style:normal;font-size:14px;color:#d6e7e3}
+.kv .hm-ac-steps{margin:0;padding:0;list-style:none;background:#fff;border-radius:22px;overflow:hidden}
+.kv .hm-ac-steps li{margin:0;padding:26px 30px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px}
+.kv .hm-ac-steps li+li{border-top:1px solid #e4ecea}
+.kv .hm-ac-when{font:700 11px/1.5 "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--kv-gold);padding-top:5px}
+.kv .hm-ac-steps p{margin-top:6px;color:var(--kv-text)}
+.kv .hm-ac-note{font-size:14px!important}
+@media (max-width:860px){.kv .hm-ac-grid{grid-template-columns:minmax(0,1fr);gap:28px}.kv .hm-ac-steps li{grid-template-columns:minmax(0,1fr);gap:6px;padding:20px}}
+</style>
 </head>
 
 <body id="top">
@@ -1505,6 +1522,21 @@ footer.kv-footer h2{margin:0;font:700 11px "DM Mono",monospace;letter-spacing:.1
 </div>
 </section>
 
+<section class="hm-ac" id="aftercare">
+<div class="kv-wrap hm-ac-grid">
+<div class="hm-ac-text">
+<div class="eyebrow">After your treatment</div>
+<h2>We Stay With You Through Your Recovery</h2>
+<p>Our care continues after the drip is finished. You can reach the doctor directly at any hour, and the doctor personally checks in with you the next day.</p>
+<blockquote>"What truly makes them stand out is that their care doesn't stop once the treatment is prescribed. They provide genuine follow-up, regularly check in on your recovery, and make sure you're feeling better."<cite>Maëlle C. · Google review, November 2026</cite></blockquote>
+</div>
+<ol class="hm-ac-steps">
+<li><span class="hm-ac-when">Any time, 24/7</span><div><h3>Ask the doctor directly</h3><p>Have a question after your treatment? Send a WhatsApp message, day or night. The doctor answers you personally.</p></div></li>
+<li><span class="hm-ac-when">The next day</span><div><h3>The doctor asks how you are feeling</h3><p>The doctor messages you personally to see how your recovery is going. You do not need to contact us first.</p></div></li>
+<li><span class="hm-ac-when">Included</span><div><h3>Part of every package</h3><p>Follow-up and direct contact with the doctor come with every package, at no extra cost.</p><p class="hm-ac-note">Dripwell does not handle medical emergencies. In an emergency, go directly to the nearest hospital or call 112 or 119.</p></div></li>
+</ol>
+</div>
+</section>
 <section class="kv-soft hm-why">
 <div class="kv-wrap">
 <div class="kv-head"><div class="eyebrow">What you can expect</div><h2>Why Choose Dripwell Bali?</h2></div>
